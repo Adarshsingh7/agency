@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — SCRIBBLE™ Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8af9113aed319951===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush': '#FCE7F3',
+        'on-blush': '#141414',
+        'ochre': '#FACC15',
+        'on-ochre': '#141414',
+        'crimson': '#B91C1C',
+        'on-crimson': '#FFFFFF',
+        'ink': '#141414',
+        'light-primary': '#2438A6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DEE0FF',
+        'light-on-primary-container': '#000F5D',
+        'light-secondary': '#555C86',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6CCFD',
+        'light-on-secondary-container': '#11183F',
+        'light-tertiary': '#9E2A2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#141414',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#141414',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-surface-container-high': '#DFDBD0',
+        'light-on-surface-variant': '#454653',
+        'light-outline': '#141414',
+        'light-outline-variant': '#C7C3B8',
+        'dark-primary': '#BBC3FF',
+        'dark-on-primary': '#011E92',
+        'dark-primary-container': '#2438A6',
+        'dark-on-primary-container': '#DEE0FF',
+        'dark-secondary': '#BEC3F5',
+        'dark-on-secondary': '#272D55',
+        'dark-secondary-container': '#404670',
+        'dark-on-secondary-container': '#DEE0FF',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#141414',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#141414',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-container-lowest': '#0D0D0D',
+        'dark-surface-container-low': '#1E1E1E',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#323232',
+        'dark-on-surface-variant': '#C7C3B8',
+        'dark-outline': '#F6F4EF',
+        'dark-outline-variant': '#454653',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'hand-lg': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'hand-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .ink-shadow { box-shadow: 5px 5px 0px #141414; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0px #141414; }
+    .ink-shadow-press:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0px #141414; }
+    .ink-shadow-press:active { transform: translate(5px, 5px); box-shadow: none; }
+    .sketch-border {
+      border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-blush selection:text-on-blush overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation (matches ScribbleAgencyLanding.html shell) -->
+    <header class="w-full border-b-2 border-ink bg-light-surface sticky top-0 z-40">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../scribble-landing/ScribbleAgencyLanding.html" class="flex items-center gap-gutter-xs group" aria-label="Scribble Studio home">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-light-on-surface">SCRIBBLE™</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#featured-services" aria-current="page" class="relative font-body text-body-md text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">services</span>
+            <svg class="absolute -bottom-2 left-0 w-full h-2 text-light-primary" viewBox="0 0 80 8" fill="none" aria-hidden="true">
+              <path d="M2 5.5C22 2 55 1.5 78 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </a>
+          <a href="../scribble-landing/ScribbleAgencyLanding.html#work" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">cases</span>
+          </a>
+          <a href="../scribble-landing/ScribbleAgencyLanding.html#studio" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">studio</span>
+          </a>
+          <a href="../scribble-landing/ScribbleAgencyLanding.html#contact" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-ochre text-on-ochre border-2 border-ink -rotate-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Q1 Slots Open</span>
+          </span>
+          <a href="../scribble-landing/ScribbleAgencyLanding.html#contact" data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- Services Hero -->
+      <section class="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm -rotate-1">
+            <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary">order first, chaos later!</span>
+            <svg class="w-10 h-6 text-light-primary" viewBox="0 0 44 24" fill="none" aria-hidden="true">
+              <path d="M2 14C14 18 28 14 38 4M38 4L30 5M38 4L37 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson rotate-2 min-w-0">pick one or bundle all five ✦</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end border-b-2 border-ink pb-gutter-xl">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-light-on-surface text-balance">
+              SERVICES &amp; CRAFT
+            </h1>
+          </div>
+          <div class="lg:col-span-4">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Two flagship growth engines—Social Media and SEO—backed by our in-house video, paid ads, and software engineering bench.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Sketchy Cards: SMM & SEO -->
+      <section id="featured-services" class="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- SMM Sketchy Card -->
+          <article data-component-id="card-sketch-smm" data-component-type="card" data-component-variant="action" class="relative h-full bg-blush text-on-blush border-2 border-ink sketch-border p-gutter-xl ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-lg">
+            <!-- Hand-drawn corner star doodle -->
+            <svg class="w-8 h-8 text-ochre absolute -top-4 -right-3 rotate-12" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+              <path d="M18 2L21.5 14.5L34 18L21.5 21.5L18 34L14.5 21.5L2 18L14.5 14.5L18 2Z" stroke="#141414" stroke-width="2"></path>
+            </svg>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">01 • Flagship Growth</span>
+                  <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-blush">
+                    SOCIAL MEDIA (SMM)
+                  </h2>
+                  <p data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary -rotate-1">
+                    feeds people actually follow
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-on-blush" aria-hidden="true">campaign</span>
+              </div>
+
+              <div class="w-full bg-light-surface border-2 border-ink rounded-DEFAULT p-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWdjlt_Xf16NaBaXEd7o5Z38Ktu4TYN0yCvunDc1aOOWyzyGfOJCv1mEfm594Yq0AafM9f-iZFAqbdVYDOKl1xL6Hnaerb9G3-oHsTzm5AIIO_V0Ie_jOZA4adX-vr1IHLK_0U1kK2_qoFhhDcSv_zsDV7ci17KRH38dqpllGN_leoTFJRV5uWIuguqIu7cTDuGAc6VpjG2RAUYbt4b-2Q6_6QtFxURY86FuUQt1EC_gHK42iZVX18qr8" alt="Hand-drawn ink doodle of a smartphone with megaphone and floating hearts" class="w-full h-48 object-contain mx-auto mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="586a1613741afe74===../../images/smm_sketch_doodle.jpg">
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-blush text-pretty">
+                We build personality-driven social channels from scratch—shooting, scripting, and managing daily community replies so your brand sounds like a human, not a press release.
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs items-center">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Monthly Content Calendars</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Reels &amp; TikTok Production</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Community Management</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Creator Partnerships</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">starts in 7 days</span>
+              <a href="../scribble-landing/ScribbleAgencyLanding.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press transition-transform duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Book SMM Sprint</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- SEO Sketchy Card -->
+          <article data-component-id="card-sketch-seo" data-component-type="card" data-component-variant="action" class="relative h-full bg-light-secondary-container text-light-on-secondary-container border-2 border-ink sketch-border p-gutter-xl ink-shadow rotate-1 flex flex-col justify-between gap-gutter-lg">
+            <!-- Hand-drawn squiggle doodle -->
+            <svg class="w-12 h-12 text-crimson absolute -top-5 -right-2 rotate-6" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M10 24C8 12 24 6 32 16C40 26 22 40 14 30C6 20 24 10 38 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">02 • Search Authority</span>
+                  <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-secondary-container">
+                    SEO &amp; SEARCH
+                  </h2>
+                  <p data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary rotate-1">
+                    page one, zero keyword stuffing
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-light-on-secondary-container" aria-hidden="true">search</span>
+              </div>
+
+              <div class="w-full bg-light-surface border-2 border-ink rounded-DEFAULT p-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDasD9q86BmWNrxQ8LROB-vl9qBOL8t9cvKQ32a3Fec2g75hbjtxDvMBZt60QWJ_z7X7zh142z6IxvvRM95VqTYX475XLUScoir_SbAP_Te1TT4yZBUFZmSdAk2neFbVV6crlqk1LLP-8x1L_RIc-1DOBJk_ig2ZwkJ6U30kn2RNwXD4oX8FRFG8UImktACZT15odNn11t1BR9e0C56WV6QvVTEQPxJqCElu6VUAWVsZsXWz13sR7PaMRw" alt="Hand-drawn ink doodle of a magnifying glass inspecting a rising chart and trophy" class="w-full h-48 object-contain mx-auto mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="8d4df5c71589ceb1===../../images/seo_sketch_doodle.jpg">
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary-container text-pretty">
+                Clean technical foundations paired with editorial topic clusters that earn high-intent organic traffic—compounding month after month without relying solely on ad spend.
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Technical Site Audits</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Core Web Vitals Speed</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Topic &amp; Content Clusters</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Schema &amp; Local SEO</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">full audit in 5 days</span>
+              <a href="../scribble-landing/ScribbleAgencyLanding.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press transition-transform duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Request SEO Audit</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Supporting Studio Capabilities (Loose Off-Grid Row) -->
+      <section class="w-full bg-light-surface-container-low border-t-2 border-ink py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary -rotate-1 inline-block">the rest of the toolkit</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface">
+                MORE WAYS WE HELP YOU SHIP
+              </h2>
+            </div>
+            <a href="../scribble-landing/ScribbleAgencyLanding.html#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-ochre text-on-ochre border-2 border-ink ink-shadow-sm ink-shadow-press transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">draw</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Bundle Services</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Digital Marketing -->
+            <article data-component-id="card-sketch-supporting" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">Digital Marketing</h3>
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">trending_up</span>
+                </div>
+                <p data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">paid ads that pay back</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Meta, TikTok, and Google Search campaigns with weekly creative testing and transparent ROAS tracking.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Paid Social • PPC • Funnels</span>
+            </article>
+
+            <!-- Video Editing -->
+            <article data-component-id="card-sketch-supporting" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow rotate-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">Video Editing</h3>
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">movie_edit</span>
+                </div>
+                <p data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">cuts with real rhythm</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Short-form retention edits, motion typography, sound design, and color grading for YouTube and Reels.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Reels • YouTube • Motion</span>
+            </article>
+
+            <!-- Software Dev -->
+            <article data-component-id="card-sketch-supporting" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">Software Dev</h3>
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+                </div>
+                <p data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">fast, clean code</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Custom web apps, high-speed marketing sites, and e-commerce builds engineered for conversion and speed.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Next.js • React • APIs</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches ScribbleAgencyLanding.html shell) -->
+    <footer class="w-full border-t-2 border-ink bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">SCRIBBLE™</span>
+          <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">made with ink &amp; caffeine</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          SMM • Digital Marketing • Video Editing • Software Dev • SEO
+        </p>
+        <a href="mailto:hello@scribble.studio" class="font-label text-label-lg text-light-on-surface hover:text-light-primary underline">
+          <span data-design-text-token="label-lg">hello@scribble.studio</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

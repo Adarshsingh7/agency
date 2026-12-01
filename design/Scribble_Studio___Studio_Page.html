@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio — SCRIBBLE™ Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8af9113aed319951===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush': '#FCE7F3',
+        'on-blush': '#141414',
+        'ochre': '#FACC15',
+        'on-ochre': '#141414',
+        'crimson': '#B91C1C',
+        'on-crimson': '#FFFFFF',
+        'ink': '#141414',
+        'light-primary': '#2438A6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DEE0FF',
+        'light-on-primary-container': '#000F5D',
+        'light-secondary': '#555C86',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6CCFD',
+        'light-on-secondary-container': '#11183F',
+        'light-tertiary': '#9E2A2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#141414',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#141414',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-surface-container-high': '#DFDBD0',
+        'light-on-surface-variant': '#454653',
+        'light-outline': '#141414',
+        'light-outline-variant': '#C7C3B8',
+        'dark-primary': '#BBC3FF',
+        'dark-on-primary': '#011E92',
+        'dark-primary-container': '#2438A6',
+        'dark-on-primary-container': '#DEE0FF',
+        'dark-secondary': '#BEC3F5',
+        'dark-on-secondary': '#272D55',
+        'dark-secondary-container': '#404670',
+        'dark-on-secondary-container': '#DEE0FF',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#141414',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#141414',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-container-lowest': '#0D0D0D',
+        'dark-surface-container-low': '#1E1E1E',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#323232',
+        'dark-on-surface-variant': '#C7C3B8',
+        'dark-outline': '#F6F4EF',
+        'dark-outline-variant': '#454653',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'hand-lg': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'hand-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .ink-shadow { box-shadow: 5px 5px 0px #141414; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0px #141414; }
+    .ink-shadow-press:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0px #141414; }
+    .ink-shadow-press:active { transform: translate(5px, 5px); box-shadow: none; }
+    .sketch-border {
+      border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+    }
+    .torn-edge-1 {
+      clip-path: polygon(2% 1%, 14% 0%, 28% 2%, 44% 0%, 62% 2%, 79% 0%, 96% 1%, 99% 18%, 98% 39%, 100% 60%, 98% 82%, 99% 98%, 83% 99%, 65% 97%, 48% 100%, 30% 98%, 12% 100%, 1% 97%, 0% 76%, 2% 52%, 0% 25%);
+    }
+    .torn-edge-2 {
+      clip-path: polygon(0% 2%, 18% 0%, 37% 3%, 55% 1%, 74% 3%, 91% 0%, 100% 3%, 98% 24%, 100% 48%, 98% 72%, 100% 96%, 81% 100%, 58% 97%, 39% 100%, 19% 98%, 2% 100%, 0% 80%, 2% 56%, 0% 30%);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-blush selection:text-on-blush overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation (matches ScribbleAgencyLanding.html shell) -->
+    <header class="w-full border-b-2 border-ink bg-light-surface sticky top-0 z-40">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../scribble-landing/ScribbleAgencyLanding.html" class="flex items-center gap-gutter-xs group" aria-label="Scribble Studio home">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-light-on-surface">SCRIBBLE™</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../scribble-services/ScribbleServicesPage.html" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">services</span>
+          </a>
+          <a href="../scribble-cases/ScribbleCasesPage.html" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">cases</span>
+          </a>
+          <a href="#studio-hero" aria-current="page" class="relative font-body text-body-md text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">studio</span>
+            <svg class="absolute -bottom-2 left-0 w-full h-2 text-light-primary" viewBox="0 0 80 8" fill="none" aria-hidden="true">
+              <path d="M2 5.5C22 2 55 1.5 78 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </a>
+          <a href="../scribble-contact/ScribbleContactPage.html" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-ochre text-on-ochre border-2 border-ink -rotate-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Q1 Slots Open</span>
+          </span>
+          <a href="../scribble-contact/ScribbleContactPage.html" data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- Studio Hero -->
+      <section id="studio-hero" class="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl pb-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary -rotate-1">IT&#39;S A PLEASURE TO MEET YOU!</span>
+          <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson rotate-2 min-w-0">14 creatives • est. 2021 ✦</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-light-on-surface text-balance">
+              THE STUDIO
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              We started Scribble with two cameras, a shared Figma board, and a refusal to make boring corporate decks. Today our writers, editors, SEOs, and engineers sit at the same table.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../scribble-cases/ScribbleCasesPage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-ink ink-shadow ink-shadow-press transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">See Our Cases</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH_WqZjUYVM4UB_Su7musA94J6ZhKczNjLaS_53XiVNwYstJ-OqasgMrcfCAJ2VSuL1C6KJfnkZcDK5rQJJTLCfLCiMoxW4dEffk6flWxCt86qwG32l52bag1QvBu4JzzuDjP6b3SZ5VrEMKWIaYXOcse9tFgMgIdYBgmxTvc3ALj_wtcye0_9SP1OnmB6AFPa2Q3K2gCvGB6-wV1OtMPtUHqeiBoe9_yIUZRNzF_6nhQBnwvemkzGQtxmdQ" alt="Hand-drawn ink doodle of three creative studio teammates with camera, pencil, and laptop" class="w-full rounded-DEFAULT mix-blend-multiply brightness-105 contrast-105" data-stitch-original-src="0a5cfd99f52b724f===../../images/studio_team_doodle.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Torn-Paper Photo Collage (Blush Band) -->
+      <section class="w-full bg-blush text-on-blush border-y-2 border-ink py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-xs">
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-blush">
+              DESK SNAPSHOTS
+            </h2>
+            <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">sketchbooks, timelines &amp; late-night edits</span>
+          </div>
+
+          <div class="relative grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-center py-gutter-md">
+            <div class="relative mx-auto w-full max-w-[300px] -rotate-3">
+              <svg class="w-16 h-10 text-crimson absolute -top-5 -left-4 z-20 -rotate-12" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+                <path d="M18 16H48C53 16 56 12 56 8C56 4 53 2 48 2H14C7 2 2 7 2 14C2 21 7 26 14 26H44" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+              </svg>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrApQpuPyIYFUFJN5UFauqi2h6Zv2D7jcALNkmSocBUnw3Z7icfmowdvKUriS0wCcLFrxXgpZ2prqNIWpoH-ZMs0G-Y5JSgk9zweqD0EykE8cKZE1Ibrw5_i8B1vi0Edf8TQf_XZOGS4ctKGktf9-9f4Gxdvf4hPdmxt475KSuTCKENlQRvrotvLxZxyADb11sdgW2xEUM1E-XBVkcyKDHq7ZDxrzTAt2sQmITjGhx_sAmV9vomWgXpvi_E" alt="Creative director sketching wireframes and doodles in a notebook" class="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="3da994adb56b73cd===../../images/collage_studio_1.jpg">
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[340px] rotate-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDhC8J_k-4MKbRMytyl0iA2Q-7cez0b4W0oUDlBUAHpG8joyTQXO7VL-_12hY3mcwezeGyTJbO4IAwLBUWVExOtd96n4FLZvXgEvlmfDPR9mg2xErq3iqHO3BbMKuJLR4TXo8aiPsYq3TTLc2ZydyTK2UkemwrsYwnhm-Y-3CvFAYvft_bAPddbLMcDzEgd5q9Snr1woPiJrVnIHB_IaYTBvzgfIVlCVblPJur90ze0h_yX9qfcAhWxMA" alt="Video editor cutting reels on dual studio monitors" class="w-full h-64 object-cover torn-edge-2 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="76600ee949abfb67===../../images/collage_studio_2.jpg">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary block text-center pt-gutter-sm">cutting 60fps reels</span>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[300px] -rotate-2">
+              <svg class="w-16 h-10 text-ochre absolute -bottom-4 -left-4 z-20 rotate-12" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+                <path d="M18 16H48C53 16 56 12 56 8C56 4 53 2 48 2H14C7 2 2 7 2 14C2 21 7 26 14 26H44" stroke="#141414" stroke-width="6" stroke-linecap="round"></path>
+                <path d="M18 16H48C53 16 56 12 56 8C56 4 53 2 48 2H14C7 2 2 7 2 14C2 21 7 26 14 26H44" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
+              </svg>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1we2OJXRfbKWsYbdXQqRbcXQSfDcMyMbwlCnU1hm_Px_I5W1v0M3aJClsosK0yK07CdLC_agbZghn-8EZq7mmurfTLubhm3PqwdRXVSU2Z_1Wuwj24ByHx5nJbcB5nQOsV0WHu4POKxUnO8fT-YzuT3ehIJntz_sT1Hy7sMzPJMbLTAxLep6RupRUT9mwVrkizX58XIzXz9FrgkIC5XAfL6d5WHUF1y-rXmP1rEka7XA_L3zf2EwSdBc" alt="Two creatives filming social media video content in the studio" class="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="d9dcc2e246d096bb===../../images/collage_studio_3.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How We Work + Studio Leads -->
+      <section class="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary -rotate-1 inline-block">order first, chaos later</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface">
+              HOW WE WORK
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-studio-step" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow -rotate-1 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary">step 01</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">SKETCH &amp; AUDIT</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              We tear into your current site, social feeds, and analytics in week one—mapping quick wins before touching a single pixel.
+            </p>
+          </article>
+
+          <article data-component-id="card-studio-step" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow rotate-1 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary">step 02</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">SHOOT &amp; BUILD</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Our editors, designers, and engineers work in parallel weekly sprints so your content and codebase ship together.
+            </p>
+          </article>
+
+          <article data-component-id="card-studio-step" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow -rotate-1 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary">step 03</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">SHIP &amp; COMPOUND</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Every campaign feeds back into SEO and paid creative—turning one-off launches into steady organic growth.
+            </p>
+          </article>
+        </div>
+
+        <!-- Team Leads Row -->
+        <div class="pt-gutter-lg flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface">
+            STUDIO LEADS
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <div class="bg-light-secondary-container text-light-on-secondary-container border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg">Daria Novak</span>
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">Creative &amp; SMM Lead</span>
+            </div>
+            <div class="bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg">Tomasz Kowalski</span>
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">Head of Video</span>
+            </div>
+            <div class="bg-blush text-on-blush border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg">Priya Nair</span>
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">Lead Software Engineer</span>
+            </div>
+            <div class="bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg">Leo Vance</span>
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">SEO &amp; Growth Director</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches ScribbleAgencyLanding.html shell) -->
+    <footer class="w-full border-t-2 border-ink bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">SCRIBBLE™</span>
+          <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">made with ink &amp; caffeine</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          SMM • Digital Marketing • Video Editing • Software Dev • SEO
+        </p>
+        <a href="mailto:hello@scribble.studio" class="font-label text-label-lg text-light-on-surface hover:text-light-primary underline">
+          <span data-design-text-token="label-lg">hello@scribble.studio</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

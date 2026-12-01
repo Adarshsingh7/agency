@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #FCE7F3;
+  --color-on-blush: #141414;
+  --color-ochre: #FACC15;
+  --color-on-ochre: #141414;
+  --color-crimson: #B91C1C;
+  --color-on-crimson: #FFFFFF;
+  --color-ink: #141414;
+
+  --color-light-primary: #2438A6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #DEE0FF;
+  --color-light-on-primary-container: #000F5D;
+  --color-light-secondary: #555C86;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #C6CCFD;
+  --color-light-on-secondary-container: #11183F;
+  --color-light-tertiary: #9E2A2B;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #F6F4EF;
+  --color-light-on-background: #141414;
+  --color-light-surface: #F6F4EF;
+  --color-light-on-surface: #141414;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #EFECE4;
+  --color-light-surface-container: #E8E4DA;
+  --color-light-surface-container-high: #DFDBD0;
+  --color-light-on-surface-variant: #454653;
+  --color-light-outline: #141414;
+  --color-light-outline-variant: #C7C3B8;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  --font-display: var(--font-anton), sans-serif;
+  --font-headline: var(--font-anton), sans-serif;
+  --font-title: var(--font-dm-sans), sans-serif;
+  --font-hand: var(--font-caveat), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+  --font-label: var(--font-dm-sans), sans-serif;
+
+  --radius-default: 12px;
+}
+
+@layer utilities {
+  .rounded-DEFAULT {
+    border-radius: 12px;
+  }
+
+  .text-display-xl {
+    font-size: clamp(2.75rem, 6.5vw, 6rem);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  .text-display-lg {
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    line-height: 1.03;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+
+  .text-headline-lg {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 400;
+  }
+
+  .text-headline-md {
+    font-size: 1.75rem;
+    line-height: 2rem;
+    font-weight: 400;
+  }
+
+  .text-title-lg {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  .text-hand-lg {
+    font-size: 2rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+  }
+
+  .text-hand-md {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+  }
+
+  .text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 400;
+  }
+
+  .text-body-md {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+  }
+
+  .text-label-lg {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.025em;
+    font-weight: 700;
+  }
+
+  .text-label-sm {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+  }
+
+  .ink-shadow {
+    box-shadow: 5px 5px 0px #141414;
+  }
+
+  .ink-shadow-sm {
+    box-shadow: 3px 3px 0px #141414;
+  }
+
+  .ink-shadow-press {
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ink-shadow-press:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #141414;
+  }
+
+  .ink-shadow-press:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+  }
+
+  .sketch-border {
+    border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+  }
+
+  .sketch-input {
+    border-radius: 12px 16px 10px 14px / 14px 10px 16px 12px;
+    box-shadow: 3px 3px 0px #141414;
+  }
+
+  .sketch-doodle-btn {
+    border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    box-shadow: 5px 5px 0px #141414;
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sketch-doodle-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #141414;
+  }
+
+  .sketch-doodle-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+  }
+
+  .torn-edge-1 {
+    clip-path: polygon(2% 1%, 14% 0%, 28% 2%, 44% 0%, 62% 2%, 79% 0%, 96% 1%, 99% 18%, 98% 39%, 100% 60%, 98% 82%, 99% 98%, 83% 99%, 65% 97%, 48% 100%, 30% 98%, 12% 100%, 1% 97%, 0% 76%, 2% 52%, 0% 25%);
+  }
+
+  .torn-edge-2 {
+    clip-path: polygon(0% 2%, 18% 0%, 37% 3%, 55% 1%, 74% 3%, 91% 0%, 100% 3%, 98% 24%, 100% 48%, 98% 72%, 100% 96%, 81% 100%, 58% 97%, 39% 100%, 19% 98%, 2% 100%, 0% 80%, 2% 56%, 0% 30%);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

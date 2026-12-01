@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cases — SCRIBBLE™ Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8af9113aed319951===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush': '#FCE7F3',
+        'on-blush': '#141414',
+        'ochre': '#FACC15',
+        'on-ochre': '#141414',
+        'crimson': '#B91C1C',
+        'on-crimson': '#FFFFFF',
+        'ink': '#141414',
+        'light-primary': '#2438A6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DEE0FF',
+        'light-on-primary-container': '#000F5D',
+        'light-secondary': '#555C86',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6CCFD',
+        'light-on-secondary-container': '#11183F',
+        'light-tertiary': '#9E2A2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#141414',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#141414',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-surface-container-high': '#DFDBD0',
+        'light-on-surface-variant': '#454653',
+        'light-outline': '#141414',
+        'light-outline-variant': '#C7C3B8',
+        'dark-primary': '#BBC3FF',
+        'dark-on-primary': '#011E92',
+        'dark-primary-container': '#2438A6',
+        'dark-on-primary-container': '#DEE0FF',
+        'dark-secondary': '#BEC3F5',
+        'dark-on-secondary': '#272D55',
+        'dark-secondary-container': '#404670',
+        'dark-on-secondary-container': '#DEE0FF',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#690005',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#141414',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#141414',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-container-lowest': '#0D0D0D',
+        'dark-surface-container-low': '#1E1E1E',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#323232',
+        'dark-on-surface-variant': '#C7C3B8',
+        'dark-outline': '#F6F4EF',
+        'dark-outline-variant': '#454653',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'hand': ['"Caveat"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'hand-lg': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'hand-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .ink-shadow { box-shadow: 5px 5px 0px #141414; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0px #141414; }
+    .ink-shadow-press:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0px #141414; }
+    .ink-shadow-press:active { transform: translate(5px, 5px); box-shadow: none; }
+    .sketch-border {
+      border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+    }
+    .torn-edge-1 {
+      clip-path: polygon(2% 1%, 14% 0%, 28% 2%, 44% 0%, 62% 2%, 79% 0%, 96% 1%, 99% 18%, 98% 39%, 100% 60%, 98% 82%, 99% 98%, 83% 99%, 65% 97%, 48% 100%, 30% 98%, 12% 100%, 1% 97%, 0% 76%, 2% 52%, 0% 25%);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-blush selection:text-on-blush overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation (matches ScribbleAgencyLanding.html shell) -->
+    <header class="w-full border-b-2 border-ink bg-light-surface sticky top-0 z-40">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../scribble-landing/ScribbleAgencyLanding.html" class="flex items-center gap-gutter-xs group" aria-label="Scribble Studio home">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-light-on-surface">SCRIBBLE™</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../scribble-services/ScribbleServicesPage.html" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">services</span>
+          </a>
+          <a href="#cases-grid" aria-current="page" class="relative font-body text-body-md text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">cases</span>
+            <svg class="absolute -bottom-2 left-0 w-full h-2 text-light-primary" viewBox="0 0 80 8" fill="none" aria-hidden="true">
+              <path d="M2 5.5C22 2 55 1.5 78 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </a>
+          <a href="../scribble-studio/ScribbleStudioPage.html" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">studio</span>
+          </a>
+          <a href="../scribble-contact/ScribbleContactPage.html" class="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-md">contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-ochre text-on-ochre border-2 border-ink -rotate-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Q1 Slots Open</span>
+          </span>
+          <a href="../scribble-contact/ScribbleContactPage.html" data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- Cases Hero & Filter Bar -->
+      <section class="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary -rotate-1">real numbers, zero vanity metrics</span>
+          <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson rotate-2 min-w-0">filter by craft ✦</span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b-2 border-ink pb-gutter-xl">
+          <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-light-on-surface text-balance">
+            RECENT RECEIPTS
+          </h1>
+
+          <div class="flex flex-wrap gap-gutter-sm" id="case-filters" role="group" aria-label="Filter case studies by service">
+            <button type="button" data-filter="all" class="case-filter-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink bg-ochre text-on-ochre font-label text-label-lg transition-colors duration-state-change">All</button>
+            <button type="button" data-filter="smm" class="case-filter-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change">SMM</button>
+            <button type="button" data-filter="marketing" class="case-filter-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change">Digital Marketing</button>
+            <button type="button" data-filter="video" class="case-filter-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change">Video Editing</button>
+            <button type="button" data-filter="dev" class="case-filter-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change">Software Dev</button>
+            <button type="button" data-filter="seo" class="case-filter-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change">SEO</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case Studies Sketchy Grid -->
+      <section id="cases-grid" class="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- Case 1: Koda Coffee -->
+          <article data-tags="smm video seo" data-component-id="card-case-sketch" data-component-type="card" data-component-variant="action" class="case-card relative h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-xl ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-md">
+            <svg class="w-12 h-8 text-crimson absolute -top-4 left-6 -rotate-12" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+              <path d="M18 16H48C53 16 56 12 56 8C56 4 53 2 48 2H14C7 2 2 7 2 14C2 21 7 26 14 26H44" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuP8jxKAmEd822lDC7OkdkeSo_CmpV3Mi_E38Rjsf22RLm6Z3drNuAluNYkKqdAPOMGfnkYeBbtQkIIoX5hHLBxI65N6FnHmwws4v32fbb58V5C7TbHP6XDLjXaWdEPZbeVem4ABjewEcjU5rpnBGARkieg7pmvorOqtYwVJSMMEFNQ_i4OwTBq8XiyXL53pcYNC8zjPoOyFCE7wzDtE6bAakbH-OohjgEBUr_5DagYP_x1dIhvpL9x8A" alt="Iced coffee cup being filmed for Koda Coffee social reels" class="w-full h-56 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="cbc490fed2ddfb1d===../../images/case_koda_coffee.jpg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">SMM • Video Editing • SEO</span>
+                <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson tabular-nums">+320% reach</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">KODA COFFEE — 4.2X ORGANIC REACH</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Replaced static latte photos with founder-narrated 30-second docu-reels and rebuilt local search pages for three neighborhood cafes.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t-2 border-ink flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">90-day sprint</span>
+              <a href="../scribble-contact/ScribbleContactPage.html" class="font-label text-label-lg uppercase text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Build Similar →</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Case 2: Veloce Bikes -->
+          <article data-tags="marketing smm" data-component-id="card-case-sketch-blush" data-component-type="card" data-component-variant="action" class="case-card relative h-full bg-blush text-on-blush border-2 border-ink sketch-border p-gutter-xl ink-shadow rotate-1 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBp75_2cWyac-K_DrnIHI88SUU-zkBJeae4uB4kvByj2kIVNWrmAMiHmdVdMzs9ZBOzclfG8rHe6pE6o9wz_JA87W6KSgnsRTbMuBRiCJR-lovalEeHD6ynXO_lphavi-qiyS15jPL2EwxTYeGRtevj8y997vDFuRc2FQwM93L83k-BciEzlnN451g7dM5YPP1RssACl-9vBrlPg4p2iwJCrTneRMJq5IyiKgEHcWCLCMNuhJXTLNRj_IYE" alt="Urban commuter bicycle leaning against a brick wall for Veloce Bikes campaign" class="w-full h-56 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="aeb78d784a880baa===../../images/case_veloce_bikes.jpg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Digital Marketing • SMM</span>
+                <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson tabular-nums">+185% ROAS</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">VELOCE BIKES — PAID CREATIVE OVERHAUL</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                Scrapped glossy studio ads for hand-held commuter test-ride hooks on Meta and TikTok, cutting cost-per-order by 41%.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t-2 border-ink flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">12 ad hooks tested</span>
+              <a href="../scribble-contact/ScribbleContactPage.html" class="font-label text-label-lg uppercase text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Build Similar →</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Case 3: Nori Health -->
+          <article data-tags="dev seo" data-component-id="card-case-sketch-periwinkle" data-component-type="card" data-component-variant="action" class="case-card relative h-full bg-light-secondary-container text-light-on-secondary-container border-2 border-ink sketch-border p-gutter-xl ink-shadow rotate-1 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0Q34yLmtm6f6nBElMJBf81tyJOImSZEGiYRNnCZx5OXf4D4XRfCyvsiMCT-xCaF5SLaBe9LDNPLKHEUf0mjFiArW3yutZmtqKJ4Ihh-uKY3hnwCcl5-wcGeH0nPiBw3VMfk6HNgi1pjPYSdUxovVOyTBj3VXs1Bg3CMNeFA3LerGBBBAgkVVUqazGe86FlvaiIBDmPtFM0bIsm_VJOCfA1vpa457iQEfuPZ2kMGSjLKiI2OZd6FO8SBQ" alt="Modern laptop displaying the Nori Health web application" class="w-full h-56 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="a01199ee47ecf9c1===../../images/case_nori_health.jpg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Software Dev • SEO</span>
+                <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson tabular-nums">0.8s load time</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">NORI HEALTH — CUSTOM WEB APP &amp; SEO</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                Rebuilt a sluggish legacy patient portal on Next.js with structured schema markup, lifting organic signups by 64%.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t-2 border-ink flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">6-week build</span>
+              <a href="../scribble-contact/ScribbleContactPage.html" class="font-label text-label-lg uppercase text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Build Similar →</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Case 4: Milo Roasters -->
+          <article data-tags="video smm" data-component-id="card-case-sketch" data-component-type="card" data-component-variant="action" class="case-card relative h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-xl ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-md">
+            <svg class="w-8 h-8 text-ochre absolute -top-4 -right-3 rotate-12" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+              <path d="M18 2L21.5 14.5L34 18L21.5 21.5L18 34L14.5 21.5L2 18L14.5 14.5L18 2Z" stroke="#141414" stroke-width="2"></path>
+            </svg>
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1we2OJXRfbKWsYbdXQqRbcXQSfDcMyMbwlCnU1hm_Px_I5W1v0M3aJClsosK0yK07CdLC_agbZghn-8EZq7mmurfTLubhm3PqwdRXVSU2Z_1Wuwj24ByHx5nJbcB5nQOsV0WHu4POKxUnO8fT-YzuT3ehIJntz_sT1Hy7sMzPJMbLTAxLep6RupRUT9mwVrkizX58XIzXz9FrgkIC5XAfL6d5WHUF1y-rXmP1rEka7XA_L3zf2EwSdBc" alt="Creatives filming behind-the-scenes video content for Milo Roasters" class="w-full h-56 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink" data-stitch-original-src="d9dcc2e246d096bb===../../images/collage_studio_3.jpg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">Video Editing • SMM</span>
+                <span data-design-text-token="hand-md" class="font-hand text-hand-md text-crimson tabular-nums">1.4M reel views</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">MILO ROASTERS — SHORT-FORM ENGINE</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Edited 40+ snappy behind-the-roaster reels with hand-drawn kinetic captions, driving a 3x spike in subscription boxes.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t-2 border-ink flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">40+ reels shipped</span>
+              <a href="../scribble-contact/ScribbleContactPage.html" class="font-label text-label-lg uppercase text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Build Similar →</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Bottom CTA Strip -->
+      <section class="w-full bg-ochre text-on-ochre border-t-2 border-ink py-gutter-xl">
+        <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center md:text-left">
+            <span data-design-text-token="hand-lg" class="font-hand text-hand-lg text-light-primary">ready to be our next receipt?</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-ochre">
+              LET&#39;S SKETCH YOUR CAMPAIGN
+            </h2>
+          </div>
+          <a href="../scribble-contact/ScribbleContactPage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow ink-shadow-press transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches ScribbleAgencyLanding.html shell) -->
+    <footer class="w-full border-t-2 border-ink bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">SCRIBBLE™</span>
+          <span data-design-text-token="hand-md" class="font-hand text-hand-md text-light-primary">made with ink &amp; caffeine</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          SMM • Digital Marketing • Video Editing • Software Dev • SEO
+        </p>
+        <a href="mailto:hello@scribble.studio" class="font-label text-label-lg text-light-on-surface hover:text-light-primary underline">
+          <span data-design-text-token="label-lg">hello@scribble.studio</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.case-filter-btn');
+      var cards = document.querySelectorAll('.case-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            b.classList.remove('bg-ochre', 'text-on-ochre');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-ochre', 'text-on-ochre');
+          cards.forEach(function (card) {
+            var tags = card.getAttribute('data-tags') || '';
+            if (filter === 'all' || tags.indexOf(filter) !== -1) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
