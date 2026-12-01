@@ -2,24 +2,33 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CasesExplorer } from '@/components/CasesExplorer';
+import { CASE_STUDIES } from '@/lib/scribble-data';
+import { JsonLd } from '@/components/JsonLd';
+import { pageMetadata, webPageSchema, breadcrumbSchema, itemListSchema } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Cases — SCRIBBLE™ Creative Studio',
-  description:
-    'Real client outcomes and recent receipts across Social Media, Digital Marketing, Video Editing, Software Engineering, and SEO.',
-};
+const TITLE = 'Marketing, SEO & Web Case Studies | SPPEEDY™';
+const DESCRIPTION =
+  'See client results across social media, paid ads, video editing, software development and SEO, with the problem, the work and the numbers.';
 
-export default async function CasesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ case?: string }>;
-}) {
-  const params = await searchParams;
-  const initialSlug = typeof params?.case === 'string' ? params.case : null;
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/cases',
+});
 
+export default function CasesPage() {
   return (
     <>
-      <CasesExplorer initialSlug={initialSlug} />
+      <JsonLd
+        graph={[
+          webPageSchema('CollectionPage', '/cases', TITLE, DESCRIPTION),
+          breadcrumbSchema([{ name: 'Case Studies', path: '/cases' }]),
+          itemListSchema(
+            CASE_STUDIES.map((c) => ({ name: c.shortTitle, path: `/cases/${c.slug}` }))
+          ),
+        ]}
+      />
+      <CasesExplorer />
 
       {/* Bottom CTA Strip */}
       <section className="w-full bg-ochre text-on-ochre border-t-2 border-ink py-gutter-xl">

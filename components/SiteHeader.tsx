@@ -24,11 +24,11 @@ export function SiteHeader() {
         {/* Zone 1: Single-element Brand wordmark */}
         <Link
           href="/"
-          aria-label="Scribble Studio home"
+          aria-label="Sppeedy Studio home"
           onClick={() => setMobileOpen(false)}
           className="font-headline text-headline-md tracking-tight text-light-on-surface hover:text-light-primary transition-colors whitespace-nowrap shrink-0"
         >
-          SCRIBBLE™
+          SPPEEDY™
         </Link>
 
         {/* Zone 2: 5 concise single-line text nav links */}

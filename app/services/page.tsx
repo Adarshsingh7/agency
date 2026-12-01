@@ -17,16 +17,76 @@ import {
   DoodleSquiggle,
   DoodleStar,
 } from '@/components/Doodles';
+import { JsonLd } from '@/components/JsonLd';
+import {
+  ORGANIZATION_ID,
+  absoluteUrl,
+  breadcrumbSchema,
+  pageMetadata,
+  webPageSchema,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Services — SCRIBBLE™ Creative Studio',
-  description:
-    'Social Media Management, Technical SEO, Digital Marketing, Video Editing, and Software Engineering at Scribble Studio.',
-};
+const SERVICES = [
+  {
+    anchor: 'social-media',
+    name: 'Social Media Management',
+    description:
+      'Content calendars, Reels and TikTok production, community management and creator partnerships.',
+  },
+  {
+    anchor: 'seo-card',
+    name: 'Search Engine Optimization',
+    description:
+      'Technical site audits, Core Web Vitals, topic and content clusters, schema and local SEO.',
+  },
+  {
+    anchor: 'digital-marketing',
+    name: 'Digital Marketing',
+    description:
+      'Meta, TikTok and Google Search campaigns with weekly creative testing and ROAS tracking.',
+  },
+  {
+    anchor: 'video-editing',
+    name: 'Video Editing',
+    description:
+      'Short-form retention edits, motion typography, sound design and color grading.',
+  },
+  {
+    anchor: 'software-development',
+    name: 'Software Development',
+    description:
+      'Custom web apps, fast marketing sites and e-commerce builds.',
+  },
+];
+
+const TITLE = 'SEO, Social Media, Video & Web Services | SPPEEDY™';
+const DESCRIPTION =
+  'Social media management, technical SEO, paid digital marketing, retention-focused video editing and custom Next.js development in one studio.';
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema('WebPage', '/services', TITLE, DESCRIPTION),
+          breadcrumbSchema([{ name: 'Services', path: '/services' }]),
+          ...SERVICES.map((service) => ({
+            '@type': 'Service',
+            '@id': `${absoluteUrl('/services')}#${service.anchor}`,
+            name: service.name,
+            serviceType: service.name,
+            description: service.description,
+            url: `${absoluteUrl('/services')}#${service.anchor}`,
+            provider: { '@id': ORGANIZATION_ID },
+          })),
+        ]}
+      />
       {/* Services Hero */}
       <section className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex flex-wrap items-center justify-between gap-gutter-md">
@@ -44,7 +104,10 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end border-b-2 border-ink pb-gutter-xl">
           <div className="lg:col-span-8 flex flex-col gap-gutter-sm">
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
-              SERVICES &amp; CRAFT
+              SERVICES &amp; CRAFT{' '}
+              <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
+                SMM, SEO, marketing, video editing &amp; software development
+              </span>
             </h1>
           </div>
           <div className="lg:col-span-4">
@@ -63,7 +126,9 @@ export default function ServicesPage() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
           {/* SMM Sketchy Card */}
-          <article className="relative h-full bg-blush text-on-blush border-2 border-ink sketch-border p-gutter-xl ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-lg">
+          <article
+            id="social-media"
+            className="relative h-full bg-blush text-on-blush border-2 border-ink sketch-border p-gutter-xl ink-shadow -rotate-1 flex flex-col justify-between gap-gutter-lg">
             <DoodleStar className="w-8 h-8 text-ochre absolute -top-4 -right-3 rotate-12" />
 
             <div className="flex flex-col gap-gutter-md">
@@ -244,6 +309,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             {/* Digital Marketing */}
             <Link
+              id="digital-marketing"
               href="/contact?service=Digital%20Marketing"
               className="group h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow ink-shadow-press -rotate-1 flex flex-col justify-between gap-gutter-md"
             >
@@ -269,6 +335,7 @@ export default function ServicesPage() {
 
             {/* Video Editing */}
             <Link
+              id="video-editing"
               href="/contact?service=Video%20Editing"
               className="group h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow ink-shadow-press rotate-1 flex flex-col justify-between gap-gutter-md"
             >
@@ -294,6 +361,7 @@ export default function ServicesPage() {
 
             {/* Software Dev */}
             <Link
+              id="software-development"
               href="/contact?service=Software%20Dev"
               className="group h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow ink-shadow-press -rotate-1 flex flex-col justify-between gap-gutter-md"
             >

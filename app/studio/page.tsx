@@ -4,12 +4,18 @@ import Link from 'next/link';
 import { STUDIO_IMAGES, STUDIO_LEADS } from '@/lib/scribble-data';
 import { ScribbleImage } from '@/components/ScribbleImage';
 import { DoodlePaperclip } from '@/components/Doodles';
+import { JsonLd } from '@/components/JsonLd';
+import { pageMetadata, webPageSchema, breadcrumbSchema } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Studio — SCRIBBLE™ Creative Studio',
-  description:
-    'Meet the 14 creatives, writers, video editors, SEOs, and software engineers behind Scribble Studio.',
-};
+const TITLE = 'About Our Creative & Engineering Studio | SPPEEDY™';
+const DESCRIPTION =
+  'Meet the 14 writers, video editors, SEOs and software engineers behind SPPEEDY™, and see how we audit, build and ship campaigns together.';
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/studio',
+});
 
 const PROCESS_STEPS = [
   {
@@ -38,6 +44,12 @@ const PROCESS_STEPS = [
 export default function StudioPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema('AboutPage', '/studio', TITLE, DESCRIPTION),
+          breadcrumbSchema([{ name: 'Studio', path: '/studio' }]),
+        ]}
+      />
       {/* Studio Hero */}
       <section
         id="studio-hero"
@@ -55,10 +67,13 @@ export default function StudioPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
-              THE STUDIO
+              THE STUDIO{' '}
+              <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
+                meet our creative and engineering team
+              </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              We started Scribble with two cameras, a shared Figma board, and a
+              We started Sppeedy with two cameras, a shared Figma board, and a
               refusal to make boring corporate decks. Today our writers,
               editors, SEOs, and engineers sit at the same table.
             </p>
@@ -101,6 +116,7 @@ export default function StudioPage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.studioDesk}
                 alt="Creative director sketching wireframes and doodles in a notebook"
+                sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink"
               />
             </div>
@@ -109,6 +125,7 @@ export default function StudioPage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.studioEditing}
                 alt="Video editor cutting reels on dual studio monitors"
+                sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-64 object-cover torn-edge-2 grayscale contrast-125 border-2 border-ink"
               />
               <span className="font-hand text-hand-md text-light-primary block text-center pt-gutter-sm">
@@ -124,6 +141,7 @@ export default function StudioPage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.caseKoda}
                 alt="Two creatives filming social media video content in the studio"
+                sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink"
               />
             </div>
@@ -174,7 +192,7 @@ export default function StudioPage() {
                 key={lead.name}
                 className={`${lead.bgClass} border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow-sm flex flex-col gap-gutter-xs`}
               >
-                <span className="font-title text-title-lg">{lead.name}</span>
+                <h3 className="font-title text-title-lg">{lead.name}</h3>
                 <span className="font-hand text-hand-md text-light-primary">
                   {lead.role}
                 </span>

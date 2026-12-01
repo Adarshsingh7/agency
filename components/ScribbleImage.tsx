@@ -11,6 +11,7 @@ interface ScribbleImageProps {
   height?: number;
   className?: string;
   priority?: boolean;
+  sizes?: string;
 }
 
 export function ScribbleImage({
@@ -20,6 +21,7 @@ export function ScribbleImage({
   height,
   className = '',
   priority = false,
+  sizes = '(max-width: 768px) 100vw, 640px',
 }: ScribbleImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -45,6 +47,7 @@ export function ScribbleImage({
       width={width}
       height={height}
       priority={priority}
+      sizes={sizes}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

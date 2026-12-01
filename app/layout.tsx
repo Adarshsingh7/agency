@@ -1,9 +1,19 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Anton, Caveat, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { PageTransition } from '@/components/PageTransition';
+import { JsonLd } from '@/components/JsonLd';
+import {
+  ORGANIZATION_ID,
+  SITE_DESCRIPTION,
+  SITE_EMAIL,
+  SITE_NAME,
+  SITE_URL,
+  WEBSITE_ID,
+  absoluteUrl,
+} from '@/lib/seo';
 
 const anton = Anton({
   weight: '400',
@@ -26,23 +36,64 @@ const caveat = Caveat({
   display: 'swap',
 });
 
+// Page-level title, description, canonical and social tags come from
+// pageMetadata() in each route, so no canonical is inherited by mistake.
 export const metadata: Metadata = {
-  title: 'SCRIBBLE™ — Hand-Drawn Digital Creative Agency',
-  description:
-    'Full-service creative & engineering studio specializing in SMM, Digital Marketing, Video Editing, Software Development, and Technical SEO.',
-  openGraph: {
-    title: 'SCRIBBLE™ — Hand-Drawn Digital Creative Agency',
-    description:
-      'Full-service creative & engineering studio specializing in SMM, Digital Marketing, Video Editing, Software Development, and Technical SEO.',
-    type: 'website',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'SCRIBBLE™ — Hand-Drawn Digital Creative Agency',
-    description:
-      'Full-service creative & engineering studio specializing in SMM, Digital Marketing, Video Editing, Software Development, and Technical SEO.',
-  },
+  // Set GOOGLE_SITE_VERIFICATION to verify the site in Search Console.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#F6F4EF',
+};
+
+const SITE_GRAPH = [
+  {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: SITE_NAME,
+    alternateName: 'Sppeedy Studio',
+    url: SITE_URL,
+    logo: absoluteUrl('/apple-icon'),
+    email: SITE_EMAIL,
+    description: SITE_DESCRIPTION,
+    foundingDate: '2021',
+    knowsAbout: [
+      'Social media management',
+      'Search engine optimization',
+      'Digital marketing',
+      'Video editing',
+      'Software development',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: SITE_URL,
+    name: SITE_NAME,
+    inLanguage: 'en',
+    publisher: { '@id': ORGANIZATION_ID },
+  },
+];
 
 export default function RootLayout({
   children,
@@ -58,9 +109,16 @@ export default function RootLayout({
         suppressHydrationWarning
         className="bg-light-surface text-light-on-surface font-body antialiased selection:bg-blush selection:text-on-blush overflow-x-hidden"
       >
+        <JsonLd graph={SITE_GRAPH} />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:border-2 focus:border-ink focus:bg-ochre focus:text-on-ochre"
+        >
+          Skip to content
+        </a>
         <div className="min-h-screen flex flex-col">
           <SiteHeader />
-          <main className="flex-1 flex flex-col">
+          <main id="main-content" className="flex-1 flex flex-col">
             <PageTransition>{children}</PageTransition>
           </main>
           <SiteFooter />

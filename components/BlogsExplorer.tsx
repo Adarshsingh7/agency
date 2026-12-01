@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { X, ArrowRight } from 'lucide-react';
-import { BLOG_ARTICLES, type BlogArticle } from '@/lib/scribble-data';
+import { ArrowRight } from 'lucide-react';
+import { BLOG_ARTICLES } from '@/lib/scribble-data';
 import { SketchVisualSlot } from './SketchVisualSlot';
 import { DoodlePaperclip } from './Doodles';
 
@@ -19,17 +19,6 @@ type TopicFilter = (typeof TOPIC_OPTIONS)[number]['id'];
 
 export function BlogsExplorer() {
   const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
-  const [openArticle, setOpenArticle] = useState<BlogArticle | null>(null);
-
-  useEffect(() => {
-    if (!openArticle) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpenArticle(null);
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [openArticle]);
-
   const featuredArticle = BLOG_ARTICLES.find((a) => a.featured);
   const gridArticles = BLOG_ARTICLES.filter((a) => !a.featured);
 
@@ -57,7 +46,10 @@ export function BlogsExplorer() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b-2 border-ink pb-gutter-xl">
           <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
-            THE SKETCHBOOK BLOG
+            THE SKETCHBOOK BLOG{' '}
+            <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
+              SEO, social media, video &amp; web dev notes
+            </span>
           </h1>
 
           <div
@@ -121,13 +113,12 @@ export function BlogsExplorer() {
                 {featuredArticle.excerpt}
               </p>
               <div className="pt-gutter-xs">
-                <button
-                  type="button"
-                  onClick={() => setOpenArticle(featuredArticle)}
-                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press font-label text-label-lg uppercase cursor-pointer"
+                <Link
+                  href={`/blogs/${featuredArticle.slug}`}
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press font-label text-label-lg uppercase"
                 >
                   Read Full Essay
-                </button>
+                </Link>
               </div>
             </div>
           </article>
@@ -149,14 +140,13 @@ export function BlogsExplorer() {
                 className={`h-full ${cardColors} border-2 border-ink sketch-border p-gutter-lg ink-shadow ${article.tilt} flex flex-col justify-between gap-gutter-md`}
               >
                 <div className="flex flex-col gap-gutter-md">
-                  <button
-                    type="button"
-                    onClick={() => setOpenArticle(article)}
-                    className="block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-DEFAULT"
+                  <Link
+                    href={`/blogs/${article.slug}`}
+                    className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-DEFAULT"
                     aria-label={`Read article: ${article.title}`}
                   >
                     <SketchVisualSlot visual={article.visual} heightClass="h-48" />
-                  </button>
+                  </Link>
 
                   <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
                     <span className="font-label text-label-sm uppercase text-light-primary">
@@ -167,15 +157,14 @@ export function BlogsExplorer() {
                     </span>
                   </div>
 
-                  <h3 className="font-headline text-headline-md uppercase">
-                    <button
-                      type="button"
-                      onClick={() => setOpenArticle(article)}
-                      className="text-left hover:text-light-primary transition-colors cursor-pointer"
+                  <h2 className="font-headline text-headline-md uppercase">
+                    <Link
+                      href={`/blogs/${article.slug}`}
+                      className="text-left hover:text-light-primary transition-colors"
                     >
                       {article.title}
-                    </button>
-                  </h3>
+                    </Link>
+                  </h2>
 
                   <p
                     className={`font-body text-body-md text-pretty ${
@@ -192,89 +181,19 @@ export function BlogsExplorer() {
                   <span className="font-label text-label-lg uppercase text-light-primary">
                     By {article.author}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setOpenArticle(article)}
-                    className="inline-flex items-center gap-1 font-label text-label-lg uppercase text-light-on-surface hover:text-light-primary underline cursor-pointer whitespace-nowrap"
+                  <Link
+                    href={`/blogs/${article.slug}`}
+                    className="inline-flex items-center gap-1 font-label text-label-lg uppercase text-light-on-surface hover:text-light-primary underline whitespace-nowrap"
                   >
                     <span>Read Note</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </Link>
                 </div>
               </article>
             );
           })}
         </div>
       </section>
-
-      {/* Essay Reader Modal */}
-      {openArticle && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="blog-modal-title"
-          className="fixed inset-0 z-50 bg-ink/70 flex items-center justify-center p-4"
-          onClick={() => setOpenArticle(null)}
-        >
-          <article
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-light-surface border-2 border-ink sketch-border p-gutter-xl ink-shadow flex flex-col gap-gutter-lg"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-gutter-md border-b-2 border-ink pb-gutter-md">
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-label-sm uppercase text-light-primary">
-                  {openArticle.categoryLabel} · {openArticle.readTime}
-                </span>
-                <h2
-                  id="blog-modal-title"
-                  className="font-headline text-headline-lg uppercase text-light-on-surface"
-                >
-                  {openArticle.title}
-                </h2>
-                <span className="font-hand text-hand-md text-crimson">
-                  {openArticle.author} — {openArticle.authorRole}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpenArticle(null)}
-                aria-label="Close essay"
-                className="w-10 h-10 rounded-full border-2 border-ink bg-light-surface-container-lowest flex items-center justify-center ink-shadow-sm cursor-pointer shrink-0"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="flex flex-col gap-gutter-md">
-              {openArticle.content.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="font-body text-body-lg text-light-on-surface leading-relaxed"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <div className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
-              <button
-                type="button"
-                onClick={() => setOpenArticle(null)}
-                className="px-gutter-lg py-gutter-sm rounded-full border-2 border-ink bg-light-surface-container-lowest font-label text-label-lg uppercase cursor-pointer"
-              >
-                Back to Blog
-              </button>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-gutter-xl py-gutter-sm rounded-full bg-ochre text-on-ochre border-2 border-ink ink-shadow-sm ink-shadow-press font-label text-label-lg uppercase"
-              >
-                <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </article>
-        </div>
-      )}
     </>
   );
 }

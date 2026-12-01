@@ -47,6 +47,8 @@ export type VisualSlot =
 export interface CaseStudy {
   id: string;
   slug: string;
+  seoTitle: string;
+  seoDescription: string;
   client: string;
   headline: string;
   shortTitle: string;
@@ -73,6 +75,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'koda-coffee',
     slug: 'koda-coffee',
+    seoTitle: 'Koda Coffee Case Study: 4.2x Organic Reach | SPPEEDY™',
+    seoDescription:
+      'How founder-narrated docu-reels and rebuilt local SEO pages gave Koda Coffee 4.2x organic reach and doubled cafe foot traffic in 90 days.',
     client: 'Koda Coffee',
     shortTitle: 'Koda Coffee — 4.2x Reach',
     shortSummary:
@@ -111,6 +116,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'veloce-bikes',
     slug: 'veloce-bikes',
+    seoTitle: 'Veloce Bikes Case Study: +185% ROAS | SPPEEDY™',
+    seoDescription:
+      'How 12 handheld commuter ad hooks on Meta and TikTok lifted Veloce Bikes’ return on ad spend by 185% and cut cost-per-order by 41%.',
     client: 'Veloce Bikes',
     shortTitle: 'Veloce Bikes — +185% ROAS',
     shortSummary:
@@ -150,6 +158,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'nori-health',
     slug: 'nori-health',
+    seoTitle: 'Nori Health Case Study: Next.js & SEO | SPPEEDY™',
+    seoDescription:
+      'How we moved Nori Health’s legacy patient portal to Next.js, reaching a 0.8s largest contentful paint and 64% more organic signups.',
     client: 'Nori Health',
     shortTitle: 'Nori Health — 0.8s Web App',
     shortSummary:
@@ -189,6 +200,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'milo-roasters',
     slug: 'milo-roasters',
+    seoTitle: 'Milo Roasters Case Study: 1.4M Reel Views | SPPEEDY™',
+    seoDescription:
+      'How 40+ short-form reels with kinetic captions earned Milo Roasters 1.4M organic views in 60 days and tripled subscription box sales.',
     client: 'Milo Roasters',
     shortTitle: 'Milo Roasters — 1.4M Views',
     shortSummary:
@@ -213,7 +227,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       challenge:
         'Milo Roasters had hours of raw roastery footage sitting on hard drives with zero consistent publishing cadence.',
       execution: [
-        'Built a custom Scribble kinetic caption template with tactile audio cues and rhythm cuts every 1.8 seconds.',
+        'Built a custom Sppeedy kinetic caption template with tactile audio cues and rhythm cuts every 1.8 seconds.',
         'Packaged 40+ vertical reels across Instagram, TikTok, and YouTube Shorts with punchy story arcs.',
         'Connected top-performing organic clips straight into retargeting funnels for roast subscriptions.',
       ],
@@ -229,6 +243,8 @@ export const CASE_STUDIES: CaseStudy[] = [
 export interface BlogArticle {
   id: string;
   slug: string;
+  seoTitle: string;
+  seoDescription: string;
   featured?: boolean;
   topic: ('smm' | 'seo' | 'video' | 'dev')[];
   categoryLabel: string;
@@ -247,6 +263,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'hand-drawn-brands',
     slug: 'why-hand-drawn-brands-win-in-an-ai-feed',
+    seoTitle: 'Why Hand-Drawn Brands Win in an AI Feed | SPPEEDY™',
+    seoDescription:
+      'When every feed looks like the same template, rough edges, handwritten notes and human pacing become a brand’s sharpest social media edge.',
     featured: true,
     topic: ['smm'],
     categoryLabel: 'Featured Essay · SMM',
@@ -266,13 +285,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content: [
       'Scroll any industry feed for thirty seconds and you will spot the exact same layout repeated twenty times: hyper-glossy 3D blobs, sterile sans-serif promises, and robotic captions that sound like they came off an assembly line.',
       'Paradoxically, the cheaper polished automation gets, the more valuable visible human craft becomes. When a prospective customer sees a torn-paper photo, a genuine margin note scribbled by the founder, or a handheld clip where someone actually laughs mid-sentence, their thumb stops.',
-      'At Scribble, we design every social calendar around three rules: show the hands doing the work, leave the rough draft lines visible when they tell a better story, and write like a real person replying to a friend rather than a corporate bulletin.',
+      'At Sppeedy, we design every social calendar around three rules: show the hands doing the work, leave the rough draft lines visible when they tell a better story, and write like a real person replying to a friend rather than a corporate bulletin.',
       'Across our last twelve client sprints, raw behind-the-scenes posts with handwritten callouts outperformed polished studio carousels by 3.4x in saves and shares—because people share things that feel alive.',
     ],
   },
   {
     id: 'three-second-hook',
     slug: 'the-3-second-hook-formula-for-reels',
+    seoTitle: 'The 3-Second Hook Formula for Reels | SPPEEDY™',
+    seoDescription:
+      'How to open short-form videos with visual pattern interrupts and tight on-screen headlines instead of talking-head intros viewers swipe past.',
     topic: ['smm', 'video'],
     categoryLabel: 'SMM · Video',
     readTime: '4 min read',
@@ -297,6 +319,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'technical-seo-checklist',
     slug: 'technical-seo-checklist-before-launch',
+    seoTitle: 'Technical SEO Checklist Before Launch | SPPEEDY™',
+    seoDescription:
+      'The canonical tag, XML sitemap, JSON-LD schema and Core Web Vitals checks we run before any client website or web app goes live.',
     topic: ['seo'],
     categoryLabel: 'SEO · Architecture',
     readTime: '6 min read',
@@ -316,13 +341,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tilt: '-rotate-1',
     content: [
       'Beautiful sites lose months of organic momentum when staging noindex headers leak into production or canonical URLs point to trailing-slash duplicates.',
-      'Before any Scribble site ships, our engineering and search leads run a 14-point launch gate: clean XML sitemaps, strict canonical tags, OpenGraph verification, Organization and FAQ JSON-LD validation, and sub-second LCP on mobile throttling.',
+      'Before any Sppeedy site ships, our engineering and search leads run a 14-point launch gate: clean XML sitemaps, strict canonical tags, OpenGraph verification, Organization and FAQ JSON-LD validation, and sub-second LCP on mobile throttling.',
       'Pair clean technical hygiene with tightly interlinked topic clusters and your marketing team stops fighting uphill against crawl budget waste.',
     ],
   },
   {
     id: 'cutting-for-retention',
     slug: 'cutting-for-retention-without-chaos',
+    seoTitle: 'Video Editing for Retention Without Chaos | SPPEEDY™',
+    seoDescription:
+      'Why sound design, story contrast and clean pacing beat flashy transitions when you want viewers to keep watching past the 30-second mark.',
     topic: ['video'],
     categoryLabel: 'Video Editing',
     readTime: '5 min read',
@@ -346,6 +374,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'pages-under-one-second',
     slug: 'keeping-interactive-pages-under-1-second',
+    seoTitle: 'Keeping Web Pages Under 1 Second | SPPEEDY™',
+    seoDescription:
+      'The bundle trimming, image sizing, server component and CSS animation patterns our developers use to keep marketing sites fast.',
     topic: ['dev'],
     categoryLabel: 'Software Dev',
     readTime: '4 min read',

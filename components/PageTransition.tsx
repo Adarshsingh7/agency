@@ -2,25 +2,15 @@
 
 import React from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, useReducedMotion } from 'motion/react';
 
+// CSS-only, transform-only transition: server HTML is always visible, so first
+// paint and LCP never wait on JavaScript.
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <>{children}</>;
-  }
 
   return (
-    <motion.div
-      key={pathname}
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="flex-1 flex flex-col"
-    >
+    <div key={pathname} className="page-enter flex-1 flex flex-col">
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ export function SiteFooter() {
             href="/"
             className="font-headline text-headline-md text-light-on-surface hover:text-light-primary transition-colors"
           >
-            SCRIBBLE™
+            SPPEEDY™
           </Link>
           <span className="font-hand text-hand-md text-light-primary">
             made with ink &amp; caffeine
@@ -22,7 +22,7 @@ export function SiteFooter() {
           className="flex flex-wrap items-center justify-center gap-gutter-md font-body text-body-md text-light-on-surface-variant"
         >
           <Link href="/services" className="hover:text-light-primary transition-colors">
-            SMM &amp; SEO
+            SMM &amp; SEO Services
           </Link>
           <span aria-hidden="true">·</span>
           <Link href="/cases" className="hover:text-light-primary transition-colors">

@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   PenTool,
@@ -19,6 +20,8 @@ import {
   DoodlePaperclip,
   DoodleStar,
 } from '@/components/Doodles';
+import { JsonLd } from '@/components/JsonLd';
+import { pageMetadata, webPageSchema } from '@/lib/seo';
 
 const MARQUEE_ITEMS = [
   'SMM',
@@ -28,9 +31,24 @@ const MARQUEE_ITEMS = [
   'SEO & SEARCH',
 ];
 
+const TITLE = 'SMM, SEO, Video & Web Dev Agency | SPPEEDY™';
+const DESCRIPTION =
+  'Hand-crafted digital growth from one studio: social media management, technical SEO, paid marketing, video editing and fast web development.';
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/',
+});
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema('WebPage', '/', TITLE, DESCRIPTION),
+        ]}
+      />
       {/* Hero Section */}
       <section className="relative max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl pb-section flex flex-col gap-gutter-lg">
         {/* Handwritten Margin Note + Doodle Arrow */}
@@ -56,6 +74,7 @@ export default function HomePage() {
           <ScribbleImage
             src={STUDIO_IMAGES.heroDoodle}
             alt="Five hand-drawn ink doodle characters representing social media, copywriting, digital marketing, software development, and video editing"
+            sizes="(max-width: 1280px) 100vw, 1216px"
             priority
             className="w-full max-h-[380px] object-contain mx-auto mix-blend-multiply brightness-105 contrast-105"
           />
@@ -78,7 +97,10 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end pt-gutter-sm">
           <div className="lg:col-span-8 flex flex-col gap-gutter-md">
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
-              SCRIBBLE STUDIO
+              SPPEEDY STUDIO{' '}
+              <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
+                Creative agency for SMM, SEO, video &amp; web development
+              </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               We pair unapologetically human creative—social media, video
@@ -108,7 +130,7 @@ export default function HomePage() {
       {/* Tilted Diagonal Cobalt-Blue Ribbon Ticker */}
       <div className="w-full py-gutter-lg overflow-hidden">
         <div className="bg-light-primary text-light-on-primary border-y-2 border-ink py-gutter-md -rotate-2 scale-105">
-          <div className="marquee-track items-center gap-gutter-xl">
+          <div className="marquee-track items-center gap-gutter-xl" aria-hidden="true">
             {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
               <React.Fragment key={`${item}-${idx}`}>
                 <span className="font-headline text-headline-md uppercase tracking-wider px-gutter-md whitespace-nowrap">
@@ -148,7 +170,7 @@ export default function HomePage() {
           {/* Left Column: SMM & Digital Marketing */}
           <div className="lg:col-span-4 flex flex-col gap-gutter-xl">
             <Link
-              href="/services#featured-services"
+              href="/services#social-media"
               className="group bg-light-surface-container-lowest border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press -rotate-1 flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-gutter-sm">
@@ -172,7 +194,7 @@ export default function HomePage() {
             </Link>
 
             <Link
-              href="/services#supporting-services"
+              href="/services#digital-marketing"
               className="group bg-blush text-on-blush border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press rotate-1 lg:translate-x-4 flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-gutter-sm">
@@ -202,6 +224,7 @@ export default function HomePage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.servicesCenter}
                 alt="Hand-drawn studio mascot surrounded by lavender and pink botanical shapes"
+                sizes="340px"
                 className="w-full rounded-lg mix-blend-multiply brightness-105 contrast-105"
               />
               <DoodleStar className="w-9 h-9 text-ochre absolute -top-3 -right-2 rotate-12" />
@@ -233,7 +256,7 @@ export default function HomePage() {
           {/* Right Column: Video Editing & Software Dev */}
           <div className="lg:col-span-4 flex flex-col gap-gutter-xl">
             <Link
-              href="/services#supporting-services"
+              href="/services#video-editing"
               className="group bg-light-surface-container-lowest border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press rotate-2 flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-gutter-sm">
@@ -257,7 +280,7 @@ export default function HomePage() {
             </Link>
 
             <Link
-              href="/services#supporting-services"
+              href="/services#software-development"
               className="group bg-light-surface-container-lowest border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press -rotate-1 lg:-translate-x-3 flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-gutter-sm">
@@ -290,12 +313,12 @@ export default function HomePage() {
       >
         <div className="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
           <div className="flex flex-col items-center text-center gap-gutter-sm">
-            <h2 className="font-hand text-hand-lg text-light-primary uppercase tracking-wide">
+            <p className="font-hand text-hand-lg text-light-primary uppercase tracking-wide">
               IT&apos;S A PLEASURE TO MEET YOU!
-            </h2>
-            <p className="font-display text-display-lg uppercase text-on-blush text-balance">
-              INSIDE THE STUDIO
             </p>
+            <h2 className="font-display text-display-lg uppercase text-on-blush text-balance">
+              INSIDE THE STUDIO
+            </h2>
             <div className="flex items-center gap-gutter-sm flex-wrap justify-center">
               <span className="font-hand text-hand-md text-light-primary">
                 14 CREATIVES, 2021–2026
@@ -312,6 +335,7 @@ export default function HomePage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.studioDesk}
                 alt="Creative director sketching wireframes and doodles in a notebook"
+                sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink"
               />
             </div>
@@ -321,6 +345,7 @@ export default function HomePage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.studioEditing}
                 alt="Video editor cutting reels on dual studio monitors"
+                sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-64 object-cover torn-edge-2 grayscale contrast-125 border-2 border-ink"
               />
               <span className="font-hand text-hand-md text-light-primary block text-center pt-gutter-sm">
@@ -337,6 +362,7 @@ export default function HomePage() {
               <ScribbleImage
                 src={STUDIO_IMAGES.caseKoda}
                 alt="Two creatives filming social media video content in the studio"
+                sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink"
               />
               <DoodleLoopScribble className="w-14 h-14 text-light-primary absolute -bottom-6 -right-4" />
@@ -361,7 +387,7 @@ export default function HomePage() {
               {CASE_STUDIES.slice(0, 3).map((cs) => (
                 <Link
                   key={cs.id}
-                  href={`/cases?case=${encodeURIComponent(cs.slug)}`}
+                  href={`/cases/${cs.slug}`}
                   className="h-full flex flex-col justify-between gap-gutter-md bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press"
                 >
                   <div className="flex flex-col gap-gutter-sm">
@@ -374,7 +400,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1 font-label text-label-lg uppercase text-light-primary">
-                    <span>Read Case</span>
+                    <span>Read {cs.client} case study</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </Link>

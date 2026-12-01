@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const referenceId = `SCR-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const referenceId = `SPD-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
     return NextResponse.json(
       {
