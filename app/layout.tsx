@@ -9,6 +9,7 @@ import {
   ORGANIZATION_ID,
   SITE_DESCRIPTION,
   SITE_EMAIL,
+  SITE_LOCATION,
   SITE_NAME,
   SITE_URL,
   WEBSITE_ID,
@@ -76,7 +77,13 @@ const SITE_GRAPH = [
     logo: absoluteUrl('/apple-icon'),
     email: SITE_EMAIL,
     description: SITE_DESCRIPTION,
-    foundingDate: '2021',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE_LOCATION.city,
+      addressRegion: SITE_LOCATION.region,
+      addressCountry: SITE_LOCATION.country,
+    },
+    areaServed: 'Worldwide',
     knowsAbout: [
       'Social media management',
       'Search engine optimization',

@@ -40,7 +40,7 @@ export function BlogsExplorer() {
             notes from the studio desk!
           </span>
           <span className="font-hand text-hand-md text-crimson rotate-2 min-w-0">
-            fresh ink weekly ✦
+            filter by topic ✦
           </span>
         </div>
 
@@ -103,7 +103,7 @@ export function BlogsExplorer() {
                   ·
                 </span>
                 <span className="font-hand text-hand-md text-light-primary">
-                  {featuredArticle.author} · {featuredArticle.readTime}
+                  {featuredArticle.readTime}
                 </span>
               </div>
               <h2 className="font-headline text-headline-lg uppercase text-on-blush text-balance">
@@ -179,7 +179,7 @@ export function BlogsExplorer() {
 
                 <div className="pt-gutter-sm border-t-2 border-ink flex items-center justify-between gap-gutter-md">
                   <span className="font-label text-label-lg uppercase text-light-primary">
-                    By {article.author}
+                    Studio note
                   </span>
                   <Link
                     href={`/blogs/${article.slug}`}

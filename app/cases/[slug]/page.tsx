@@ -11,6 +11,8 @@ import {
   ORGANIZATION_ID,
   absoluteUrl,
   breadcrumbSchema,
+  entryDates,
+  formatDisplayDate,
   pageMetadata,
   webPageSchema,
 } from '@/lib/seo';
@@ -27,11 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = CASE_STUDIES.find((c) => c.slug === slug);
   if (!item) return {};
+  const dates = entryDates(item);
   return pageMetadata({
     title: item.seoTitle,
     description: item.seoDescription,
     path: `/cases/${item.slug}`,
     type: 'article',
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
   });
 }
 
@@ -41,13 +46,14 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!item) notFound();
 
   const path = `/cases/${item.slug}`;
+  const dates = entryDates(item);
   const contactHref = `/contact?service=${encodeURIComponent(item.primaryService)}&ref=${encodeURIComponent(item.client)}`;
 
   return (
     <>
       <JsonLd
         graph={[
-          webPageSchema('WebPage', path, item.seoTitle, item.seoDescription),
+          webPageSchema('WebPage', path, item.seoTitle, item.seoDescription, dates),
           breadcrumbSchema([
             { name: 'Case Studies', path: '/cases' },
             { name: item.client, path },
@@ -56,6 +62,8 @@ export default async function CaseStudyPage({ params }: Props) {
             '@type': 'Article',
             headline: item.headline,
             description: item.seoDescription,
+            datePublished: dates.published,
+            dateModified: dates.modified,
             author: { '@id': ORGANIZATION_ID },
             publisher: { '@id': ORGANIZATION_ID },
             mainEntityOfPage: { '@id': `${absoluteUrl(path)}#webpage` },
@@ -76,6 +84,20 @@ export default async function CaseStudyPage({ params }: Props) {
           <h1 className="font-display text-display-lg uppercase text-light-on-surface text-balance">
             {item.headline}
           </h1>
+          <p className="font-hand text-hand-md text-crimson">
+            <time dateTime={dates.published}>
+              {formatDisplayDate(dates.published)}
+            </time>
+            {dates.modified !== dates.published && (
+              <>
+                {' '}
+                · Updated{' '}
+                <time dateTime={dates.modified}>
+                  {formatDisplayDate(dates.modified)}
+                </time>
+              </>
+            )}
+          </p>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
             {item.summary}
           </p>

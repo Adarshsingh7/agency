@@ -14,17 +14,6 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   // Publishes source maps with the production JavaScript (readable by anyone).
   productionBrowserSourceMaps: true,
-  async redirects() {
-    // Old modal deep links now have their own pages.
-    return [
-      {
-        source: '/cases',
-        has: [{type: 'query', key: 'case', value: '(?<slug>koda-coffee|veloce-bikes|nori-health|milo-roasters)'}],
-        destination: '/cases/:slug',
-        permanent: true,
-      },
-    ];
-  },
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],

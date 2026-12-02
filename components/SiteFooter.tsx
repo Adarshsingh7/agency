@@ -13,7 +13,7 @@ export function SiteFooter() {
             SPPEEDY™
           </Link>
           <span className="font-hand text-hand-md text-light-primary">
-            made with ink &amp; caffeine
+            made with ink &amp; caffeine in Kanpur, Uttar Pradesh
           </span>
         </div>
 
@@ -43,10 +43,10 @@ export function SiteFooter() {
         </nav>
 
         <a
-          href="mailto:hello@scribble.studio"
+          href="mailto:info@sppeedy.com"
           className="font-label text-label-lg text-light-on-surface hover:text-light-primary underline whitespace-nowrap shrink-0"
         >
-          hello@scribble.studio
+          info@sppeedy.com
         </a>
       </div>
     </footer>

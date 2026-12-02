@@ -43,7 +43,7 @@ const SERVICES = [
     anchor: 'digital-marketing',
     name: 'Digital Marketing',
     description:
-      'Meta, TikTok and Google Search campaigns with weekly creative testing and ROAS tracking.',
+      'Meta, TikTok and Google Search campaigns with weekly creative testing and performance tracking.',
   },
   {
     anchor: 'video-editing',
@@ -59,9 +59,41 @@ const SERVICES = [
   },
 ];
 
+const FAQS = [
+  {
+    question: 'Where do you work?',
+    answer:
+      'We are based in Kanpur, Uttar Pradesh, India, and offer our services to clients worldwide.',
+  },
+  {
+    question: 'Who do you work with?',
+    answer:
+      'Our services are a good fit for local businesses, startups and online stores. If you are something else, tell us what you need.',
+  },
+  {
+    question: 'How much do your services cost?',
+    answer:
+      'We aim to be budget-friendly. Every quote is based on your goals and scope, so you can start with only what you need.',
+  },
+  {
+    question: 'How long does a project take?',
+    answer:
+      'It depends on the service and the size of the project. We discuss the timeline with you based on your brief.',
+  },
+  {
+    question: 'Which services do you offer?',
+    answer:
+      'Social media management, SEO, digital marketing, video editing and software development. Choose one or combine them.',
+  },
+  {
+    question: 'How quickly do you reply?',
+    answer: 'We reply within 24 hours, 7 days a week.',
+  },
+];
+
 const TITLE = 'SEO, Social Media, Video & Web Services | SPPEEDY™';
 const DESCRIPTION =
-  'Social media management, technical SEO, paid digital marketing, retention-focused video editing and custom Next.js development in one studio.';
+  'Social media, SEO, digital marketing, video editing and Next.js development from our Kanpur studio, for clients worldwide.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -84,6 +116,7 @@ export default function ServicesPage() {
             description: service.description,
             url: `${absoluteUrl('/services')}#${service.anchor}`,
             provider: { '@id': ORGANIZATION_ID },
+            areaServed: 'Worldwide',
           })),
         ]}
       />
@@ -113,7 +146,7 @@ export default function ServicesPage() {
           <div className="lg:col-span-4">
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
               Two flagship growth engines—Social Media and SEO—backed by our
-              in-house video, paid ads, and software engineering bench.
+              video, paid ads, and software engineering services, from Kanpur to clients worldwide, at budget-friendly rates.
             </p>
           </div>
         </div>
@@ -185,7 +218,7 @@ export default function ServicesPage() {
 
             <footer className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
               <span className="font-hand text-hand-md text-light-primary">
-                starts in 7 days
+                tell us your goals
               </span>
               <Link
                 href="/contact?service=SMM"
@@ -228,7 +261,7 @@ export default function ServicesPage() {
                     Organic Search Index
                   </span>
                   <span className="font-hand text-hand-md text-crimson">
-                    +64% organic lift
+                    how SEO builds
                   </span>
                 </div>
                 <div className="flex items-end gap-3 h-24 pt-2" aria-hidden="true">
@@ -269,7 +302,7 @@ export default function ServicesPage() {
 
             <footer className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
               <span className="font-hand text-hand-md text-light-primary">
-                full audit in 5 days
+                starts with a site audit
               </span>
               <Link
                 href="/contact?service=SEO"
@@ -325,7 +358,7 @@ export default function ServicesPage() {
                 </p>
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   Meta, TikTok, and Google Search campaigns with weekly creative
-                  testing and transparent ROAS tracking.
+                  testing and clear performance tracking.
                 </p>
               </div>
               <span className="font-label text-label-sm uppercase text-light-primary">
@@ -386,6 +419,26 @@ export default function ServicesPage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Common questions: plain answers that search and AI tools can quote */}
+      <section
+        id="faq"
+        className="max-w-[800px] w-full mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg"
+      >
+        <h2 className="font-headline text-headline-lg uppercase text-light-on-surface">
+          Common questions
+        </h2>
+        <dl className="flex flex-col gap-gutter-lg">
+          {FAQS.map((faq) => (
+            <div key={faq.question} className="flex flex-col gap-gutter-xs border-b-2 border-ink pb-gutter-md">
+              <dt className="font-title text-title-lg">{faq.question}</dt>
+              <dd className="font-body text-body-md text-light-on-surface-variant">
+                {faq.answer}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );

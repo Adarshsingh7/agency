@@ -2,17 +2,22 @@ import type { Metadata } from 'next';
 
 /**
  * Production origin used for canonicals, sitemap, robots, Open Graph and JSON-LD.
- * Set NEXT_PUBLIC_SITE_URL at build time. The fallback is derived from the
- * studio's contact email domain.
+ * Set NEXT_PUBLIC_SITE_URL at build time. The fallback is the production domain.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://scribble.studio'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://sppeedy.com'
 ).replace(/\/+$/, '');
 
 export const SITE_NAME = 'SPPEEDY™ Creative Studio';
-export const SITE_EMAIL = 'hello@scribble.studio';
+export const SITE_EMAIL = 'info@sppeedy.com';
+export const SITE_LOCATION = {
+  city: 'Kanpur',
+  region: 'Uttar Pradesh',
+  country: 'IN',
+  label: 'Kanpur, Uttar Pradesh, India',
+} as const;
 export const SITE_DESCRIPTION =
-  'Creative and engineering studio for social media management, digital marketing, video editing, software development and technical SEO.';
+  'Budget-friendly studio in Kanpur, India offering social media, digital marketing, video editing, software development and SEO to clients worldwide.';
 
 export const OG_IMAGE = {
   url: '/opengraph-image',
@@ -33,6 +38,27 @@ interface PageSeo {
   path: string;
   type?: 'website' | 'article';
   authors?: string[];
+  /** ISO 8601 dates, used for article Open Graph tags. */
+  publishedTime?: string;
+  modifiedTime?: string;
+}
+
+/** Published and modified dates for an entry, modified defaulting to published. */
+export function entryDates(entry: { publishedAt: string; updatedAt?: string }) {
+  return {
+    published: entry.publishedAt,
+    modified: entry.updatedAt ?? entry.publishedAt,
+  };
+}
+
+/** "Dec 3, 2026". Pinned to UTC so the date never shifts with the server's zone. */
+export function formatDisplayDate(iso: string) {
+  return new Date(iso).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 }
 
 // Next.js replaces (does not deep-merge) nested openGraph/twitter objects,
@@ -43,6 +69,8 @@ export function pageMetadata({
   path,
   type = 'website',
   authors,
+  publishedTime,
+  modifiedTime,
 }: PageSeo): Metadata {
   const shared = {
     title,
@@ -59,7 +87,7 @@ export function pageMetadata({
     alternates: { canonical: absoluteUrl(path) },
     openGraph:
       type === 'article'
-        ? { ...shared, type: 'article', authors }
+        ? { ...shared, type: 'article', authors, publishedTime, modifiedTime }
         : { ...shared, type: 'website' },
     twitter: {
       card: 'summary_large_image',
@@ -77,7 +105,8 @@ export function webPageSchema(
   type: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage',
   path: string,
   name: string,
-  description: string
+  description: string,
+  dates?: { published: string; modified: string }
 ) {
   return {
     '@type': type,
@@ -85,6 +114,7 @@ export function webPageSchema(
     url: absoluteUrl(path),
     name,
     description,
+    ...(dates && { datePublished: dates.published, dateModified: dates.modified }),
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORGANIZATION_ID },

@@ -6,11 +6,16 @@ import { BriefForm } from '@/components/BriefForm';
 import { ContactBriefForm } from '@/components/ContactBriefForm';
 import { DoodleArrowUpRight, DoodlePaperclip } from '@/components/Doodles';
 import { JsonLd } from '@/components/JsonLd';
-import { pageMetadata, webPageSchema, breadcrumbSchema } from '@/lib/seo';
+import {
+  SITE_LOCATION,
+  pageMetadata,
+  webPageSchema,
+  breadcrumbSchema,
+} from '@/lib/seo';
 
-const TITLE = 'Contact Us: Start a Project | SPPEEDY™ Studio';
+const TITLE = 'Contact SPPEEDY™ Studio in Kanpur, Uttar Pradesh';
 const DESCRIPTION =
-  'Tell us about your social media, SEO, digital marketing, video editing or software project. Send a short brief and we reply within 24 hours.';
+  'Contact our Kanpur studio for budget-friendly social media, SEO, video or software help, worldwide. We reply within 24 hours.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -39,7 +44,7 @@ export default function ContactPage() {
           <DoodleArrowUpRight className="w-10 h-6 text-light-primary" />
         </div>
         <span className="font-hand text-hand-md text-crimson rotate-2 min-w-0">
-          replies within 24 hours ✦
+          replies within 24 hours, all days ✦
         </span>
       </div>
 
@@ -50,13 +55,23 @@ export default function ContactPage() {
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
               DROP A NOTE{' '}
               <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
-                contact our creative studio
+                contact our creative studio in Kanpur
               </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              Whether you need a full SMM engine, technical SEO, video editing,
+              We&apos;re based in Kanpur, Uttar Pradesh. Whether you need a full SMM engine, technical SEO, video editing,
               or a custom web app, tell us what you&apos;re building.
             </p>
+            <address className="not-italic font-body text-body-md text-light-on-surface">
+              <strong>Location:</strong> {SITE_LOCATION.label}
+              <br />
+              <strong>Serving:</strong> clients worldwide
+              <br />
+              <strong>Pricing:</strong> budget-friendly, quoted to fit your
+              project
+              <br />
+              <strong>Replies:</strong> within 24 hours, 7 days a week
+            </address>
           </div>
 
           <div className="w-full max-w-[360px]">
@@ -78,12 +93,11 @@ export default function ContactPage() {
             <p className="font-body text-body-md">
               Prefer a quick email? Write us directly at{' '}
               <a
-                href="mailto:hello@scribble.studio"
+                href="mailto:info@sppeedy.com"
                 className="font-label text-label-lg underline hover:text-light-primary"
               >
-                hello@scribble.studio
-              </a>{' '}
-              or book a 20-minute coffee chat.
+                info@sppeedy.com
+              </a>.
             </p>
           </aside>
         </div>

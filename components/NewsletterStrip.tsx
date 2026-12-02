@@ -39,7 +39,7 @@ export function NewsletterStrip() {
       <div className="max-w-[1280px] mx-auto px-gutter-lg md:px-page-margin flex flex-col lg:flex-row items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs text-center lg:text-left">
           <span className="font-hand text-hand-lg text-light-primary">
-            one short note every friday
+            short notes from our studio
           </span>
           <h2 className="font-headline text-headline-lg uppercase text-on-ochre">
             GET THE SKETCHBOOK DISPATCH

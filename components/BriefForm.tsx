@@ -11,8 +11,6 @@ interface BriefFormProps {
   initialReference?: string | null;
 }
 
-const BUDGET_OPTIONS = ['Under $5k', '$5k – $15k', '$15k+'] as const;
-
 export function BriefForm({
   variant = 'landing',
   initialService = null,
@@ -26,7 +24,6 @@ export function BriefForm({
     }
     return isContact ? ['SMM', 'SEO'] : ['SMM'];
   });
-  const [budget, setBudget] = useState<string>('$5k – $15k');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState(() =>
@@ -70,7 +67,6 @@ export function BriefForm({
           email,
           notes,
           services: selectedServices,
-          budget: isContact ? budget : undefined,
         }),
       });
       const data = await res.json();
@@ -142,7 +138,7 @@ export function BriefForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Maya at Koda Coffee"
+            placeholder="e.g. your name or business"
             className={`w-full px-gutter-md py-gutter-sm border-2 border-ink font-body text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary ${
               isContact
                 ? 'sketch-input bg-light-surface text-light-on-surface'
@@ -177,39 +173,10 @@ export function BriefForm({
         </label>
       </div>
 
-      {isContact && (
-        <div className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-lg text-light-on-surface">
-            4. Rough Budget
-          </span>
-          <div className="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-label="Rough budget">
-            {BUDGET_OPTIONS.map((option) => {
-              const active = budget === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setBudget(option)}
-                  className={`px-gutter-md py-gutter-xs rounded-full border-2 border-ink font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-light-secondary-container text-light-on-secondary-container'
-                      : 'bg-light-surface text-light-on-surface hover:bg-light-surface-container-low'
-                  }`}
-                >
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
       <label className="flex flex-col gap-gutter-xs">
         <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
           <span className="font-label text-label-lg text-light-on-surface">
-            {isContact ? '5. Sketch Out Your Idea' : 'Quick Project Notes'}
+            {isContact ? '4. Sketch Out Your Idea' : 'Quick Project Notes'}
           </span>
           {isContact && (
             <span className="font-hand text-hand-md text-light-primary">
@@ -278,8 +245,8 @@ export function BriefForm({
             <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>
               {isContact
-                ? `Sent! Ref ${receipt.referenceId} · Talk soon ✦`
-                : `Got it! (${receipt.referenceId}) We'll sketch a reply within 24h ✦`}
+                ? `Sent! Ref ${receipt.referenceId} · We reply within 24 hours ✦`
+                : `Got it! (${receipt.referenceId}) We reply within 24 hours, all days ✦`}
             </span>
           </div>
         )}

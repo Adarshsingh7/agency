@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 132 }}>SPPEEDY™</div>
           <div style={{ display: 'flex', fontSize: 46 }}>
-            Creative and engineering studio
+            Creative studio in Kanpur, Uttar Pradesh
           </div>
         </div>
         <div

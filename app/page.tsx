@@ -8,9 +8,8 @@ import {
   Search,
   Clapperboard,
   Terminal,
-  ArrowRight,
 } from 'lucide-react';
-import { CASE_STUDIES, STUDIO_IMAGES } from '@/lib/scribble-data';
+import { STUDIO_IMAGES } from '@/lib/scribble-data';
 import { ScribbleImage } from '@/components/ScribbleImage';
 import { BriefForm } from '@/components/BriefForm';
 import {
@@ -31,9 +30,9 @@ const MARQUEE_ITEMS = [
   'SEO & SEARCH',
 ];
 
-const TITLE = 'SMM, SEO, Video & Web Dev Agency | SPPEEDY™';
+const TITLE = 'SEO, SMM & Web Agency in Kanpur | SPPEEDY™';
 const DESCRIPTION =
-  'Hand-crafted digital growth from one studio: social media management, technical SEO, paid marketing, video editing and fast web development.';
+  'Budget-friendly social media, SEO, marketing, video and web development from Kanpur, India, for businesses worldwide.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -64,7 +63,7 @@ export default function HomePage() {
               order first, chaos later ✦
             </span>
             <span className="font-label text-label-sm uppercase px-gutter-md py-gutter-xs rounded-full bg-ochre text-on-ochre border-2 border-ink -rotate-2">
-              Q1 Slots Open
+              24h replies, all days
             </span>
           </div>
         </div>
@@ -99,13 +98,14 @@ export default function HomePage() {
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
               SPPEEDY STUDIO{' '}
               <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
-                Creative agency for SMM, SEO, video &amp; web development
+                Creative agency in Kanpur for SMM, SEO, video &amp; web development
               </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               We pair unapologetically human creative—social media, video
               editing, and sharp campaigns—with fast software engineering and
-              technical SEO.
+              technical SEO. Budget-friendly services from Kanpur, Uttar Pradesh for
+              local businesses, startups and online stores worldwide.
             </p>
           </div>
 
@@ -317,11 +317,11 @@ export default function HomePage() {
               IT&apos;S A PLEASURE TO MEET YOU!
             </p>
             <h2 className="font-display text-display-lg uppercase text-on-blush text-balance">
-              INSIDE THE STUDIO
+              HOW WE CREATE
             </h2>
             <div className="flex items-center gap-gutter-sm flex-wrap justify-center">
               <span className="font-hand text-hand-md text-light-primary">
-                14 CREATIVES, 2021–2026
+                BASED IN KANPUR, UTTAR PRADESH
               </span>
               <DoodleDoubleUnderline className="w-24 h-3 text-light-primary" />
             </div>
@@ -349,7 +349,7 @@ export default function HomePage() {
                 className="w-full h-64 object-cover torn-edge-2 grayscale contrast-125 border-2 border-ink"
               />
               <span className="font-hand text-hand-md text-light-primary block text-center pt-gutter-sm">
-                editing till midnight (sometimes)
+                cuts, captions &amp; sound
               </span>
             </div>
 
@@ -361,7 +361,7 @@ export default function HomePage() {
               />
               <ScribbleImage
                 src={STUDIO_IMAGES.caseKoda}
-                alt="Two creatives filming social media video content in the studio"
+                alt="Iced coffee cup being filmed for a social media video"
                 sizes="(max-width: 768px) 300px, 340px"
                 className="w-full h-72 object-cover torn-edge-1 grayscale contrast-125 border-2 border-ink"
               />
@@ -369,43 +369,21 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Selected Case Studies */}
-          <div id="work" className="pt-gutter-lg flex flex-col gap-gutter-lg">
-            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              <h3 className="font-headline text-headline-lg uppercase text-on-blush">
-                RECENT RECEIPTS
-              </h3>
-              <Link
-                href="/studio"
-                className="font-hand text-hand-md text-light-primary hover:underline"
-              >
-                real numbers, zero vanity metrics · meet the studio →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-              {CASE_STUDIES.slice(0, 3).map((cs) => (
-                <Link
-                  key={cs.id}
-                  href={`/cases/${cs.slug}`}
-                  className="h-full flex flex-col justify-between gap-gutter-md bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press"
-                >
-                  <div className="flex flex-col gap-gutter-sm">
-                    <span className="font-label text-label-sm text-light-primary uppercase">
-                      {cs.servicesLabel}
-                    </span>
-                    <h4 className="font-title text-title-lg">{cs.shortTitle}</h4>
-                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                      {cs.shortSummary}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 font-label text-label-lg uppercase text-light-primary">
-                    <span>Read {cs.client} case study</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
+          {/* Case studies placeholder */}
+          <div id="work" className="pt-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+            <h3 className="font-headline text-headline-lg uppercase text-on-blush">
+              CASE STUDIES COMING SOON
+            </h3>
+            <p className="font-body text-body-md max-w-prose text-pretty">
+              We&apos;ll publish client work here once we have results we can
+              show and permission to share them.
+            </p>
+            <Link
+              href="/studio"
+              className="font-hand text-hand-md text-light-primary hover:underline"
+            >
+              see how we work →
+            </Link>
           </div>
         </div>
       </section>
@@ -424,8 +402,8 @@ export default function HomePage() {
               LET&apos;S SKETCH YOUR NEXT LAUNCH
             </h2>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              Tell us which services you need—we&apos;ll reply within one
-              business day with a plain-spoken plan and ballpark timeline.
+              Tell us which services you need—we&apos;ll reply within 24 hours,
+              any day of the week, with a plain-spoken plan and ballpark timeline.
             </p>
           </div>
 
