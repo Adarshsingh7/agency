@@ -45,7 +45,8 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
 export type VisualSlot =
   | {
       kind: 'photo';
-      src: StaticImageData;
+      /** A bundled image, or an absolute URL for images added from the dashboard. */
+      src: StaticImageData | string;
       alt: string;
     }
   | {
@@ -111,6 +112,16 @@ export interface BlogArticle {
   content: ArticleBlock[];
   /** Pages the article's facts come from, listed under "Sources". */
   sources?: ArticleSource[];
+  /** Extra SEO / GEO fields, filled for articles written in the dashboard. */
+  keywords?: string[];
+  /** Short answer-first bullets shown at the top (good for AI answer engines). */
+  keyTakeaways?: string[];
+  faqs?: { question: string; answer: string }[];
+  author?: string;
+  /** Absolute URL used for Open Graph / JSON-LD images. */
+  imageUrl?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
 }
 
 /** Read time is calculated from the content, so it is not stored per article. */

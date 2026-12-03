@@ -40,6 +40,26 @@ export function ScribbleImage({
     );
   }
 
+  // Images added from the dashboard come from any host, so they skip the
+  // next/image optimizer (which only allows configured hosts).
+  if (typeof src === 'string') {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={className}
+      />
+    );
+  }
+
   return (
     <Image
       src={src}

@@ -130,16 +130,20 @@ export default function HomePage() {
       {/* Tilted Diagonal Cobalt-Blue Ribbon Ticker */}
       <div className="w-full py-gutter-lg overflow-hidden">
         <div className="bg-light-primary text-light-on-primary border-y-2 border-ink py-gutter-md -rotate-2 scale-105">
-          <div className="marquee-track items-center gap-gutter-xl" aria-hidden="true">
-            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-              <React.Fragment key={`${item}-${idx}`}>
-                <span className="font-headline text-headline-md uppercase tracking-wider px-gutter-md whitespace-nowrap">
-                  {item}
-                </span>
-                <span aria-hidden="true" className="text-title-lg">
-                  ✦
-                </span>
-              </React.Fragment>
+          <div className="marquee-track" aria-hidden="true">
+            {[0, 1].map((group) => (
+              <div className="marquee-group" key={group}>
+                {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                  <React.Fragment key={`${item}-${idx}`}>
+                    <span className="font-headline text-headline-md uppercase tracking-wider px-gutter-md whitespace-nowrap">
+                      {item}
+                    </span>
+                    <span aria-hidden="true" className="text-title-lg">
+                      ✦
+                    </span>
+                  </React.Fragment>
+                ))}
+              </div>
             ))}
           </div>
         </div>

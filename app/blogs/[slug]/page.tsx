@@ -3,8 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BLOG_ARTICLES } from '@/lib/scribble-data';
-import { ArticleBody } from '@/components/ArticleBody';
-import { blocksToText, countWords } from '@/lib/article-content';
+import { getAllArticles, getArticleBySlug } from '@/lib/posts';
+import { ArticleBody, InlineText } from '@/components/ArticleBody';
+import { blocksToText, countWords, stripLinks } from '@/lib/article-content';
 import { SketchVisualSlot } from '@/components/SketchVisualSlot';
 import { NewsletterStrip } from '@/components/NewsletterStrip';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -21,7 +22,10 @@ import {
   webPageSchema,
 } from '@/lib/seo';
 
-export const dynamicParams = false;
+// Built-in articles are prerendered; dashboard posts render on first request and
+// are refreshed right away when saved (see lib/revalidate.ts).
+export const dynamicParams = true;
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return BLOG_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -31,7 +35,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = BLOG_ARTICLES.find((a) => a.slug === slug);
+  const article = await getArticleBySlug(slug);
   if (!article) return {};
   const dates = entryDates(article);
   return pageMetadata({
@@ -39,24 +43,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: article.seoDescription,
     path: `/blogs/${article.slug}`,
     type: 'article',
-    authors: [SITE_NAME],
+    authors: [article.author || SITE_NAME],
     publishedTime: dates.published,
     modifiedTime: dates.modified,
+    image: article.imageUrl,
+    keywords: article.keywords,
+    canonical: article.canonicalUrl,
+    noindex: article.noindex,
   });
 }
 
 export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params;
-  const article = BLOG_ARTICLES.find((a) => a.slug === slug);
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
+  const all = await getAllArticles();
   const path = `/blogs/${article.slug}`;
   const dates = entryDates(article);
-  const sharesTopic = (other: (typeof BLOG_ARTICLES)[number]) =>
+  const sharesTopic = (other: (typeof all)[number]) =>
     Number(other.topic.some((t) => article.topic.includes(t)));
-  const related = BLOG_ARTICLES.filter((a) => a.slug !== article.slug)
+  const related = all
+    .filter((a) => a.slug !== article.slug)
     .sort((a, b) => sharesTopic(b) - sharesTopic(a))
     .slice(0, 3);
+
+  const byline = article.author || SITE_NAME;
+  const imageUrl = article.imageUrl
+    ? article.imageUrl.startsWith('/')
+      ? absoluteUrl(article.imageUrl)
+      : article.imageUrl
+    : absoluteUrl(OG_IMAGE.url);
 
   return (
     <>
@@ -78,11 +95,14 @@ export default async function BlogArticlePage({ params }: Props) {
             '@id': `${absoluteUrl(path)}#article`,
             headline: article.title,
             description: article.seoDescription,
-            image: absoluteUrl(OG_IMAGE.url),
+            image: imageUrl,
             datePublished: dates.published,
             dateModified: dates.modified,
             articleBody: blocksToText(article.content),
             wordCount: countWords(article.content),
+            ...(article.keywords?.length && {
+              keywords: article.keywords.join(', '),
+            }),
             ...(article.sources?.length && {
               citation: article.sources.map((s) => ({
                 '@type': 'CreativeWork',
@@ -91,11 +111,29 @@ export default async function BlogArticlePage({ params }: Props) {
                 publisher: { '@type': 'Organization', name: s.publisher },
               })),
             }),
-            author: { '@id': ORGANIZATION_ID },
+            author: article.author
+              ? { '@type': 'Person', name: article.author }
+              : { '@id': ORGANIZATION_ID },
             publisher: { '@id': ORGANIZATION_ID },
             mainEntityOfPage: { '@id': `${absoluteUrl(path)}#webpage` },
             inLanguage: 'en',
           },
+          ...(article.faqs?.length
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  '@id': `${absoluteUrl(path)}#faq`,
+                  mainEntity: article.faqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.question,
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: stripLinks(f.answer),
+                    },
+                  })),
+                },
+              ]
+            : []),
         ]}
       />
 
@@ -112,19 +150,21 @@ export default async function BlogArticlePage({ params }: Props) {
             {article.title}
           </h1>
           <p className="font-hand text-hand-md text-crimson">
-            By {SITE_NAME} ·{' '}
+            By {byline} ·{' '}
             <time dateTime={dates.published}>
               {formatDisplayDate(dates.published)}
             </time>
-            {dates.modified !== dates.published && (
-              <>
-                {' '}
-                · Updated{' '}
-                <time dateTime={dates.modified}>
-                  {formatDisplayDate(dates.modified)}
-                </time>
-              </>
-            )}
+            {dates.modified !== dates.published &&
+              formatDisplayDate(dates.modified) !==
+                formatDisplayDate(dates.published) && (
+                <>
+                  {' '}
+                  · Updated{' '}
+                  <time dateTime={dates.modified}>
+                    {formatDisplayDate(dates.modified)}
+                  </time>
+                </>
+              )}
           </p>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
             {article.excerpt}
@@ -134,11 +174,58 @@ export default async function BlogArticlePage({ params }: Props) {
         <SketchVisualSlot
           visual={article.visual}
           heightClass="h-64"
-          contain={article.featured}
+          contain={article.featured && typeof (article.visual as { src?: unknown }).src !== 'string'}
           priority
         />
 
+        {article.keyTakeaways && article.keyTakeaways.length > 0 && (
+          <section
+            aria-labelledby="key-takeaways"
+            className="bg-blush text-on-blush border-2 border-ink sketch-border p-gutter-lg flex flex-col gap-gutter-sm"
+          >
+            <h2
+              id="key-takeaways"
+              className="font-headline text-headline-md uppercase"
+            >
+              Key takeaways
+            </h2>
+            <ul className="list-disc pl-6 flex flex-col gap-2 font-body text-body-lg leading-relaxed marker:text-crimson">
+              {article.keyTakeaways.map((item, i) => (
+                <li key={i}>
+                  <InlineText text={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <ArticleBody blocks={article.content} />
+
+        {article.faqs && article.faqs.length > 0 && (
+          <section
+            aria-labelledby="article-faq"
+            className="flex flex-col gap-gutter-md border-t-2 border-ink pt-gutter-md"
+          >
+            <h2
+              id="article-faq"
+              className="font-headline text-headline-md uppercase"
+            >
+              Frequently asked questions
+            </h2>
+            <dl className="flex flex-col gap-gutter-md">
+              {article.faqs.map((f, i) => (
+                <div key={i} className="flex flex-col gap-1">
+                  <dt className="font-title text-title-lg text-light-on-surface">
+                    {f.question}
+                  </dt>
+                  <dd className="font-body text-body-lg text-light-on-surface leading-relaxed">
+                    <InlineText text={f.answer} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {article.sources && article.sources.length > 0 && (
           <section

@@ -15,7 +15,9 @@ export type ArticleBlock =
       rows: string[][];
       /** Shown under the table; use it to name the source and sample. */
       caption?: string;
-    };
+    }
+  | { type: 'image'; src: string; alt: string; caption?: string }
+  | { type: 'quote'; text: string; cite?: string };
 
 /** A page the article's facts come from. */
 export interface ArticleSource {
@@ -26,11 +28,11 @@ export interface ArticleSource {
   accessedAt: string;
 }
 
-export const INLINE_LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+export const INLINE_LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g;
 
-/** Removes link markup, keeping the visible label. */
+/** Removes link and **bold** markup, keeping the visible text. */
 export function stripLinks(text: string) {
-  return text.replace(INLINE_LINK_PATTERN, '$1');
+  return text.replace(INLINE_LINK_PATTERN, '$1').replace(/\*\*([^*]+)\*\*/g, '$1');
 }
 
 /** Plain-text version of the blocks, for structured data and read time. */
@@ -45,6 +47,10 @@ export function blocksToText(blocks: ArticleBlock[]) {
         case 'ul':
         case 'ol':
           return block.items.map(stripLinks).join('\n');
+        case 'image':
+          return [block.alt, block.caption].filter(Boolean).join('. ');
+        case 'quote':
+          return stripLinks(block.text);
         case 'table':
           return [block.headers, ...block.rows]
             .map((row) => row.map(stripLinks).join(' | '))

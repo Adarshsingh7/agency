@@ -5,25 +5,35 @@ import {
   type ArticleBlock,
 } from '@/lib/article-content';
 
-/** Renders text, turning `[label](url)` markup into external links. */
-function InlineText({ text }: { text: string }) {
+const INLINE_PATTERN = new RegExp(
+  INLINE_LINK_PATTERN.source + '|\\*\\*([^*]+)\\*\\*',
+  'g'
+);
+
+/** Renders text, turning `[label](url)` into links and `**bold**` into <strong>. */
+export function InlineText({ text }: { text: string }) {
   const nodes: React.ReactNode[] = [];
   let cursor = 0;
 
-  for (const match of text.matchAll(INLINE_LINK_PATTERN)) {
+  for (const match of text.matchAll(INLINE_PATTERN)) {
     const start = match.index ?? 0;
     if (start > cursor) nodes.push(text.slice(cursor, start));
-    nodes.push(
-      <a
-        key={`${start}-${match[2]}`}
-        href={match[2]}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline text-light-primary hover:text-light-on-surface"
-      >
-        {match[1]}
-      </a>
-    );
+    if (match[3] !== undefined) {
+      nodes.push(<strong key={`b-${start}`}>{match[3]}</strong>);
+    } else {
+      const href = match[2];
+      const external = /^https?:\/\//i.test(href);
+      nodes.push(
+        <a
+          key={`${start}-${href}`}
+          href={href}
+          {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+          className="underline text-light-primary hover:text-light-on-surface"
+        >
+          {match[1]}
+        </a>
+      );
+    }
     cursor = start + match[0].length;
   }
   if (cursor < text.length) nodes.push(text.slice(cursor));
@@ -83,6 +93,39 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
               </List>
             );
           }
+          case 'image':
+            return (
+              <figure key={index} className="flex flex-col gap-gutter-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={block.src}
+                  alt={block.alt}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto border-2 border-ink rounded-DEFAULT bg-light-surface-container-lowest"
+                />
+                {block.caption && (
+                  <figcaption className="font-body text-body-md text-light-on-surface-variant">
+                    <InlineText text={block.caption} />
+                  </figcaption>
+                )}
+              </figure>
+            );
+          case 'quote':
+            return (
+              <blockquote
+                key={index}
+                className="border-l-4 border-ochre bg-light-surface-container-low pl-gutter-lg pr-gutter-md py-gutter-md font-body text-body-lg italic text-light-on-surface"
+              >
+                <InlineText text={block.text} />
+                {block.cite && (
+                  <footer className="pt-gutter-xs not-italic font-label text-label-lg text-light-primary">
+                    — {block.cite}
+                  </footer>
+                )}
+              </blockquote>
+            );
           case 'table':
             return (
               <figure key={index} className="flex flex-col gap-gutter-xs">

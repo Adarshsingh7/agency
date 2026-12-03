@@ -3,6 +3,7 @@ import { Anton, Caveat, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { HideOnDashboard } from '@/components/HideOnDashboard';
 import { PageTransition } from '@/components/PageTransition';
 import { JsonLd } from '@/components/JsonLd';
 import {
@@ -124,11 +125,15 @@ export default function RootLayout({
           Skip to content
         </a>
         <div className="min-h-screen flex flex-col">
-          <SiteHeader />
+          <HideOnDashboard>
+            <SiteHeader />
+          </HideOnDashboard>
           <main id="main-content" className="flex-1 flex flex-col">
             <PageTransition>{children}</PageTransition>
           </main>
-          <SiteFooter />
+          <HideOnDashboard>
+            <SiteFooter />
+          </HideOnDashboard>
         </div>
       </body>
     </html>

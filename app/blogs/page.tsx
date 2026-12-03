@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { BlogsExplorer } from '@/components/BlogsExplorer';
 import { NewsletterStrip } from '@/components/NewsletterStrip';
-import { BLOG_ARTICLES } from '@/lib/scribble-data';
+import { getAllArticles } from '@/lib/posts';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata, webPageSchema, breadcrumbSchema, itemListSchema } from '@/lib/seo';
 
@@ -16,7 +16,11 @@ export const metadata: Metadata = pageMetadata({
   path: '/blogs',
 });
 
-export default function BlogsPage() {
+// Refreshed immediately on dashboard saves; this is only a safety net.
+export const revalidate = 300;
+
+export default async function BlogsPage() {
+  const articles = await getAllArticles();
   return (
     <>
       <JsonLd
@@ -24,11 +28,11 @@ export default function BlogsPage() {
           webPageSchema('CollectionPage', '/blogs', TITLE, DESCRIPTION),
           breadcrumbSchema([{ name: 'Blog', path: '/blogs' }]),
           itemListSchema(
-            BLOG_ARTICLES.map((a) => ({ name: a.title, path: `/blogs/${a.slug}` }))
+            articles.map((a) => ({ name: a.title, path: `/blogs/${a.slug}` }))
           ),
         ]}
       />
-      <BlogsExplorer />
+      <BlogsExplorer articles={articles} />
       <NewsletterStrip />
     </>
   );

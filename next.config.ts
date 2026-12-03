@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   poweredByHeader: false,
+  // Embedded Postgres (local dev only) ships a WASM binary that must not be bundled.
+  serverExternalPackages: ['@electric-sql/pglite'],
   // Treat every user agent as "HTML-limited" so title, description and social
   // tags are always sent inside <head> instead of being streamed in later.
   htmlLimitedBots: /.*/,

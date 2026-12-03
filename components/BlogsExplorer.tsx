@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { BLOG_ARTICLES } from '@/lib/scribble-data';
+import type { BlogArticle } from '@/lib/scribble-data';
 import { SketchVisualSlot } from './SketchVisualSlot';
 import { DoodlePaperclip } from './Doodles';
 
@@ -17,10 +17,11 @@ const TOPIC_OPTIONS = [
 
 type TopicFilter = (typeof TOPIC_OPTIONS)[number]['id'];
 
-export function BlogsExplorer() {
+export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
   const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
-  const featuredArticle = BLOG_ARTICLES.find((a) => a.featured);
-  const gridArticles = BLOG_ARTICLES.filter((a) => !a.featured);
+  const featuredArticle = articles.find((a) => a.featured);
+  // Any other featured article still shows up in the grid.
+  const gridArticles = articles.filter((a) => a !== featuredArticle);
 
   const showFeatured =
     featuredArticle &&

@@ -199,7 +199,20 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 26s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
 @keyframes page-enter {
@@ -218,6 +231,6 @@
   }
 
   .marquee-track {
-    animation: none;
+    animation-duration: 90s;
   }
 }

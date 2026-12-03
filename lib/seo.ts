@@ -41,6 +41,12 @@ interface PageSeo {
   /** ISO 8601 dates, used for article Open Graph tags. */
   publishedTime?: string;
   modifiedTime?: string;
+  /** Absolute or site-relative image for Open Graph / Twitter cards. */
+  image?: string;
+  keywords?: string[];
+  /** Overrides the self-referencing canonical. */
+  canonical?: string;
+  noindex?: boolean;
 }
 
 /** Published and modified dates for an entry, modified defaulting to published. */
@@ -71,20 +77,29 @@ export function pageMetadata({
   authors,
   publishedTime,
   modifiedTime,
+  image,
+  keywords,
+  canonical,
+  noindex,
 }: PageSeo): Metadata {
+  const images = image
+    ? [{ url: image.startsWith('/') ? absoluteUrl(image) : image }]
+    : [OG_IMAGE];
   const shared = {
     title,
     description,
     url: absoluteUrl(path),
     siteName: SITE_NAME,
     locale: 'en_US',
-    images: [OG_IMAGE],
+    images,
   };
 
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: absoluteUrl(path) },
+    ...(keywords?.length && { keywords }),
+    ...(noindex && { robots: { index: false, follow: true } }),
+    alternates: { canonical: canonical || absoluteUrl(path) },
     openGraph:
       type === 'article'
         ? { ...shared, type: 'article', authors, publishedTime, modifiedTime }
@@ -93,7 +108,7 @@ export function pageMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [OG_IMAGE],
+      images,
     },
   };
 }

@@ -1,0 +1,113 @@
+import React from 'react';
+import Link from 'next/link';
+import { listPostsAdmin } from '@/lib/posts';
+import { BLOG_ARTICLES } from '@/lib/scribble-data';
+import { formatDisplayDate } from '@/lib/seo';
+import { DeletePostButton } from '@/components/dashboard/DeletePostButton';
+import type { PostRecord } from '@/lib/post-types';
+
+export default async function DashboardHome() {
+  let posts: PostRecord[] = [];
+  let dbError = '';
+  try {
+    posts = await listPostsAdmin();
+  } catch (error) {
+    dbError = error instanceof Error ? error.message : 'Database unavailable.';
+  }
+
+  const now = Date.now();
+  const statusOf = (p: PostRecord) =>
+    p.status === 'draft'
+      ? { label: 'Draft', cls: 'bg-light-surface-container-high' }
+      : p.publishedAt && new Date(p.publishedAt).getTime() > now
+        ? { label: 'Scheduled', cls: 'bg-light-secondary-container' }
+        : { label: 'Published', cls: 'bg-ochre' };
+
+  return (
+    <div className="flex flex-col gap-gutter-lg">
+      <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+        <h1 className="font-display text-display-lg uppercase">Blog posts</h1>
+        <Link
+          href="/dashboard/new"
+          className="rounded-full bg-ochre text-on-ochre border-2 border-ink ink-shadow-sm ink-shadow-press px-gutter-lg py-gutter-sm font-label text-label-lg uppercase"
+        >
+          + New post
+        </Link>
+      </div>
+
+      {dbError && (
+        <p role="alert" className="border-2 border-crimson bg-blush p-gutter-md font-body text-body-md">
+          Could not reach the database: {dbError}
+        </p>
+      )}
+
+      <div className="overflow-x-auto bg-light-surface border-2 border-ink rounded-DEFAULT">
+        <table className="w-full text-left font-body text-body-md">
+          <thead>
+            <tr className="border-b-2 border-ink font-label text-label-lg uppercase">
+              <th className="px-gutter-md py-gutter-sm">Title</th>
+              <th className="px-gutter-md py-gutter-sm">Status</th>
+              <th className="px-gutter-md py-gutter-sm">Published</th>
+              <th className="px-gutter-md py-gutter-sm">Updated</th>
+              <th className="px-gutter-md py-gutter-sm">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {posts.length === 0 && !dbError && (
+              <tr>
+                <td colSpan={5} className="px-gutter-md py-gutter-xl text-center text-light-on-surface-variant">
+                  No posts yet. Write your first one.
+                </td>
+              </tr>
+            )}
+            {posts.map((post) => {
+              const status = statusOf(post);
+              return (
+                <tr key={post.id} className="border-t border-ink/30">
+                  <td className="px-gutter-md py-gutter-sm">
+                    <Link
+                      href={`/dashboard/${post.id}`}
+                      className="font-bold hover:text-light-primary"
+                    >
+                      {post.title}
+                    </Link>
+                    <div className="text-label-sm text-light-on-surface-variant">/blogs/{post.slug}</div>
+                  </td>
+                  <td className="px-gutter-md py-gutter-sm">
+                    <span className={`inline-block rounded-full border-2 border-ink px-gutter-sm font-label text-label-sm uppercase ${status.cls}`}>
+                      {status.label}
+                    </span>
+                  </td>
+                  <td className="px-gutter-md py-gutter-sm whitespace-nowrap">
+                    {post.publishedAt ? formatDisplayDate(post.publishedAt) : '—'}
+                  </td>
+                  <td className="px-gutter-md py-gutter-sm whitespace-nowrap">
+                    {formatDisplayDate(post.updatedAt)}
+                  </td>
+                  <td className="px-gutter-md py-gutter-sm whitespace-nowrap">
+                    <span className="flex items-center gap-gutter-md font-label text-label-lg">
+                      <Link href={`/dashboard/${post.id}`} className="underline hover:text-light-primary">
+                        Edit
+                      </Link>
+                      {post.status === 'published' && (
+                        <Link href={`/blogs/${post.slug}`} target="_blank" className="underline hover:text-light-primary">
+                          View
+                        </Link>
+                      )}
+                      <DeletePostButton id={post.id} title={post.title} />
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="font-body text-body-md text-light-on-surface-variant">
+        The {BLOG_ARTICLES.length} original articles are written in code
+        (<code>lib/scribble-data.ts</code>) and keep working alongside posts created here.
+      </p>
+    </div>
+  );
+}
