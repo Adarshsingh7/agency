@@ -17,7 +17,19 @@ export const SITE_LOCATION = {
   label: 'Kanpur, Uttar Pradesh, India',
 } as const;
 export const SITE_DESCRIPTION =
-  'Budget-friendly studio in Kanpur, India offering social media, digital marketing, video editing, software development and SEO to clients worldwide.';
+  'Remote-first creative & engineering studio serving startups, D2C brands, and businesses worldwide with SEO, SMM, video editing, and Next.js development.';
+
+/**
+ * Verified social and directory profile URLs used in Organization `sameAs`
+ * schema and the site footer. Update handles to match live profiles.
+ */
+export const SITE_SOCIALS = [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/sppeedy' },
+  { label: 'Instagram', url: 'https://www.instagram.com/sppeedy' },
+  { label: 'X', url: 'https://x.com/sppeedy' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@sppeedy' },
+  { label: 'GitHub', url: 'https://github.com/sppeedy' },
+] as const;
 
 export const OG_IMAGE = {
   url: '/opengraph-image',
@@ -158,6 +170,24 @@ export function itemListSchema(items: { name: string; path: string }[]) {
       position: index + 1,
       name: item.name,
       url: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function faqPageSchema(
+  path: string,
+  faqs: { question: string; answer: string }[]
+) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl(path)}#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
     })),
   };
 }

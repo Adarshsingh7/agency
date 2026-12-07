@@ -30,9 +30,9 @@ const MARQUEE_ITEMS = [
   'SEO & SEARCH',
 ];
 
-const TITLE = 'SEO, SMM & Web Agency in Kanpur | SPPEEDY™';
+const TITLE = 'Global SEO, SMM, Video & Next.js Studio | SPPEEDY™';
 const DESCRIPTION =
-  'Budget-friendly social media, SEO, marketing, video and web development from Kanpur, India, for businesses worldwide.';
+  'Remote-first creative and engineering studio delivering technical SEO, social media, retention video editing, and Next.js web builds worldwide.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -98,14 +98,15 @@ export default function HomePage() {
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
               SPPEEDY STUDIO{' '}
               <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
-                Creative agency in Kanpur for SMM, SEO, video &amp; web development
+                Remote-first studio for SEO, SMM, video &amp; Next.js builds worldwide
               </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              We pair unapologetically human creative—social media, video
-              editing, and sharp campaigns—with fast software engineering and
-              technical SEO. Budget-friendly services from Kanpur, Uttar Pradesh for
-              local businesses, startups and online stores worldwide.
+              We pair unapologetically human creative—social media, retention
+              video editing, and sharp paid campaigns—with fast Next.js
+              engineering and technical SEO. Remote-first delivery for startups,
+              D2C brands, and businesses worldwide, with budget-friendly
+              retainers and 24-hour replies.
             </p>
           </div>
 

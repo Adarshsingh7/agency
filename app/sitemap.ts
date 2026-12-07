@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { CASE_STUDIES, SITE_LAUNCH_DATE } from '@/lib/scribble-data';
+import { SERVICE_PAGES } from '@/lib/service-pages';
+import { REGION_PAGES } from '@/lib/region-pages';
 import { getAllArticles } from '@/lib/posts';
 import { absoluteUrl, entryDates } from '@/lib/seo';
 
@@ -19,7 +21,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: { path: string; lastModified: string }[] = [
     { path: '/', lastModified: latest([...blogDates, ...caseDates]) },
     { path: '/services', lastModified: SITE_LAUNCH_DATE },
-    { path: '/cases', lastModified: latest(caseDates) },
+    ...SERVICE_PAGES.map((s) => ({
+      path: s.path,
+      lastModified: SITE_LAUNCH_DATE,
+    })),
+    ...REGION_PAGES.map((r) => ({
+      path: r.path,
+      lastModified: SITE_LAUNCH_DATE,
+    })),
+    ...(CASE_STUDIES.length > 0
+      ? [{ path: '/cases', lastModified: latest(caseDates) }]
+      : []),
     { path: '/studio', lastModified: SITE_LAUNCH_DATE },
     { path: '/blogs', lastModified: latest(blogDates) },
     { path: '/contact', lastModified: SITE_LAUNCH_DATE },

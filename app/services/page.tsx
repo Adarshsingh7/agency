@@ -11,6 +11,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { STUDIO_IMAGES } from '@/lib/scribble-data';
+import { STUDIO_FAQS, STUDIO_SERVICES } from '@/lib/studio-content';
 import { ScribbleImage } from '@/components/ScribbleImage';
 import {
   DoodleArrowUpRight,
@@ -22,78 +23,14 @@ import {
   ORGANIZATION_ID,
   absoluteUrl,
   breadcrumbSchema,
+  faqPageSchema,
   pageMetadata,
   webPageSchema,
 } from '@/lib/seo';
 
-const SERVICES = [
-  {
-    anchor: 'social-media',
-    name: 'Social Media Management',
-    description:
-      'Content calendars, Reels and TikTok production, community management and creator partnerships.',
-  },
-  {
-    anchor: 'seo-card',
-    name: 'Search Engine Optimization',
-    description:
-      'Technical site audits, Core Web Vitals, topic and content clusters, schema and local SEO.',
-  },
-  {
-    anchor: 'digital-marketing',
-    name: 'Digital Marketing',
-    description:
-      'Meta, TikTok and Google Search campaigns with weekly creative testing and performance tracking.',
-  },
-  {
-    anchor: 'video-editing',
-    name: 'Video Editing',
-    description:
-      'Short-form retention edits, motion typography, sound design and color grading.',
-  },
-  {
-    anchor: 'software-development',
-    name: 'Software Development',
-    description:
-      'Custom web apps, fast marketing sites and e-commerce builds.',
-  },
-];
-
-const FAQS = [
-  {
-    question: 'Where do you work?',
-    answer:
-      'We are based in Kanpur, Uttar Pradesh, India, and offer our services to clients worldwide.',
-  },
-  {
-    question: 'Who do you work with?',
-    answer:
-      'Our services are a good fit for local businesses, startups and online stores. If you are something else, tell us what you need.',
-  },
-  {
-    question: 'How much do your services cost?',
-    answer:
-      'We aim to be budget-friendly. Every quote is based on your goals and scope, so you can start with only what you need.',
-  },
-  {
-    question: 'How long does a project take?',
-    answer:
-      'It depends on the service and the size of the project. We discuss the timeline with you based on your brief.',
-  },
-  {
-    question: 'Which services do you offer?',
-    answer:
-      'Social media management, SEO, digital marketing, video editing and software development. Choose one or combine them.',
-  },
-  {
-    question: 'How quickly do you reply?',
-    answer: 'We reply within 24 hours, 7 days a week.',
-  },
-];
-
 const TITLE = 'SEO, Social Media, Video & Web Services | SPPEEDY™';
 const DESCRIPTION =
-  'Social media, SEO, digital marketing, video editing and Next.js development from our Kanpur studio, for clients worldwide.';
+  'Social media, technical SEO, digital marketing, retention video editing and Next.js development for startups and brands worldwide.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -108,7 +45,8 @@ export default function ServicesPage() {
         graph={[
           webPageSchema('WebPage', '/services', TITLE, DESCRIPTION),
           breadcrumbSchema([{ name: 'Services', path: '/services' }]),
-          ...SERVICES.map((service) => ({
+          faqPageSchema('/services', STUDIO_FAQS),
+          ...STUDIO_SERVICES.map((service) => ({
             '@type': 'Service',
             '@id': `${absoluteUrl('/services')}#${service.anchor}`,
             name: service.name,
@@ -146,7 +84,9 @@ export default function ServicesPage() {
           <div className="lg:col-span-4">
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
               Two flagship growth engines—Social Media and SEO—backed by our
-              video, paid ads, and software engineering services, from Kanpur to clients worldwide, at budget-friendly rates.
+              video, paid ads, and software engineering services. Based in
+              India, serving clients in the UK, Thailand, UAE, and worldwide at
+              budget-friendly rates.
             </p>
           </div>
         </div>
@@ -217,9 +157,12 @@ export default function ServicesPage() {
             </div>
 
             <footer className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
-              <span className="font-hand text-hand-md text-light-primary">
-                tell us your goals
-              </span>
+              <Link
+                href="/services/smm"
+                className="font-hand text-hand-md text-light-primary underline hover:text-crimson transition-colors"
+              >
+                Explore SMM details →
+              </Link>
               <Link
                 href="/contact?service=SMM"
                 className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press font-label text-label-lg uppercase whitespace-nowrap"
@@ -301,9 +244,12 @@ export default function ServicesPage() {
             </div>
 
             <footer className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
-              <span className="font-hand text-hand-md text-light-primary">
-                starts with a site audit
-              </span>
+              <Link
+                href="/services/seo"
+                className="font-hand text-hand-md text-light-primary underline hover:text-crimson transition-colors"
+              >
+                Explore SEO &amp; GEO →
+              </Link>
               <Link
                 href="/contact?service=SEO"
                 className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-ink ink-shadow-sm ink-shadow-press font-label text-label-lg uppercase whitespace-nowrap"
@@ -343,7 +289,7 @@ export default function ServicesPage() {
             {/* Digital Marketing */}
             <Link
               id="digital-marketing"
-              href="/contact?service=Digital%20Marketing"
+              href="/services/digital-marketing"
               className="group h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow ink-shadow-press -rotate-1 flex flex-col justify-between gap-gutter-md"
             >
               <div className="flex flex-col gap-gutter-sm">
@@ -369,7 +315,7 @@ export default function ServicesPage() {
             {/* Video Editing */}
             <Link
               id="video-editing"
-              href="/contact?service=Video%20Editing"
+              href="/services/video-editing"
               className="group h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow ink-shadow-press rotate-1 flex flex-col justify-between gap-gutter-md"
             >
               <div className="flex flex-col gap-gutter-sm">
@@ -395,7 +341,7 @@ export default function ServicesPage() {
             {/* Software Dev */}
             <Link
               id="software-development"
-              href="/contact?service=Software%20Dev"
+              href="/services/web-development"
               className="group h-full bg-light-surface-container-lowest border-2 border-ink sketch-border p-gutter-lg ink-shadow ink-shadow-press -rotate-1 flex flex-col justify-between gap-gutter-md"
             >
               <div className="flex flex-col gap-gutter-sm">
@@ -430,7 +376,7 @@ export default function ServicesPage() {
           Common questions
         </h2>
         <dl className="flex flex-col gap-gutter-lg">
-          {FAQS.map((faq) => (
+          {STUDIO_FAQS.map((faq) => (
             <div key={faq.question} className="flex flex-col gap-gutter-xs border-b-2 border-ink pb-gutter-md">
               <dt className="font-title text-title-lg">{faq.question}</dt>
               <dd className="font-body text-body-md text-light-on-surface-variant">

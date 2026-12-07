@@ -14,6 +14,7 @@ import {
   ORGANIZATION_ID,
   OG_IMAGE,
   SITE_NAME,
+  SITE_SOCIALS,
   absoluteUrl,
   breadcrumbSchema,
   entryDates,
@@ -112,7 +113,14 @@ export default async function BlogArticlePage({ params }: Props) {
               })),
             }),
             author: article.author
-              ? { '@type': 'Person', name: article.author }
+              ? {
+                  '@type': 'Person',
+                  name: article.author,
+                  jobTitle: 'Creative & Engineering Contributor',
+                  url: absoluteUrl('/studio'),
+                  worksFor: { '@id': ORGANIZATION_ID },
+                  sameAs: SITE_SOCIALS.map((s) => s.url),
+                }
               : { '@id': ORGANIZATION_ID },
             publisher: { '@id': ORGANIZATION_ID },
             mainEntityOfPage: { '@id': `${absoluteUrl(path)}#webpage` },
@@ -177,6 +185,21 @@ export default async function BlogArticlePage({ params }: Props) {
           contain={article.featured && typeof (article.visual as { src?: unknown }).src !== 'string'}
           priority
         />
+
+        <aside
+          aria-labelledby="quick-answer"
+          className="bg-light-secondary-container text-light-on-secondary-container border-2 border-ink sketch-border p-gutter-lg flex flex-col gap-gutter-xs"
+        >
+          <span
+            id="quick-answer"
+            className="font-label text-label-sm uppercase text-light-primary"
+          >
+            Quick Answer (TL;DR)
+          </span>
+          <p className="font-body text-body-lg text-pretty">
+            {article.seoDescription}
+          </p>
+        </aside>
 
         {article.keyTakeaways && article.keyTakeaways.length > 0 && (
           <section
@@ -255,6 +278,30 @@ export default async function BlogArticlePage({ params }: Props) {
             </ol>
           </section>
         )}
+
+        <aside
+          aria-label="About the author"
+          className="bg-light-surface-container-low border-2 border-ink sketch-border p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
+        >
+          <div className="flex flex-col gap-1">
+            <span className="font-label text-label-sm uppercase text-light-primary">
+              Written by
+            </span>
+            <p className="font-headline text-headline-sm uppercase text-light-on-surface">
+              {byline}
+            </p>
+            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Remote-first SEO, social media, retention video, and Next.js
+              engineering team at {SITE_NAME}, serving clients worldwide.
+            </p>
+          </div>
+          <Link
+            href="/studio"
+            className="font-label text-label-lg uppercase text-light-primary underline whitespace-nowrap shrink-0"
+          >
+            Meet the Studio →
+          </Link>
+        </aside>
 
         <div className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
           <Link

@@ -9,7 +9,7 @@ import { pageMetadata, webPageSchema, breadcrumbSchema } from '@/lib/seo';
 
 const TITLE = 'About Our Creative & Engineering Studio | SPPEEDY™';
 const DESCRIPTION =
-  'SPPEEDY™ is a creative and engineering studio in Kanpur, Uttar Pradesh. See how we audit, build and ship campaigns.';
+  'SPPEEDY™ is a remote-first creative and engineering studio based in India, serving clients in the UK, Thailand, UAE, and worldwide.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -60,7 +60,7 @@ export default function StudioPage() {
             IT&apos;S A PLEASURE TO MEET YOU!
           </span>
           <span className="font-hand text-hand-md text-crimson rotate-2 min-w-0">
-            Kanpur, Uttar Pradesh ✦
+            Worldwide · Remote-first ✦
           </span>
         </div>
 
@@ -69,14 +69,14 @@ export default function StudioPage() {
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
               THE STUDIO{' '}
               <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
-                our creative and engineering studio in Kanpur
+                our remote-first creative and engineering studio
               </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              SPPEEDY is a creative and engineering studio based in Kanpur,
-              Uttar Pradesh. We bring social media, video, SEO and software
-              work together in one place for local businesses, startups and online
-              stores worldwide.
+              SPPEEDY is a creative and engineering studio based in India,
+              serving clients in the UK, Thailand, UAE, and worldwide. We bring
+              social media, video, SEO and software work together in one place
+              for startups, D2C brands, and growing businesses.
             </p>
             <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <Link

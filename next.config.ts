@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
   // Treat every user agent as "HTML-limited" so title, description and social
   // tags are always sent inside <head> instead of being streamed in later.
   htmlLimitedBots: /.*/,
-  // Publishes source maps with the production JavaScript (readable by anyone).
-  productionBrowserSourceMaps: true,
+  // Keep source maps private in production builds.
+  productionBrowserSourceMaps: false,
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],

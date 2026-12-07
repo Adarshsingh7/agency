@@ -12,6 +12,7 @@ import {
   SITE_EMAIL,
   SITE_LOCATION,
   SITE_NAME,
+  SITE_SOCIALS,
   SITE_URL,
   WEBSITE_ID,
   absoluteUrl,
@@ -70,7 +71,7 @@ export const viewport: Viewport = {
 
 const SITE_GRAPH = [
   {
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     alternateName: 'Sppeedy Studio',
@@ -78,19 +79,47 @@ const SITE_GRAPH = [
     logo: absoluteUrl('/apple-icon'),
     email: SITE_EMAIL,
     description: SITE_DESCRIPTION,
+    sameAs: SITE_SOCIALS.map((s) => s.url),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: SITE_EMAIL,
+      availableLanguage: ['English'],
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+      },
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: SITE_LOCATION.city,
       addressRegion: SITE_LOCATION.region,
       addressCountry: SITE_LOCATION.country,
     },
-    areaServed: 'Worldwide',
+    areaServed: [
+      'Worldwide',
+      'Thailand',
+      'United Kingdom',
+      'United Arab Emirates',
+      'Singapore',
+      'Australia',
+    ],
     knowsAbout: [
       'Social media management',
       'Search engine optimization',
+      'Generative engine optimization',
       'Digital marketing',
       'Video editing',
       'Software development',
+      'Next.js development',
     ],
   },
   {

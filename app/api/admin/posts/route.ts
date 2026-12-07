@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
 import { parsePostInput, savePost, slugTaken } from '@/lib/posts';
 import { revalidateBlog } from '@/lib/revalidate';
+import { pingIndexNow } from '@/lib/indexnow';
+import { absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +23,12 @@ export async function POST(req: NextRequest) {
     }
     const { post } = await savePost(parsed.value);
     revalidateBlog(post.slug);
+    if (post.status === 'published' && !post.noindex) {
+      void pingIndexNow([
+        absoluteUrl(`/blogs/${post.slug}`),
+        absoluteUrl('/blogs'),
+      ]);
+    }
     return NextResponse.json({ post }, { status: 201 });
   } catch (error) {
     console.error('[admin/posts] create failed', error);

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
 import { deletePost, parsePostInput, savePost, slugTaken } from '@/lib/posts';
 import { revalidateBlog } from '@/lib/revalidate';
+import { pingIndexNow } from '@/lib/indexnow';
+import { absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +36,12 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
     }
     const { post, previousSlug } = await savePost(parsed.value, auth.id);
     revalidateBlog(post.slug, previousSlug);
+    if (post.status === 'published' && !post.noindex) {
+      void pingIndexNow([
+        absoluteUrl(`/blogs/${post.slug}`),
+        absoluteUrl('/blogs'),
+      ]);
+    }
     return NextResponse.json({ post });
   } catch (error) {
     console.error('[admin/posts] update failed', error);

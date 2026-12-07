@@ -13,9 +13,9 @@ import {
   breadcrumbSchema,
 } from '@/lib/seo';
 
-const TITLE = 'Contact SPPEEDY™ Studio in Kanpur, Uttar Pradesh';
+const TITLE = 'Contact SPPEEDY™ | Global Creative & Dev Studio';
 const DESCRIPTION =
-  'Contact our Kanpur studio for budget-friendly social media, SEO, video or software help, worldwide. We reply within 24 hours.';
+  'Contact SPPEEDY™ for budget-friendly social media, technical SEO, video editing or Next.js development worldwide. We reply within 24 hours.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -55,17 +55,19 @@ export default function ContactPage() {
             <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
               DROP A NOTE{' '}
               <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
-                contact our creative studio in Kanpur
+                start a project with our remote-first studio
               </span>
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              We&apos;re based in Kanpur, Uttar Pradesh. Whether you need a full SMM engine, technical SEO, video editing,
-              or a custom web app, tell us what you&apos;re building.
+              Based in India, serving clients in the UK, Thailand, UAE, and
+              worldwide. Whether you need a full SMM engine, technical SEO,
+              video editing, or a custom web app, tell us what you&apos;re
+              building.
             </p>
             <address className="not-italic font-body text-body-md text-light-on-surface">
               <strong>Location:</strong> {SITE_LOCATION.label}
               <br />
-              <strong>Serving:</strong> clients worldwide
+              <strong>Serving:</strong> UK, Thailand, UAE &amp; worldwide
               <br />
               <strong>Pricing:</strong> budget-friendly, quoted to fit your
               project
