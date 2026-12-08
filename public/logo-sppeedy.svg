@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <!-- Warm paper background -->
+  <rect width="256" height="256" rx="48" fill="#F6F4EF"/>
+
+  <!-- Hard ink offset shadow -->
+  <rect x="38" y="42" width="184" height="184" rx="40" fill="#141414"/>
+
+  <!-- Main ochre sketchbook badge -->
+  <rect x="30" y="34" width="184" height="184" rx="40" fill="#FACC15" stroke="#141414" stroke-width="10"/>
+
+  <!-- Cobalt speed-sparkle (top-right) -->
+  <path
+    d="M174 62 L179 75 L192 80 L179 85 L174 98 L169 85 L156 80 L169 75 Z"
+    fill="#2438A6"
+    stroke="#141414"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Dynamic hand-inked "S" monogram -->
+  <path
+    d="M154 88 C134 68, 86 72, 86 102 C86 130, 158 122, 158 154 C158 184, 102 188, 82 164"
+    stroke="#141414"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Speed motion ticks (bottom-left) -->
+  <path
+    d="M54 176 L72 170 M58 192 L78 186"
+    stroke="#B91C1C"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+</svg>

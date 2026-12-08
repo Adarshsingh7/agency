@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { sendBriefEmail } from '@/lib/mailer';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -35,6 +36,29 @@ export async function POST(req: NextRequest) {
     }
 
     const referenceId = `SPD-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const receivedAt = new Date().toISOString();
+    const normalizedBudget = budget || 'Flexible';
+
+    try {
+      await sendBriefEmail({
+        referenceId,
+        name,
+        email,
+        services,
+        budget: normalizedBudget,
+        notes,
+        receivedAt,
+      });
+    } catch (mailError) {
+      console.error('[brief] SMTP delivery failed', mailError);
+      return NextResponse.json(
+        {
+          error:
+            'Could not send your brief right now. Please email info@sppeedy.com directly.',
+        },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json(
       {
@@ -43,9 +67,9 @@ export async function POST(req: NextRequest) {
         name,
         email,
         services,
-        budget: budget || 'Flexible',
+        budget: normalizedBudget,
         notes,
-        receivedAt: new Date().toISOString(),
+        receivedAt,
       },
       { status: 201 }
     );

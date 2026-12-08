@@ -24,11 +24,12 @@ export const SITE_DESCRIPTION =
  * schema and the site footer. Update handles to match live profiles.
  */
 export const SITE_SOCIALS = [
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/sppeedy' },
-  { label: 'Instagram', url: 'https://www.instagram.com/sppeedy' },
-  { label: 'X', url: 'https://x.com/sppeedy' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@sppeedy' },
-  { label: 'GitHub', url: 'https://github.com/sppeedy' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/sppeedy?_l=en_US' },
+  { label: 'Instagram', url: 'https://www.instagram.com/sppeedy.official/' },
+  { label: 'X', url: 'https://x.com/sppeedyofficial' },
+  { label: 'YouTube', url: 'https://www.youtube.com/channel/UCqbyhQ_wKYQv4L2xgdpj0YQ' },
+  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597157287755' },
+  { label: 'GitHub', url: 'https://github.com/sppeedyofficial' },
 ] as const;
 
 export const OG_IMAGE = {
