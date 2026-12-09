@@ -29,7 +29,7 @@ export async function GET() {
     `- Website: ${absoluteUrl('/')}`,
     `- Contact: ${SITE_EMAIL}`,
     `- Studio Base: ${SITE_LOCATION.label}`,
-    '- Regions Served: Worldwide, Thailand, United Kingdom, United Arab Emirates, Singapore, Australia',
+    '- Regions Served: Worldwide, Thailand, United Kingdom, United Arab Emirates',
     '- Response Time: Within 24 hours, 7 days a week',
     '',
     '---',

@@ -109,8 +109,6 @@ const SITE_GRAPH = [
       'Thailand',
       'United Kingdom',
       'United Arab Emirates',
-      'Singapore',
-      'Australia',
     ],
     knowsAbout: [
       'Social media management',

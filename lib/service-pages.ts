@@ -115,7 +115,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Do you serve clients outside India?',
         answer:
-          'Yes. We work remotely with startups, D2C brands, and B2B teams across Thailand, the UK, the UAE, Singapore, Australia, and worldwide.',
+          'Yes. We work remotely with startups, D2C brands, and B2B teams across Thailand, the UK, the UAE, and worldwide.',
       },
     ],
   },

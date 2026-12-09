@@ -49,8 +49,6 @@ export function ServiceDetailPage({ service }: { service: ServicePageData }) {
               'Thailand',
               'United Kingdom',
               'United Arab Emirates',
-              'Singapore',
-              'Australia',
             ],
           },
           faqPageSchema(service.path, service.faqs),

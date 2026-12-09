@@ -25,7 +25,7 @@ export async function GET() {
     `> ${SITE_DESCRIPTION}`,
     '',
     '## Key facts',
-    `- Target regions: Thailand, United Kingdom, United Arab Emirates, Singapore, Australia, and Worldwide (remote-first from ${SITE_LOCATION.label})`,
+    `- Target regions: Thailand, United Kingdom, United Arab Emirates, and Worldwide (remote-first from ${SITE_LOCATION.label})`,
     '- Pricing: Budget-friendly, scope-based quotes and retainers',
     '- Response time: Within 24 hours, 7 days a week',
     `- Contact: ${SITE_EMAIL}`,
