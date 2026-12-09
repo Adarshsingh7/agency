@@ -30,10 +30,16 @@ export interface PostInput {
   keyTakeaways: string[];
   faqs: PostFaq[];
   sources: PostSource[];
+  /** Old plain-text byline. Used only when no author profile is chosen. */
   author: string;
+  /** The author profile for this post (one per post), or null. */
+  authorId: number | null;
   canonicalUrl: string;
   noindex: boolean;
   featured: boolean;
+  /** Pinned to the "Start here" sections; lower importantOrder comes first. */
+  important: boolean;
+  importantOrder: number;
   status: 'draft' | 'published';
   /** ISO date-time; null for drafts. */
   publishedAt: string | null;
@@ -61,9 +67,12 @@ export const EMPTY_POST: PostInput = {
   faqs: [],
   sources: [],
   author: '',
+  authorId: null,
   canonicalUrl: '',
   noindex: false,
   featured: false,
+  important: false,
+  importantOrder: 0,
   status: 'draft',
   publishedAt: null,
 };

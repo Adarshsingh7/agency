@@ -1,10 +1,13 @@
 import { getAllArticles } from '@/lib/posts';
+import { getPublishedAuthors } from '@/lib/authors';
+import { AUTHOR_ROLE_LABEL } from '@/lib/author-types';
 import {
   SITE_DESCRIPTION,
   SITE_EMAIL,
   SITE_LOCATION,
   SITE_NAME,
   absoluteUrl,
+  authorPath,
 } from '@/lib/seo';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { REGION_PAGES } from '@/lib/region-pages';
@@ -15,6 +18,7 @@ export const revalidate = 3600;
 
 export async function GET() {
   const articles = (await getAllArticles()).filter((a) => !a.noindex);
+  const people = await getPublishedAuthors();
   const lines = [
     `# ${SITE_NAME}`,
     '',
@@ -49,6 +53,16 @@ export async function GET() {
       (r) => `- [${r.countryName}](${absoluteUrl(r.path)}): ${r.description}`
     ),
     '',
+    ...(people.length
+      ? [
+          '## People',
+          ...people.map(
+            (p) =>
+              `- [${p.name}](${absoluteUrl(authorPath(p.slug))}): ${AUTHOR_ROLE_LABEL[p.role]}${p.jobTitle ? `, ${p.jobTitle}` : ''}`
+          ),
+          '',
+        ]
+      : []),
     '## Blog',
     ...articles.map(
       (a) =>

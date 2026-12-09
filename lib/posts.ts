@@ -1,6 +1,8 @@
 import 'server-only';
 import { cache } from 'react';
 import { query } from '@/lib/db';
+import { getPublishedArticleAuthors } from '@/lib/authors';
+import type { ArticleAuthor } from '@/lib/author-types';
 import { estimateReadTime, type ArticleSource } from '@/lib/article-content';
 import { parseMarkdownBlocks, isSafeUrl } from '@/lib/markdown-blocks';
 import { BLOG_ARTICLES, type BlogArticle } from '@/lib/scribble-data';
@@ -44,9 +46,12 @@ function toRecord(row: Row): PostRecord {
     faqs: parseJson<PostRecord['faqs']>(row.faqs, []),
     sources: parseJson<PostRecord['sources']>(row.sources, []),
     author: String(row.author_name),
+    authorId: row.author_id == null ? null : Number(row.author_id),
     canonicalUrl: String(row.canonical_url),
     noindex: Boolean(row.noindex),
     featured: Boolean(row.featured),
+    important: Boolean(row.important),
+    importantOrder: Number(row.important_order ?? 0),
     status: row.status === 'published' ? 'published' : 'draft',
     publishedAt: iso(row.published_at),
     createdAt: iso(row.created_at)!,
@@ -132,9 +137,17 @@ export function parsePostInput(
       faqs: faqs.slice(0, 15),
       sources: sources.slice(0, 30),
       author: clean(b.author, 80),
+      authorId:
+        Number.isInteger(Number(b.authorId)) && Number(b.authorId) > 0
+          ? Number(b.authorId)
+          : null,
       canonicalUrl,
       noindex: Boolean(b.noindex),
       featured: Boolean(b.featured),
+      important: Boolean(b.important),
+      importantOrder: Number.isFinite(Number(b.importantOrder))
+        ? Math.max(-1000, Math.min(1000, Math.trunc(Number(b.importantOrder))))
+        : 0,
       status,
       publishedAt,
     },
@@ -182,14 +195,18 @@ export async function savePost(
     input.featured,
     input.status,
     input.publishedAt,
+    input.authorId,
+    input.important,
+    input.importantOrder,
   ];
 
   if (id === undefined) {
     const rows = await query<Row>(
       `INSERT INTO posts (slug, title, excerpt, seo_title, seo_description, keywords, topics,
          category_label, cover_image_url, cover_image_alt, body_md, key_takeaways, faqs, sources,
-         author_name, canonical_url, noindex, featured, status, published_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+         author_name, canonical_url, noindex, featured, status, published_at,
+         author_id, important, important_order)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)
        RETURNING *`,
       values
     );
@@ -202,8 +219,9 @@ export async function savePost(
     `UPDATE posts SET slug=$1, title=$2, excerpt=$3, seo_title=$4, seo_description=$5, keywords=$6,
        topics=$7, category_label=$8, cover_image_url=$9, cover_image_alt=$10, body_md=$11,
        key_takeaways=$12, faqs=$13, sources=$14, author_name=$15, canonical_url=$16, noindex=$17,
-       featured=$18, status=$19, published_at=$20, updated_at=NOW()
-     WHERE id=$21 RETURNING *`,
+       featured=$18, status=$19, published_at=$20, author_id=$21, important=$22,
+       important_order=$23, updated_at=NOW()
+     WHERE id=$24 RETURNING *`,
     [...values, id]
   );
   return { post: toRecord(rows[0]), previousSlug: previous.slug };
@@ -231,7 +249,7 @@ const TOPIC_LABEL: Record<Topic, string> = {
 
 const TILTS = ['-rotate-1', 'rotate-1'];
 
-export function recordToArticle(post: PostRecord): BlogArticle {
+export function recordToArticle(post: PostRecord, author?: ArticleAuthor): BlogArticle {
   const content = parseMarkdownBlocks(post.bodyMd);
   const sources: ArticleSource[] = post.sources.map((s) => ({
     label: s.label,
@@ -275,6 +293,9 @@ export function recordToArticle(post: PostRecord): BlogArticle {
     keyTakeaways: post.keyTakeaways.length ? post.keyTakeaways : undefined,
     faqs: post.faqs.length ? post.faqs : undefined,
     author: post.author || undefined,
+    authors: author ? [author] : undefined,
+    important: post.important || undefined,
+    importantOrder: post.importantOrder,
     imageUrl: post.coverImageUrl || undefined,
     canonicalUrl: post.canonicalUrl || undefined,
     noindex: post.noindex || undefined,
@@ -287,7 +308,15 @@ async function publishedPosts(): Promise<BlogArticle[]> {
       `SELECT * FROM posts WHERE status = 'published' AND published_at <= NOW()
        ORDER BY published_at DESC`
     );
-    return rows.map((r) => recordToArticle(toRecord(r)));
+    // Only published author profiles show up; a draft author falls back to the byline.
+    const authors = await getPublishedArticleAuthors();
+    return rows.map((r) => {
+      const post = toRecord(r);
+      return recordToArticle(
+        post,
+        post.authorId === null ? undefined : authors.get(post.authorId)
+      );
+    });
   } catch (error) {
     // The site must keep working even if the database is unreachable.
     console.error('[posts] could not read posts from the database:', error);
@@ -298,10 +327,32 @@ async function publishedPosts(): Promise<BlogArticle[]> {
 /** Built-in articles plus published dashboard posts, newest first. */
 export const getAllArticles = cache(async (): Promise<BlogArticle[]> => {
   const fromDb = await publishedPosts();
-  return [...BLOG_ARTICLES, ...fromDb].sort(
+  const profiles = await getPublishedArticleAuthors();
+  const bySlug = new Map([...profiles.values()].map((a) => [a.slug, a]));
+  // Articles written in code can point at a dashboard author by slug.
+  const builtIn = BLOG_ARTICLES.map((a) => {
+    const profile = a.authorSlug ? bySlug.get(a.authorSlug) : undefined;
+    return profile ? { ...a, authors: [profile] } : a;
+  });
+  return [...builtIn, ...fromDb].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
 });
+
+/** Articles pinned as important, in the order set in the dashboard. */
+export const getImportantArticles = cache(
+  async (limit = 3): Promise<BlogArticle[]> => {
+    const all = await getAllArticles();
+    return all
+      .filter((a) => a.important && !a.noindex)
+      .sort(
+        (a, b) =>
+          (a.importantOrder ?? 0) - (b.importantOrder ?? 0) ||
+          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      )
+      .slice(0, limit);
+  }
+);
 
 export const getArticleBySlug = cache(async (slug: string) => {
   const all = await getAllArticles();

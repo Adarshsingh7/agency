@@ -42,9 +42,45 @@ CREATE TABLE IF NOT EXISTS posts (
   updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS posts_status_published_idx ON posts (status, published_at DESC);
+CREATE TABLE IF NOT EXISTS subscribers (
+  id          SERIAL PRIMARY KEY,
+  email       TEXT NOT NULL UNIQUE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS unsubscribed_at TIMESTAMPTZ;
+CREATE TABLE IF NOT EXISTS authors (
+  id          SERIAL PRIMARY KEY,
+  slug        TEXT NOT NULL UNIQUE,
+  name        TEXT NOT NULL,
+  job_title   TEXT NOT NULL DEFAULT '',
+  role        TEXT NOT NULL DEFAULT 'contributor',
+  bio         TEXT NOT NULL DEFAULT '',
+  photo_alt   TEXT NOT NULL DEFAULT '',
+  links       TEXT NOT NULL DEFAULT '[]',
+  expertise   TEXT NOT NULL DEFAULT '[]',
+  sort_order  INTEGER NOT NULL DEFAULT 0,
+  status      TEXT NOT NULL DEFAULT 'draft',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS author_photos (
+  author_id     INTEGER PRIMARY KEY REFERENCES authors(id) ON DELETE CASCADE,
+  content_type  TEXT NOT NULL,
+  data_base64   TEXT NOT NULL,
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS author_id INTEGER;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS important BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS important_order INTEGER NOT NULL DEFAULT 0;
 `;
 
-const globalForDb = globalThis as unknown as { __dbRunner?: Promise<Runner> };
+// The connection is kept on globalThis so dev hot reloads reuse it. The schema text
+// is remembered too, so new tables or columns are applied without a server restart.
+const globalForDb = globalThis as unknown as {
+  __dbRunner?: Promise<Runner>;
+  __dbExec?: (sql: string) => Promise<void>;
+  __dbSchema?: string;
+};
 
 async function createRunner(): Promise<Runner> {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
@@ -82,6 +118,8 @@ async function createRunner(): Promise<Runner> {
   }
 
   await exec(SCHEMA);
+  globalForDb.__dbExec = exec;
+  globalForDb.__dbSchema = SCHEMA;
   return run;
 }
 
@@ -96,5 +134,9 @@ export async function query<T = Row>(
     });
   }
   const run = await globalForDb.__dbRunner;
+  if (globalForDb.__dbSchema !== SCHEMA && globalForDb.__dbExec) {
+    await globalForDb.__dbExec(SCHEMA);
+    globalForDb.__dbSchema = SCHEMA;
+  }
   return (await run(text, params)) as T[];
 }

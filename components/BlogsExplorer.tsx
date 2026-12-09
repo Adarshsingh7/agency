@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import type { BlogArticle } from '@/lib/scribble-data';
 import { SketchVisualSlot } from './SketchVisualSlot';
 import { DoodlePaperclip } from './Doodles';
+import { AuthorAvatar } from './AuthorCard';
 
 const TOPIC_OPTIONS = [
   { id: 'all', label: 'All' },
@@ -31,6 +32,17 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
     activeTopic === 'all'
       ? gridArticles
       : gridArticles.filter((a) => a.topic.includes(activeTopic));
+
+  // Pinned posts get their own "Start here" row. They stay in the grid too,
+  // and the featured essay is not repeated here.
+  const importantArticles = articles
+    .filter((a) => a.important && !a.noindex && a !== featuredArticle)
+    .sort(
+      (a, b) =>
+        (a.importantOrder ?? 0) - (b.importantOrder ?? 0) ||
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    )
+    .slice(0, 3);
 
   return (
     <>
@@ -106,6 +118,16 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
                 <span className="font-hand text-hand-md text-light-primary">
                   {featuredArticle.readTime}
                 </span>
+                {(featuredArticle.authors?.[0]?.name || featuredArticle.author) && (
+                  <>
+                    <span aria-hidden="true" className="text-on-blush/50">
+                      ·
+                    </span>
+                    <span className="font-hand text-hand-md text-light-primary">
+                      By {featuredArticle.authors?.[0]?.name || featuredArticle.author}
+                    </span>
+                  </>
+                )}
               </div>
               <h2 className="font-headline text-headline-lg uppercase text-on-blush text-balance">
                 {featuredArticle.title}
@@ -123,6 +145,40 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
               </div>
             </div>
           </article>
+        </section>
+      )}
+
+      {/* Important posts */}
+      {activeTopic === 'all' && importantArticles.length > 0 && (
+        <section
+          aria-labelledby="start-here"
+          className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-gutter-xl flex flex-col gap-gutter-md"
+        >
+          <h2 id="start-here" className="font-headline text-headline-lg uppercase text-light-on-surface">
+            Start here
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            {importantArticles.map((article) => (
+              <li key={article.id} className="h-full">
+                <Link
+                  href={`/blogs/${article.slug}`}
+                  className="h-full flex flex-col justify-between gap-gutter-md bg-ochre text-on-ochre border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press"
+                >
+                  <div className="flex flex-col gap-gutter-sm">
+                    <span className="font-label text-label-sm uppercase">
+                      ★ Important · {article.categoryLabel}
+                    </span>
+                    <h3 className="font-title text-title-lg">{article.title}</h3>
+                    <p className="font-body text-body-md text-pretty">{article.excerpt}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-label text-label-lg uppercase">
+                    <span>Read now</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -179,8 +235,17 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
                 </div>
 
                 <div className="pt-gutter-sm border-t-2 border-ink flex items-center justify-between gap-gutter-md">
-                  <span className="font-label text-label-lg uppercase text-light-primary">
-                    Studio note
+                  <span className="font-label text-label-lg uppercase text-light-primary flex items-center gap-gutter-xs min-w-0">
+                    {article.authors?.[0] && (
+                      <AuthorAvatar author={article.authors[0]} size={28} />
+                    )}
+                    <span className="truncate">
+                      {article.authors?.[0]
+                        ? `By ${article.authors[0].name}`
+                        : article.author
+                          ? `By ${article.author}`
+                          : 'Studio note'}
+                    </span>
                   </span>
                   <Link
                     href={`/blogs/${article.slug}`}

@@ -55,6 +55,12 @@ export default function PrivacyPage() {
             or project brief. We do not sell, rent, or trade your personal
             information to third parties.
           </p>
+          <p className="text-light-on-surface-variant">
+            If you subscribe to our newsletter, we store your email address and
+            the date you signed up in our database, and send you a welcome
+            email. Every email includes a link to unsubscribe, after which we
+            stop sending updates to that address.
+          </p>
 
           <h2 className="font-headline text-headline-md uppercase">
             2. How We Use Information

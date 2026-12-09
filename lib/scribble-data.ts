@@ -1,4 +1,5 @@
 import type { StaticImageData } from 'next/image';
+import type { ArticleAuthor } from '@/lib/author-types';
 import {
   estimateReadTime,
   type ArticleBlock,
@@ -117,7 +118,15 @@ export interface BlogArticle {
   /** Short answer-first bullets shown at the top (good for AI answer engines). */
   keyTakeaways?: string[];
   faqs?: { question: string; answer: string }[];
+  /** Plain-text byline, used only when no author profile is attached. */
   author?: string;
+  /** Slug of an author profile created in the dashboard, for articles written in code. */
+  authorSlug?: string;
+  /** Resolved author profile, filled in by getAllArticles(). Never set by hand. */
+  authors?: ArticleAuthor[];
+  /** Shown in the "Start here" sections. Lower importantOrder comes first. */
+  important?: boolean;
+  importantOrder?: number;
   /** Absolute URL used for Open Graph / JSON-LD images. */
   imageUrl?: string;
   canonicalUrl?: string;

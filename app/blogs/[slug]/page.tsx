@@ -14,14 +14,16 @@ import {
   ORGANIZATION_ID,
   OG_IMAGE,
   SITE_NAME,
-  SITE_SOCIALS,
   absoluteUrl,
+  authorPath,
   breadcrumbSchema,
   entryDates,
   formatDisplayDate,
   pageMetadata,
+  personSchema,
   webPageSchema,
 } from '@/lib/seo';
+import { AuthorCard } from '@/components/AuthorCard';
 
 // Built-in articles are prerendered; dashboard posts render on first request and
 // are refreshed right away when saved (see lib/revalidate.ts).
@@ -44,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: article.seoDescription,
     path: `/blogs/${article.slug}`,
     type: 'article',
-    authors: [article.author || SITE_NAME],
+    authors: [article.authors?.[0]?.name || article.author || SITE_NAME],
     publishedTime: dates.published,
     modifiedTime: dates.modified,
     image: article.imageUrl,
@@ -69,7 +71,9 @@ export default async function BlogArticlePage({ params }: Props) {
     .sort((a, b) => sharesTopic(b) - sharesTopic(a))
     .slice(0, 3);
 
-  const byline = article.author || SITE_NAME;
+  // A published author profile wins, then the old plain-text byline, then the studio.
+  const profile = article.authors?.[0];
+  const byline = profile?.name || article.author || SITE_NAME;
   const imageUrl = article.imageUrl
     ? article.imageUrl.startsWith('/')
       ? absoluteUrl(article.imageUrl)
@@ -91,6 +95,7 @@ export default async function BlogArticlePage({ params }: Props) {
             { name: 'Blog', path: '/blogs' },
             { name: article.title, path },
           ]),
+          ...(profile ? [personSchema(profile)] : []),
           {
             '@type': 'BlogPosting',
             '@id': `${absoluteUrl(path)}#article`,
@@ -112,16 +117,15 @@ export default async function BlogArticlePage({ params }: Props) {
                 publisher: { '@type': 'Organization', name: s.publisher },
               })),
             }),
-            author: article.author
-              ? {
-                  '@type': 'Person',
-                  name: article.author,
-                  jobTitle: 'Creative & Engineering Contributor',
-                  url: absoluteUrl('/studio'),
-                  worksFor: { '@id': ORGANIZATION_ID },
-                  sameAs: SITE_SOCIALS.map((s) => s.url),
-                }
-              : { '@id': ORGANIZATION_ID },
+            author: profile
+              ? { '@id': personSchema(profile)['@id'] }
+              : article.author
+                ? {
+                    '@type': 'Person',
+                    name: article.author,
+                    worksFor: { '@id': ORGANIZATION_ID },
+                  }
+                : { '@id': ORGANIZATION_ID },
             publisher: { '@id': ORGANIZATION_ID },
             mainEntityOfPage: { '@id': `${absoluteUrl(path)}#webpage` },
             inLanguage: 'en',
@@ -158,7 +162,15 @@ export default async function BlogArticlePage({ params }: Props) {
             {article.title}
           </h1>
           <p className="font-hand text-hand-md text-crimson">
-            By {byline} ·{' '}
+            By{' '}
+            {profile ? (
+              <Link href={authorPath(profile.slug)} rel="author" className="underline hover:text-light-primary">
+                {byline}
+              </Link>
+            ) : (
+              byline
+            )}{' '}
+            ·{' '}
             <time dateTime={dates.published}>
               {formatDisplayDate(dates.published)}
             </time>
@@ -279,29 +291,38 @@ export default async function BlogArticlePage({ params }: Props) {
           </section>
         )}
 
-        <aside
-          aria-label="About the author"
-          className="bg-light-surface-container-low border-2 border-ink sketch-border p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
-        >
-          <div className="flex flex-col gap-1">
+        {profile ? (
+          <aside aria-label="About the author" className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-light-primary">
               Written by
             </span>
-            <p className="font-headline text-headline-sm uppercase text-light-on-surface">
-              {byline}
-            </p>
-            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Remote-first SEO, social media, retention video, and Next.js
-              engineering team at {SITE_NAME}, serving clients worldwide.
-            </p>
-          </div>
-          <Link
-            href="/studio"
-            className="font-label text-label-lg uppercase text-light-primary underline whitespace-nowrap shrink-0"
+            <AuthorCard author={profile} compact />
+          </aside>
+        ) : (
+          <aside
+            aria-label="About the author"
+            className="bg-light-surface-container-low border-2 border-ink sketch-border p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
           >
-            Meet the Studio →
-          </Link>
-        </aside>
+            <div className="flex flex-col gap-1">
+              <span className="font-label text-label-sm uppercase text-light-primary">
+                Written by
+              </span>
+              <p className="font-headline text-headline-sm uppercase text-light-on-surface">
+                {byline}
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Remote-first SEO, social media, retention video, and Next.js
+                engineering team at {SITE_NAME}, serving clients worldwide.
+              </p>
+            </div>
+            <Link
+              href="/studio"
+              className="font-label text-label-lg uppercase text-light-primary underline whitespace-nowrap shrink-0"
+            >
+              Meet the Studio →
+            </Link>
+          </aside>
+        )}
 
         <div className="pt-gutter-md border-t-2 border-ink flex flex-wrap items-center justify-between gap-gutter-md">
           <Link

@@ -5,7 +5,16 @@ import { STUDIO_IMAGES } from '@/lib/scribble-data';
 import { ScribbleImage } from '@/components/ScribbleImage';
 import { DoodlePaperclip } from '@/components/Doodles';
 import { JsonLd } from '@/components/JsonLd';
-import { pageMetadata, webPageSchema, breadcrumbSchema } from '@/lib/seo';
+import {
+  ORGANIZATION_ID,
+  pageMetadata,
+  personSchema,
+  webPageSchema,
+  breadcrumbSchema,
+} from '@/lib/seo';
+import { AuthorCard } from '@/components/AuthorCard';
+import { getPublishedAuthors } from '@/lib/authors';
+import { isFounderRole, toArticleAuthor } from '@/lib/author-types';
 
 const TITLE = 'About Our Creative & Engineering Studio | SPPEEDY™';
 const DESCRIPTION =
@@ -41,13 +50,29 @@ const PROCESS_STEPS = [
   },
 ];
 
-export default function StudioPage() {
+// Team profiles come from the dashboard; saving there refreshes this page at once.
+export const revalidate = 300;
+
+export default async function StudioPage() {
+  const people = (await getPublishedAuthors()).map(toArticleAuthor);
+  const founders = people.filter((p) => isFounderRole(p.role));
+  const team = people.filter((p) => !isFounderRole(p.role));
+
   return (
     <>
       <JsonLd
         graph={[
           webPageSchema('AboutPage', '/studio', TITLE, DESCRIPTION),
           breadcrumbSchema([{ name: 'Studio', path: '/studio' }]),
+          ...people.map(personSchema),
+          ...(founders.length
+            ? [
+                {
+                  '@id': ORGANIZATION_ID,
+                  founder: founders.map((f) => ({ '@id': personSchema(f)['@id'] })),
+                },
+              ]
+            : []),
         ]}
       />
       {/* Studio Hero */}
@@ -181,6 +206,32 @@ export default function StudioPage() {
             </article>
           ))}
         </div>
+
+        {founders.length > 0 && (
+          <div className="flex flex-col gap-gutter-lg pt-gutter-lg">
+            <h2 className="font-headline text-headline-lg uppercase text-light-on-surface">
+              {founders.length === 1 ? 'THE FOUNDER' : 'THE FOUNDERS'}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              {founders.map((p) => (
+                <AuthorCard key={p.id} author={p} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {team.length > 0 && (
+          <div className="flex flex-col gap-gutter-lg pt-gutter-lg">
+            <h2 className="font-headline text-headline-lg uppercase text-light-on-surface">
+              THE TEAM
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+              {team.map((p) => (
+                <AuthorCard key={p.id} author={p} compact />
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     </>
   );

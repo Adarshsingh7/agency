@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArticleBody } from '@/components/ArticleBody';
 import { parseMarkdownBlocks } from '@/lib/markdown-blocks';
 import { scorePost } from '@/lib/seo-score';
+import { AUTHOR_ROLE_LABEL, type AuthorRecord } from '@/lib/author-types';
 import {
   TOPICS,
   slugify,
@@ -83,9 +84,18 @@ const toLocalInput = (iso: string | null) => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
-export function PostEditor({ initial, postId }: { initial: PostInput; postId?: number }) {
+export function PostEditor({
+  initial,
+  postId,
+  authors,
+}: {
+  initial: PostInput;
+  postId?: number;
+  authors: Pick<AuthorRecord, 'id' | 'name' | 'role' | 'status'>[];
+}) {
   const router = useRouter();
   const [post, setPost] = useState<PostInput>(initial);
+  const selectedAuthor = authors.find((a) => a.id === post.authorId);
   const [id, setId] = useState<number | undefined>(postId);
   const [slugTouched, setSlugTouched] = useState(Boolean(postId));
   const [preview, setPreview] = useState(false);
@@ -492,8 +502,42 @@ export function PostEditor({ initial, postId }: { initial: PostInput; postId?: n
                 }
               />
             </Field>
-            <Field label="Author name" hint="Shown as the byline and in schema. Empty uses the studio name.">
-              <input className={inputCls} value={post.author} onChange={(e) => set('author', e.target.value)} />
+            <Field
+              label="Author"
+              hint={
+                authors.length === 0
+                  ? 'No authors yet. Add one under Authors first.'
+                  : 'Shown as the byline, in the author box and in schema.'
+              }
+            >
+              <select
+                className={inputCls}
+                value={post.authorId ?? ''}
+                onChange={(e) => set('authorId', e.target.value ? Number(e.target.value) : null)}
+              >
+                <option value="">
+                  {post.author ? `Plain-text byline: ${post.author}` : 'The studio (no person)'}
+                </option>
+                {authors.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name} · {AUTHOR_ROLE_LABEL[a.role]}
+                    {a.status === 'draft' ? ' (draft profile)' : ''}
+                  </option>
+                ))}
+              </select>
+              {selectedAuthor?.status === 'draft' && (
+                <span className="font-body text-label-sm text-crimson">
+                  This profile is a draft, so the article still shows the fallback byline until you
+                  publish it.
+                </span>
+              )}
+              <Link
+                href="/dashboard/authors/new"
+                target="_blank"
+                className="font-label text-label-sm underline hover:text-light-primary"
+              >
+                + Add a new author
+              </Link>
             </Field>
             <label className="flex items-center gap-gutter-sm font-label text-label-lg">
               <input
@@ -503,6 +547,26 @@ export function PostEditor({ initial, postId }: { initial: PostInput; postId?: n
               />
               Featured essay
             </label>
+            <label className="flex items-center gap-gutter-sm font-label text-label-lg">
+              <input
+                type="checkbox"
+                checked={post.important}
+                onChange={(e) => set('important', e.target.checked)}
+              />
+              Important post (shown in “Start here”)
+            </label>
+            {post.important && (
+              <Field label="Important order" hint="Lower numbers come first. The homepage shows the first three.">
+                <input
+                  type="number"
+                  className={inputCls}
+                  value={post.importantOrder}
+                  min={-1000}
+                  max={1000}
+                  onChange={(e) => set('importantOrder', Number(e.target.value) || 0)}
+                />
+              </Field>
+            )}
           </Card>
 
           <Card title="Search preview">

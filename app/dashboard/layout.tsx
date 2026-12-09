@@ -35,6 +35,12 @@ export default async function DashboardLayout({
             <Link href="/dashboard" className="hover:text-light-primary">
               Posts
             </Link>
+            <Link href="/dashboard/authors" className="hover:text-light-primary">
+              Authors
+            </Link>
+            <Link href="/dashboard/subscribers" className="hover:text-light-primary">
+              Subscribers
+            </Link>
             <Link href="/blogs" target="_blank" className="hover:text-light-primary">
               View blog
             </Link>

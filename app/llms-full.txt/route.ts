@@ -7,7 +7,10 @@ import {
   SITE_LOCATION,
   SITE_NAME,
   absoluteUrl,
+  authorPath,
 } from '@/lib/seo';
+import { getPublishedAuthors } from '@/lib/authors';
+import { AUTHOR_ROLE_LABEL } from '@/lib/author-types';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { REGION_PAGES } from '@/lib/region-pages';
 import { STUDIO_FAQS } from '@/lib/studio-content';
@@ -72,11 +75,28 @@ export async function GET() {
     );
   }
 
+  const people = await getPublishedAuthors();
+  if (people.length) {
+    lines.push('---', '', '## People', '');
+    for (const p of people) {
+      lines.push(
+        `### ${p.name} (${AUTHOR_ROLE_LABEL[p.role]})`,
+        `URL: ${absoluteUrl(authorPath(p.slug))}`,
+        ...(p.jobTitle ? [`Job title: ${p.jobTitle}`] : []),
+        p.bio,
+        ...(p.links.length ? [`Profiles: ${p.links.map((l) => `${l.label} ${l.url}`).join(', ')}`] : []),
+        ''
+      );
+    }
+  }
+
   lines.push('---', '', '## Published Blog Posts', '');
   for (const a of articles) {
+    const writer = a.authors?.[0]?.name || a.author;
     lines.push(
       `### ${a.title}`,
       `URL: ${absoluteUrl(`/blogs/${a.slug}`)}`,
+      ...(writer ? [`Author: ${writer}`] : []),
       `Topic: ${a.categoryLabel} | Read time: ${a.readTime}`,
       `Summary: ${a.seoDescription}`,
       ''

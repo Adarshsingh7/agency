@@ -3,7 +3,8 @@ import { CASE_STUDIES, SITE_LAUNCH_DATE } from '@/lib/scribble-data';
 import { SERVICE_PAGES } from '@/lib/service-pages';
 import { REGION_PAGES } from '@/lib/region-pages';
 import { getAllArticles } from '@/lib/posts';
-import { absoluteUrl, entryDates } from '@/lib/seo';
+import { getPublishedAuthors } from '@/lib/authors';
+import { absoluteUrl, authorPath, entryDates } from '@/lib/seo';
 
 // Refreshed on every dashboard save; this is a safety net for direct DB edits.
 export const revalidate = 3600;
@@ -15,6 +16,7 @@ const latest = (dates: string[]) =>
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = (await getAllArticles()).filter((a) => !a.noindex);
+  const people = await getPublishedAuthors();
   const blogDates = articles.map((a) => entryDates(a).modified);
   const caseDates = CASE_STUDIES.map((c) => entryDates(c).modified);
 
@@ -42,6 +44,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...articles.map((a) => ({
       path: `/blogs/${a.slug}`,
       lastModified: entryDates(a).modified,
+    })),
+    ...people.map((p) => ({
+      path: authorPath(p.slug),
+      lastModified: p.updatedAt,
     })),
   ];
 

@@ -192,3 +192,30 @@ export function faqPageSchema(
     })),
   };
 }
+
+export const authorPath = (slug: string) => `/authors/${slug}`;
+
+/** schema.org Person for an author profile. Photo, bio and profile links are only
+ *  included when the author really has them. */
+export function personSchema(author: {
+  slug: string;
+  name: string;
+  jobTitle: string;
+  bio: string;
+  photoUrl: string;
+  links: { url: string }[];
+  expertise: string[];
+}) {
+  return {
+    '@type': 'Person',
+    '@id': `${absoluteUrl(authorPath(author.slug))}#person`,
+    name: author.name,
+    ...(author.jobTitle && { jobTitle: author.jobTitle }),
+    ...(author.bio && { description: author.bio }),
+    url: absoluteUrl(authorPath(author.slug)),
+    ...(author.photoUrl && { image: absoluteUrl(author.photoUrl) }),
+    ...(author.links.length > 0 && { sameAs: author.links.map((l) => l.url) }),
+    ...(author.expertise.length > 0 && { knowsAbout: author.expertise }),
+    worksFor: { '@id': ORGANIZATION_ID },
+  };
+}

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
 import { deletePost, parsePostInput, savePost, slugTaken } from '@/lib/posts';
+import { getAuthorById } from '@/lib/authors';
 import { revalidateBlog } from '@/lib/revalidate';
 import { pingIndexNow } from '@/lib/indexnow';
 import { absoluteUrl } from '@/lib/seo';
@@ -28,6 +29,9 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
   try {
+    if (parsed.value.authorId !== null && !(await getAuthorById(parsed.value.authorId))) {
+      return NextResponse.json({ error: 'That author no longer exists.' }, { status: 400 });
+    }
     if (await slugTaken(parsed.value.slug, auth.id)) {
       return NextResponse.json(
         { error: `The slug "${parsed.value.slug}" is already used.` },

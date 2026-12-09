@@ -8,8 +8,10 @@ import {
   Search,
   Clapperboard,
   Terminal,
+  ArrowRight,
 } from 'lucide-react';
 import { STUDIO_IMAGES } from '@/lib/scribble-data';
+import { getImportantArticles } from '@/lib/posts';
 import { ScribbleImage } from '@/components/ScribbleImage';
 import { BriefForm } from '@/components/BriefForm';
 import {
@@ -40,7 +42,12 @@ export const metadata: Metadata = pageMetadata({
   path: '/',
 });
 
-export default function HomePage() {
+// Important posts are chosen in the dashboard; saving there refreshes this page at once.
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const importantPosts = await getImportantArticles(3);
+
   return (
     <>
       <JsonLd
@@ -392,6 +399,64 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Important posts, chosen in the dashboard */}
+      {importantPosts.length > 0 && (
+        <section
+          id="start-here"
+          aria-labelledby="start-here-heading"
+          className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-gutter-lg"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-hand text-hand-lg text-light-primary -rotate-1 inline-block">
+                if you read only a few
+              </span>
+              <h2
+                id="start-here-heading"
+                className="font-display text-display-lg uppercase text-light-on-surface text-balance"
+              >
+                START HERE
+              </h2>
+            </div>
+            <Link
+              href="/blogs"
+              className="font-label text-label-lg uppercase underline hover:text-light-primary"
+            >
+              All articles →
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            {importantPosts.map((post) => {
+              const byline = post.authors?.[0]?.name || post.author;
+              return (
+                <li key={post.id} className="h-full">
+                  <Link
+                    href={`/blogs/${post.slug}`}
+                    className="h-full flex flex-col justify-between gap-gutter-md bg-light-surface-container-lowest border-2 border-ink rounded-DEFAULT p-gutter-lg ink-shadow ink-shadow-press"
+                  >
+                    <div className="flex flex-col gap-gutter-sm">
+                      <span className="font-label text-label-sm text-light-primary uppercase">
+                        {post.categoryLabel} · {post.readTime}
+                      </span>
+                      <h3 className="font-title text-title-lg">{post.title}</h3>
+                      <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                    <span className="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-lg uppercase text-light-primary">
+                      {byline && <span>By {byline}</span>}
+                      <span className="inline-flex items-center gap-1">
+                        Read <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {/* Project Brief / Contact Section */}
       <section

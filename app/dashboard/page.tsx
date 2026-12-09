@@ -1,16 +1,23 @@
 import React from 'react';
 import Link from 'next/link';
+import { isAdmin } from '@/lib/admin-auth';
 import { listPostsAdmin } from '@/lib/posts';
+import { listAuthorsAdmin } from '@/lib/authors';
 import { BLOG_ARTICLES } from '@/lib/scribble-data';
 import { formatDisplayDate } from '@/lib/seo';
 import { DeletePostButton } from '@/components/dashboard/DeletePostButton';
 import type { PostRecord } from '@/lib/post-types';
 
 export default async function DashboardHome() {
+  // Signed-out visitors still get this page rendered, so check on its own.
+  if (!(await isAdmin())) return null;
+
   let posts: PostRecord[] = [];
   let dbError = '';
+  let authorNames = new Map<number, string>();
   try {
     posts = await listPostsAdmin();
+    authorNames = new Map((await listAuthorsAdmin()).map((a) => [a.id, a.name]));
   } catch (error) {
     dbError = error instanceof Error ? error.message : 'Database unavailable.';
   }
@@ -72,6 +79,18 @@ export default async function DashboardHome() {
                       {post.title}
                     </Link>
                     <div className="text-label-sm text-light-on-surface-variant">/blogs/{post.slug}</div>
+                    <div className="text-label-sm text-light-on-surface-variant">
+                      {post.authorId !== null
+                        ? `By ${authorNames.get(post.authorId) ?? 'a deleted author'}`
+                        : post.author
+                          ? `By ${post.author} (plain text)`
+                          : 'No author, shows the studio'}
+                      {post.important && (
+                        <span className="ml-gutter-sm inline-block rounded-full border-2 border-ink bg-ochre px-gutter-sm font-label uppercase">
+                          ★ Important
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="px-gutter-md py-gutter-sm">
                     <span className={`inline-block rounded-full border-2 border-ink px-gutter-sm font-label text-label-sm uppercase ${status.cls}`}>
