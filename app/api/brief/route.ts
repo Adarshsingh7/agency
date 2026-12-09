@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     const normalizedBudget = budget || 'Flexible';
 
     try {
-      await sendBriefEmail({
+      const { sent } = await sendBriefEmail({
         referenceId,
         name,
         email,
@@ -49,6 +49,8 @@ export async function POST(req: NextRequest) {
         notes,
         receivedAt,
       });
+      // Email is not configured: never tell the visitor it worked.
+      if (!sent) throw new Error('SMTP is not configured');
     } catch (mailError) {
       console.error('[brief] SMTP delivery failed', mailError);
       return NextResponse.json(

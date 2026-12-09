@@ -59,7 +59,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       { label: 'LCP Target', value: '< 2.5s', note: 'Largest Contentful Paint' },
       { label: 'INP Target', value: '< 200ms', note: 'Interaction to Next Paint' },
       { label: 'CLS Target', value: '< 0.1', note: 'Cumulative Layout Shift' },
-      { label: 'AI Readiness', value: '100%', note: 'llms.txt + JSON-LD Graph' },
+      { label: 'AI Files', value: 'Included', note: 'llms.txt + JSON-LD graph' },
     ],
     table: {
       heading: 'What Ships in Every SEO & GEO Sprint',

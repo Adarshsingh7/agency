@@ -213,6 +213,7 @@ const BLOG_ARTICLE_INPUT: BlogArticleInput[] = [
   {
     id: 'hand-drawn-brands',
     slug: 'why-hand-drawn-brands-win-in-an-ai-feed',
+    authorSlug: 'shraddha',
     publishedAt: SITE_LAUNCH_DATE,
     seoTitle: 'Why Hand-Drawn Brands Win in an AI Feed | SPPEEDY™',
     seoDescription:
@@ -287,6 +288,7 @@ const BLOG_ARTICLE_INPUT: BlogArticleInput[] = [
   {
     id: 'three-second-hook',
     slug: 'the-3-second-hook-formula-for-reels',
+    authorSlug: 'ankit-pal',
     publishedAt: SITE_LAUNCH_DATE,
     seoTitle: 'The 3-Second Hook Formula for Reels | SPPEEDY™',
     seoDescription:
@@ -352,6 +354,7 @@ const BLOG_ARTICLE_INPUT: BlogArticleInput[] = [
   {
     id: 'technical-seo-checklist',
     slug: 'technical-seo-checklist-before-launch',
+    authorSlug: 'shobhit-yadav',
     publishedAt: SITE_LAUNCH_DATE,
     seoTitle: 'Technical SEO Checklist Before Launch | SPPEEDY™',
     seoDescription:
@@ -450,6 +453,7 @@ const BLOG_ARTICLE_INPUT: BlogArticleInput[] = [
   {
     id: 'cutting-for-retention',
     slug: 'cutting-for-retention-without-chaos',
+    authorSlug: 'shraddha',
     publishedAt: SITE_LAUNCH_DATE,
     seoTitle: 'Video Editing for Retention Without Chaos | SPPEEDY™',
     seoDescription:
@@ -521,6 +525,7 @@ const BLOG_ARTICLE_INPUT: BlogArticleInput[] = [
   {
     id: 'pages-under-one-second',
     slug: 'keeping-interactive-pages-under-1-second',
+    authorSlug: 'ankit-pal',
     publishedAt: SITE_LAUNCH_DATE,
     seoTitle: 'Keeping Web Pages Under 1 Second | SPPEEDY™',
     seoDescription:
