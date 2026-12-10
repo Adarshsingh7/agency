@@ -1,4 +1,5 @@
 import { getAllArticles } from '@/lib/posts';
+import { CASE_STUDIES } from '@/lib/scribble-data';
 import { getPublishedAuthors } from '@/lib/authors';
 import { AUTHOR_ROLE_LABEL } from '@/lib/author-types';
 import {
@@ -36,7 +37,9 @@ export async function GET() {
     `- [Services](${absoluteUrl('/services')}): social media, SEO, digital marketing, video editing and software development`,
     `- [Studio](${absoluteUrl('/studio')}): who we are and how we work`,
     `- [Blog](${absoluteUrl('/blogs')}): essays and playbooks on SMM, SEO, video and web engineering`,
-    `- [Case Studies](${absoluteUrl('/cases')}): client work and results (coming soon)`,
+    CASE_STUDIES.length > 0
+      ? `- [Case Studies](${absoluteUrl('/cases')}): projects we have built, with the problem, the work and what we can prove`
+      : `- [Case Studies](${absoluteUrl('/cases')}): client work and results (coming soon)`,
     `- [Contact](${absoluteUrl('/contact')}): start a project`,
     '',
     '## Services',

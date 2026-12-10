@@ -60,6 +60,8 @@ export async function GET() {
         `URL: ${absoluteUrl(`/cases/${c.slug}`)}`,
         `Services: ${c.servicesLabel} | Metric: ${c.metric} | Timeframe: ${c.timeframe}`,
         c.summary,
+        ...(c.note ? [`Note: ${c.note}`] : []),
+        ...(c.links?.map((l) => `Link: ${l.label} (${l.url})`) ?? []),
         ''
       );
     }

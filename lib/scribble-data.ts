@@ -82,6 +82,10 @@ export interface CaseStudy {
   tilt: string;
   hasPaperclip?: boolean;
   hasStar?: boolean;
+  /** Disclosure shown under the title, e.g. that this is our own product. */
+  note?: string;
+  /** Public proof the reader can check for themselves. */
+  links?: { label: string; url: string }[];
   breakdown: {
     challenge: string;
     execution: string[];
@@ -90,7 +94,115 @@ export interface CaseStudy {
 }
 
 // Add only real, client-approved work here. Clearly label any concept project.
-export const CASE_STUDIES: CaseStudy[] = [];
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'instacreator',
+    slug: 'instacreator-creator-campaign-marketplace',
+    publishedAt: '2026-12-10T00:00:00Z',
+    seoTitle: 'InstaCreator Case Study: Next.js Marketplace | SPPEEDY™',
+    seoDescription:
+      'How we built InstaCreator, our own Next.js marketplace where creators apply to brand campaigns and brands review content, with three dashboards.',
+    client: 'InstaCreator',
+    headline: 'INSTACREATOR — CREATOR & BRAND CAMPAIGN MARKETPLACE',
+    shortTitle: 'InstaCreator — Campaign Marketplace',
+    shortSummary:
+      'Our own Next.js marketplace connecting creators with brand campaigns, with three role-based dashboards.',
+    summary:
+      'InstaCreator is a marketplace we built where creators browse and apply to brand campaigns, submit content for review and track their applications, while brands and admins manage campaigns, approvals, plans and transactions.',
+    servicesLabel: 'Software Dev · Next.js',
+    tags: ['dev'],
+    primaryService: 'Software Dev',
+    metric: '3 role dashboards',
+    timeframe: 'Mar–Jun 2026',
+    visual: {
+      kind: 'sketchcard',
+      kicker: 'Next.js · TypeScript · MongoDB',
+      headline: 'CREATORS × BRANDS',
+      subnote: 'creator, brand & admin dashboards in one app',
+      tone: 'periwinkle',
+    },
+    variant: 'periwinkle',
+    tilt: 'rotate-1',
+    note: 'InstaCreator is our own product, not client work. It is in beta, so the figures below describe what we built, not business results. We do not publish traffic or revenue numbers for it.',
+    links: [
+      { label: 'Live beta: instacreator.vercel.app', url: 'https://instacreator.vercel.app' },
+      {
+        label: 'Source code on GitHub',
+        url: 'https://github.com/Adarshsingh7/brandfolio-beta',
+      },
+    ],
+    breakdown: {
+      challenge:
+        'We set ourselves one brief: put the whole creator-campaign cycle in one place. A brand posts a campaign, creators apply, the brand approves, the creator submits content, and the brand reviews it. That meant three different experiences (creator, brand and admin), limits that depend on a brand’s plan, and sign-up that works with an email code or a Google account.',
+      execution: [
+        'Built the app in Next.js 16 (App Router), React 19 and TypeScript, with Tailwind CSS v4 and shadcn/ui components, and deployed it on Vercel.',
+        'Modeled users, creators, brands, campaigns, applications, subscription plans, add-ons and transactions in MongoDB with Mongoose, and validated forms with Zod.',
+        'Added sign-in with NextAuth.js: email and password, or Google. New accounts verify with a six-digit code sent by email that expires after 10 minutes.',
+        'Built separate creator, brand and admin areas. Creators browse campaigns, apply, submit content and track their applications. Brands run campaigns and review content. Admins manage users, plans, add-ons and transactions.',
+        'Added plan limits for campaigns, selected creators, applications per month and submissions per creator, plus logic that closes campaigns past their deadline and emails pending applicants.',
+      ],
+      results: [
+        { label: 'User roles', value: '3 (creator, brand, admin)' },
+        { label: 'Build period', value: 'Mar–Jun 2026' },
+        { label: 'Source code', value: 'Public on GitHub' },
+      ],
+    },
+  },
+  {
+    id: 'food-court',
+    slug: 'redux-plaza-food-court-ordering-app',
+    publishedAt: '2026-12-10T00:00:00Z',
+    seoTitle: 'Redux Plaza Case Study: Food Court Ordering App | SPPEEDY™',
+    seoDescription:
+      'How we built Redux Plaza, our own React and Redux food ordering app for companies with several food courts, with order tracking and an admin dashboard.',
+    client: 'Redux Plaza (Food Court)',
+    headline: 'REDUX PLAZA — FOOD COURT ORDERING APP',
+    shortTitle: 'Redux Plaza — Food Court Ordering',
+    shortSummary:
+      'Our own React and Redux app for ordering food and groceries from company food courts, with an admin side.',
+    summary:
+      'Redux Plaza is a food ordering app we built for companies with several food courts. Customers browse the menu, fill a cart, place an order and follow its status, while admins manage items, orders, users and sales.',
+    servicesLabel: 'Software Dev · React',
+    tags: ['dev'],
+    primaryService: 'Software Dev',
+    metric: 'Customer + admin apps',
+    timeframe: 'Aug 2024–May 2025',
+    visual: {
+      kind: 'sketchcard',
+      kicker: 'React · Redux · TypeScript',
+      headline: 'ORDER FROM THE FOOD COURT',
+      subnote: 'menu, cart, order tracking & admin in one app',
+      tone: 'ochre',
+    },
+    variant: 'default',
+    tilt: '-rotate-1',
+    note: 'Redux Plaza (the food-court project) is our own product, not client work. We do not publish order, traffic or revenue numbers for it, so the figures below describe what we built, not business results.',
+    links: [
+      { label: 'Live app: redux-plaza.vercel.app', url: 'https://redux-plaza.vercel.app/' },
+      { label: 'Live menu: redux-plaza.vercel.app/menu', url: 'https://redux-plaza.vercel.app/menu' },
+      {
+        label: 'Source code on GitHub',
+        url: 'https://github.com/Adarshsingh7/food-court',
+      },
+    ],
+    breakdown: {
+      challenge:
+        'Companies with more than one food court have no single place for staff to order. We wanted one app where a customer can browse food and groceries, order and change the delivery location, and where an admin can see every order and update its status, all on a phone as easily as on a desktop.',
+      execution: [
+        'Built the front end in React 18 and TypeScript with Vite, styled with Tailwind CSS and Material UI, and deployed it on Vercel.',
+        'Kept the cart and session state in Redux Toolkit, and used TanStack Query for menu, order and user data fetched over the API.',
+        'Built the customer flow: a browsable menu, a cart, checkout with a delivery location, order history and order status.',
+        'Built the admin side: add and edit food and grocery items, view and update every order, see registered users, and view sales filtered by date in a data table.',
+        'Added order confirmation and status emails with EmailJS, protected routes for signed-in users and admins, and a responsive layout for phones and tablets.',
+      ],
+      results: [
+        { label: 'Apps in one', value: '2 (customer, admin)' },
+        { label: 'Build period', value: 'Aug 2024–May 2025' },
+        { label: 'Source code', value: 'Public on GitHub' },
+      ],
+    },
+  },
+];
 
 export interface BlogArticle {
   id: string;

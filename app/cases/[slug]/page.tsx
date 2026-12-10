@@ -103,10 +103,44 @@ export default async function CaseStudyPage({ params }: Props) {
           </p>
         </header>
 
+        {item.note && (
+          <p
+            role="note"
+            className="bg-light-surface-container-low border-2 border-ink rounded-DEFAULT p-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty"
+          >
+            <strong className="font-label uppercase text-light-on-surface">
+              Please note:{' '}
+            </strong>
+            {item.note}
+          </p>
+        )}
+
         <SketchVisualSlot visual={item.visual} heightClass="h-64" priority />
 
+        {item.links && item.links.length > 0 && (
+          <section className="flex flex-col gap-gutter-sm">
+            <h2 className="font-headline text-headline-md uppercase">
+              See it yourself
+            </h2>
+            <ul className="flex flex-col gap-2">
+              {item.links.map((link) => (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-body-lg underline hover:text-light-primary"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="flex flex-col gap-gutter-md">
-          <h2 className="font-headline text-headline-md uppercase">The results</h2>
+          <h2 className="font-headline text-headline-md uppercase">At a glance</h2>
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
             {item.breakdown.results.map((result) => (
               <div
@@ -159,23 +193,25 @@ export default async function CaseStudyPage({ params }: Props) {
           </Link>
         </div>
 
-        <aside className="flex flex-col gap-gutter-sm" aria-labelledby="more-cases">
-          <h2 id="more-cases" className="font-headline text-headline-md uppercase">
-            More case studies
-          </h2>
-          <ul className="flex flex-col gap-gutter-sm">
-            {CASE_STUDIES.filter((c) => c.slug !== item.slug).map((c) => (
-              <li key={c.slug}>
-                <Link
-                  href={`/cases/${c.slug}`}
-                  className="font-body text-body-lg underline hover:text-light-primary"
-                >
-                  {c.shortTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        {CASE_STUDIES.some((c) => c.slug !== item.slug) && (
+          <aside className="flex flex-col gap-gutter-sm" aria-labelledby="more-cases">
+            <h2 id="more-cases" className="font-headline text-headline-md uppercase">
+              More case studies
+            </h2>
+            <ul className="flex flex-col gap-gutter-sm">
+              {CASE_STUDIES.filter((c) => c.slug !== item.slug).map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/cases/${c.slug}`}
+                    className="font-body text-body-lg underline hover:text-light-primary"
+                  >
+                    {c.shortTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </article>
     </>
   );

@@ -7,20 +7,54 @@ import {
   DoodleStar,
 } from '@/components/Doodles';
 import { JsonLd } from '@/components/JsonLd';
-import { pageMetadata, webPageSchema, breadcrumbSchema } from '@/lib/seo';
+import { CasesExplorer } from '@/components/CasesExplorer';
+import { CASE_STUDIES } from '@/lib/scribble-data';
+import {
+  pageMetadata,
+  webPageSchema,
+  breadcrumbSchema,
+  itemListSchema,
+} from '@/lib/seo';
 
-const TITLE = 'Case Studies Coming Soon | SPPEEDY™ Studio';
-const DESCRIPTION =
-  'Case studies from SPPEEDY™, a remote-first creative and engineering studio serving clients worldwide, are coming soon.';
+// With no published case studies the page is a hidden placeholder; as soon as
+// one is added it becomes a normal, indexable listing.
+const HAS_CASES = CASE_STUDIES.length > 0;
+
+const TITLE = HAS_CASES
+  ? 'Case Studies: Web Apps, SEO & Marketing | SPPEEDY™'
+  : 'Case Studies Coming Soon | SPPEEDY™ Studio';
+const DESCRIPTION = HAS_CASES
+  ? 'What we have built and how: case studies from SPPEEDY™, a remote-first creative and engineering studio, with the problem, the work and what we can prove.'
+  : 'Case studies from SPPEEDY™, a remote-first creative and engineering studio serving clients worldwide, are coming soon.';
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: '/cases',
-  noindex: true,
+  noindex: !HAS_CASES,
 });
 
 export default function CasesPage() {
+  if (HAS_CASES) {
+    return (
+      <>
+        <JsonLd
+          graph={[
+            webPageSchema('CollectionPage', '/cases', TITLE, DESCRIPTION),
+            breadcrumbSchema([{ name: 'Case Studies', path: '/cases' }]),
+            itemListSchema(
+              CASE_STUDIES.map((c) => ({
+                name: c.shortTitle,
+                path: `/cases/${c.slug}`,
+              }))
+            ),
+          ]}
+        />
+        <CasesExplorer />
+      </>
+    );
+  }
+
   return (
     <>
       <JsonLd
