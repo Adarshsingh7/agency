@@ -86,6 +86,8 @@ export interface CaseStudy {
   note?: string;
   /** Public proof the reader can check for themselves. */
   links?: { label: string; url: string }[];
+  /** Public demo account for trying a dashboard. Never put a real login here. */
+  demoLogin?: { label: string; email: string; password: string };
   breakdown: {
     challenge: string;
     execution: string[];
@@ -178,13 +180,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     tilt: '-rotate-1',
     note: 'Redux Plaza (the food-court project) is our own product, not client work. We do not publish order, traffic or revenue numbers for it, so the figures below describe what we built, not business results.',
     links: [
-      { label: 'Live app: redux-plaza.vercel.app', url: 'https://redux-plaza.vercel.app/' },
-      { label: 'Live menu: redux-plaza.vercel.app/menu', url: 'https://redux-plaza.vercel.app/menu' },
+      {
+        label: 'Live menu: restro.sppeedy.com',
+        url: 'https://restro.sppeedy.com/menu/6b1a6b051dfda2f49ff3e8a4',
+      },
+      {
+        label: 'Admin dashboard: dashboard-restro.sppeedy.com',
+        url: 'https://dashboard-restro.sppeedy.com/dashboard/',
+      },
       {
         label: 'Source code on GitHub',
         url: 'https://github.com/Adarshsingh7/food-court',
       },
     ],
+    demoLogin: {
+      label: 'Demo account for the admin dashboard',
+      email: 'owner@pizzahub.test',
+      password: 'PizzaHub@123',
+    },
     breakdown: {
       challenge:
         'Companies with more than one food court have no single place for staff to order. We wanted one app where a customer can browse food and groceries, order and change the delivery location, and where an admin can see every order and update its status, all on a phone as easily as on a desktop.',

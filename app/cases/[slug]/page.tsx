@@ -136,6 +136,25 @@ export default async function CaseStudyPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {item.demoLogin && (
+              <div className="bg-light-surface-container-low border-2 border-ink rounded-DEFAULT p-gutter-md flex flex-col gap-2">
+                <p className="font-label text-label-sm uppercase">
+                  {item.demoLogin.label}
+                </p>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-body text-body-md">
+                  <dt className="text-light-on-surface-variant">Email</dt>
+                  <dd>
+                    <code className="font-mono break-all">{item.demoLogin.email}</code>
+                  </dd>
+                  <dt className="text-light-on-surface-variant">Password</dt>
+                  <dd>
+                    <code className="font-mono break-all">
+                      {item.demoLogin.password}
+                    </code>
+                  </dd>
+                </dl>
+              </div>
+            )}
           </section>
         )}
 
