@@ -9,6 +9,21 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.sppeedy.com',
+          },
+        ],
+        destination: 'https://sppeedy.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   // Embedded Postgres (local dev only) ships a WASM binary that must not be bundled.
   serverExternalPackages: ['@electric-sql/pglite'],
   // Treat every user agent as "HTML-limited" so title, description and social
