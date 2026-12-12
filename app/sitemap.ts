@@ -9,8 +9,9 @@ import { absoluteUrl, authorPath, entryDates } from '@/lib/seo';
 // Refreshed on every dashboard save; this is a safety net for direct DB edits.
 export const revalidate = 3600;
 
-// lastModified comes from each entry's own dates, never from the build time,
-// so crawlers only see a change when content really changed.
+// lastModified comes from each entry's own dates, never from the build time.
+// Static pages (services, regions, studio, contact) have no tracked edit date, so
+// they omit it: Google prefers a missing lastmod to an inaccurate one.
 const latest = (dates: string[]) =>
   dates.reduce((a, b) => (new Date(b) > new Date(a) ? b : a), SITE_LAUNCH_DATE);
 
@@ -20,23 +21,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogDates = articles.map((a) => entryDates(a).modified);
   const caseDates = CASE_STUDIES.map((c) => entryDates(c).modified);
 
-  const pages: { path: string; lastModified: string }[] = [
+  const pages: { path: string; lastModified?: string }[] = [
     { path: '/', lastModified: latest([...blogDates, ...caseDates]) },
-    { path: '/services', lastModified: SITE_LAUNCH_DATE },
+    { path: '/services' },
     ...SERVICE_PAGES.map((s) => ({
       path: s.path,
-      lastModified: SITE_LAUNCH_DATE,
     })),
     ...REGION_PAGES.map((r) => ({
       path: r.path,
-      lastModified: SITE_LAUNCH_DATE,
     })),
     ...(CASE_STUDIES.length > 0
       ? [{ path: '/cases', lastModified: latest(caseDates) }]
       : []),
-    { path: '/studio', lastModified: SITE_LAUNCH_DATE },
+    { path: '/studio' },
     { path: '/blogs', lastModified: latest(blogDates) },
-    { path: '/contact', lastModified: SITE_LAUNCH_DATE },
+    { path: '/contact' },
     ...CASE_STUDIES.map((c) => ({
       path: `/cases/${c.slug}`,
       lastModified: entryDates(c).modified,
@@ -53,6 +52,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return pages.map(({ path, lastModified }) => ({
     url: absoluteUrl(path),
-    lastModified: new Date(lastModified),
+    ...(lastModified && { lastModified: new Date(lastModified) }),
   }));
 }

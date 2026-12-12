@@ -115,6 +115,10 @@ export function parsePostInput(
     const when = typeof b.publishedAt === 'string' && b.publishedAt ? new Date(b.publishedAt) : new Date();
     if (Number.isNaN(when.getTime())) return { ok: false, error: 'Publish date is invalid.' };
     publishedAt = when.toISOString();
+  } else if (typeof b.publishedAt === 'string' && b.publishedAt) {
+    // A draft may carry a planned publish date; it only goes live once status is 'published'.
+    const planned = new Date(b.publishedAt);
+    if (!Number.isNaN(planned.getTime())) publishedAt = planned.toISOString();
   }
 
   return {

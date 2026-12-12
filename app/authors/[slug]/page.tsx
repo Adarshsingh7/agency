@@ -25,14 +25,65 @@ import {
 export const dynamicParams = true;
 export const revalidate = 300;
 
+
+const TITLE_MIN = 50;
+const TITLE_MAX = 60;
+const DESC_MIN = 120;
+const DESC_MAX = 155;
+
+/** Picks the richest title variant that fits Google's ~60 character display width. */
+function authorMetaTitle(name: string, jobTitle: string): string {
+  const candidates = [
+    ...(jobTitle
+      ? [
+          `${name}, ${jobTitle} | SPPEEDY™ Creative Studio`,
+          `${name}, ${jobTitle} at SPPEEDY™ Studio`,
+          `${name}, ${jobTitle} | SPPEEDY™`,
+        ]
+      : []),
+    `${name} | Team Member at SPPEEDY™ Creative Studio`,
+    `${name} | SPPEEDY™ Creative Studio`,
+  ];
+  const fits = candidates.filter((c) => c.length <= TITLE_MAX);
+  return (
+    fits.find((c) => c.length >= TITLE_MIN) ??
+    [...fits].sort((a, b) => b.length - a.length)[0] ??
+    `${name} | SPPEEDY™`.slice(0, TITLE_MAX)
+  );
+}
+
+/** Starts from the bio and adds facts until the description is 120-155 characters. */
+function authorMetaDescription(author: {
+  name: string;
+  jobTitle: string;
+  bio: string;
+  expertise: string[];
+}): string {
+  const sentences = [author.bio.trim()].filter(Boolean);
+  const topics = author.expertise.slice(0, 3).join(', ');
+  const extras = [
+    topics ? `Expertise: ${topics}.` : '',
+    `${author.name}${author.jobTitle ? `, ${author.jobTitle},` : ''} works with the SPPEEDY™ remote-first studio on SEO, social media, video and Next.js builds.`,
+  ];
+  let text = sentences.join(' ');
+  for (const extra of extras) {
+    if (text.length >= DESC_MIN) break;
+    if (extra) text = text ? `${text} ${extra}` : extra;
+  }
+  if (text.length <= DESC_MAX) return text;
+  const cut = text.slice(0, DESC_MAX - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${cut.slice(0, lastSpace > DESC_MIN ? lastSpace : cut.length).trimEnd().replace(/[,;:.]$/, '')}…`;
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const author = await getPublishedAuthorBySlug(slug);
   if (!author) return {};
-  const title = `${author.name}${author.jobTitle ? `, ${author.jobTitle}` : ''} | SPPEEDY™`;
-  const description = author.bio.length > 160 ? `${author.bio.slice(0, 157).trimEnd()}…` : author.bio;
+  const title = authorMetaTitle(author.name, author.jobTitle);
+  const description = authorMetaDescription(author);
   return pageMetadata({
     title,
     description,

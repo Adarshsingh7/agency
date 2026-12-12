@@ -1,0 +1,93 @@
+name: SEO blog writer (drafts)
+
+# Twice a week, writes 3 SEO blog DRAFTS, each for a different target area.
+# Areas rotate (see automation/blogs/areas.json + state.json), so over time
+# every area is covered. Nothing is ever published: review drafts in /dashboard.
+on:
+  schedule:
+    - cron: '30 4 * * 1,4' # Mon + Thu, 04:30 UTC (10:00 IST)
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'How many blogs this run (2-3 recommended)'
+        default: '3'
+      dry_run:
+        description: 'Write files only, do not save drafts to the site'
+        type: boolean
+        default: false
+
+concurrency:
+  group: blog-writer
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commit automation/blogs/state.json
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pick this run's areas and topics
+        id: pick
+        run: node automation/blogs/pick-targets.mjs "${{ inputs.count || '3' }}"
+
+      - name: Write the blogs with Claude (SEO skills)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # SEO + blog skill packs. Verify these names match the marketplaces you use.
+          plugin_marketplaces: |
+            https://github.com/AgriciDaniel/claude-seo.git
+            https://github.com/AgriciDaniel/claude-blog.git
+          plugins: |
+            claude-seo@claude-seo
+            claude-blog@claude-blog
+          prompt: |
+            Follow automation/blogs/PROMPT.md exactly (base brief + ADD-ONS).
+            Today is ${{ github.run_started_at }}.
+
+            TARGETS for this run (one blog each, one area per blog):
+            ${{ steps.pick.outputs.targets }}
+
+            Existing posts already written by this automation are listed in
+            automation/blogs/state.json (slugs per area): avoid repeating them.
+            Write the output files into automation/blogs/out/ as specified.
+          claude_args: |
+            --max-turns 120
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch,Skill,Task,Bash(mkdir:*),Bash(ls:*),Bash(cat:*),Bash(node:*),Bash(curl:*)"
+        env:
+          # Optional keyword-data providers; leave unset to run without them.
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+
+      - name: Keep the raw output for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-drafts-${{ github.run_id }}
+          path: automation/blogs/out/
+          if-no-files-found: warn
+
+      - name: Save as drafts on the site
+        if: ${{ !inputs.dry_run }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://sppeedy.com' }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: node automation/blogs/publish-drafts.mjs automation/blogs/out
+
+      - name: Commit rotation state
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "sppeedy-blog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add automation/blogs/state.json
+          git diff --cached --quiet || git commit -m "chore(blog): update area rotation state [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

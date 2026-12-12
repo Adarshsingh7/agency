@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArticleBody } from '@/components/ArticleBody';
+import { uploadImage } from '@/components/dashboard/upload-image';
 import { parseMarkdownBlocks } from '@/lib/markdown-blocks';
 import { scorePost } from '@/lib/seo-score';
 import { AUTHOR_ROLE_LABEL, type AuthorRecord } from '@/lib/author-types';
@@ -71,7 +72,7 @@ const SmallButton = ({
   <button
     type="button"
     {...props}
-    className="px-gutter-sm py-1 border-2 border-ink rounded-DEFAULT bg-light-surface font-label text-label-sm uppercase hover:bg-ochre cursor-pointer"
+    className="px-gutter-sm py-1 border-2 border-ink rounded-DEFAULT bg-light-surface font-label text-label-sm uppercase hover:bg-ochre disabled:opacity-50 cursor-pointer"
   >
     {children}
   </button>
@@ -102,6 +103,10 @@ export function PostEditor({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const coverFileRef = useRef<HTMLInputElement>(null);
+  const bodyFileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState<'cover' | 'body' | null>(null);
+  const [uploadError, setUploadError] = useState<{ target: 'cover' | 'body'; text: string } | null>(null);
 
   const set = <K extends keyof PostInput>(key: K, value: PostInput[K]) =>
     setPost((p) => ({ ...p, [key]: value }));
@@ -127,6 +132,41 @@ export function PostEditor({
       el.setSelectionRange(start, start + selected.length);
     });
   }
+
+  /* ---- image upload ---- */
+  async function upload(target: 'cover' | 'body', file: File) {
+    // Read the cursor before uploading, so the image lands where the writer left it.
+    const at = bodyRef.current?.selectionStart;
+    setUploading(target);
+    setUploadError(null);
+    try {
+      const url = await uploadImage(file);
+      if (target === 'cover') set('coverImageUrl', url);
+      else insertImage(url, file.name, at);
+    } catch (err) {
+      setUploadError({ target, text: err instanceof Error ? err.message : 'Could not upload the image.' });
+    } finally {
+      setUploading(null);
+    }
+  }
+
+  function insertImage(url: string, fileName: string, at?: number) {
+    const alt = fileName.replace(/\.[^.]+$/, '').replace(/[-_\[\]]+/g, ' ').trim() || 'Describe the image';
+    setPost((p) => {
+      const pos = Math.min(at ?? p.bodyMd.length, p.bodyMd.length);
+      const before = p.bodyMd.slice(0, pos).replace(/\n+$/, '');
+      const after = p.bodyMd.slice(pos).replace(/^\n+/, '');
+      const bodyMd = [before, `![${alt}](${url})`, after].filter(Boolean).join('\n\n');
+      return { ...p, bodyMd };
+    });
+  }
+
+  const pickFile = (target: 'cover' | 'body') => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // Reset so choosing the same file again still fires.
+    e.target.value = '';
+    if (file) void upload(target, file);
+  };
 
   /* ---- save ---- */
   async function save(status: PostInput['status']) {
@@ -197,7 +237,7 @@ export function PostEditor({
           )}
           <button
             type="button"
-            disabled={busy}
+            disabled={busy || uploading !== null}
             onClick={() => save('draft')}
             className="rounded-full border-2 border-ink bg-light-surface px-gutter-lg py-gutter-sm font-label text-label-lg uppercase hover:bg-light-surface-container-high disabled:opacity-50 cursor-pointer"
           >
@@ -205,7 +245,7 @@ export function PostEditor({
           </button>
           <button
             type="button"
-            disabled={busy}
+            disabled={busy || uploading !== null}
             onClick={() => save('published')}
             className="rounded-full bg-ochre text-on-ochre border-2 border-ink ink-shadow-sm ink-shadow-press px-gutter-lg py-gutter-sm font-label text-label-lg uppercase disabled:opacity-50 cursor-pointer"
           >
@@ -285,7 +325,29 @@ export function PostEditor({
             </div>
           </Card>
 
-          <Card title="Cover image" hint="Paste an image link (https://…). Use a real descriptive alt text.">
+          <Card title="Cover image" hint="Upload an image or paste an image link (https://…). Use a real descriptive alt text.">
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <input
+                ref={coverFileRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                className="hidden"
+                onChange={pickFile('cover')}
+              />
+              <SmallButton disabled={uploading !== null} onClick={() => coverFileRef.current?.click()}>
+                {uploading === 'cover' ? 'Uploading…' : post.coverImageUrl ? 'Replace image' : 'Upload image'}
+              </SmallButton>
+              {post.coverImageUrl && (
+                <SmallButton disabled={uploading !== null} onClick={() => set('coverImageUrl', '')}>
+                  Remove
+                </SmallButton>
+              )}
+              {uploadError?.target === 'cover' && (
+                <span role="alert" className="font-label text-label-sm text-crimson">
+                  {uploadError.text}
+                </span>
+              )}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <Field label="Image URL">
                 <input
@@ -325,7 +387,17 @@ export function PostEditor({
               <SmallButton onClick={() => edit('1. ', '', 'Step', true)}>Numbered</SmallButton>
               <SmallButton onClick={() => edit('> ', '', 'Quote', true)}>Quote</SmallButton>
               <SmallButton onClick={() => edit('![', '](https://image-url "Optional caption")', 'Describe the image', true)}>
-                Image
+                Image link
+              </SmallButton>
+              <input
+                ref={bodyFileRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                className="hidden"
+                onChange={pickFile('body')}
+              />
+              <SmallButton disabled={uploading !== null} onClick={() => bodyFileRef.current?.click()}>
+                {uploading === 'body' ? 'Uploading…' : 'Upload image'}
               </SmallButton>
               <SmallButton
                 onClick={() =>
@@ -337,6 +409,11 @@ export function PostEditor({
               <span className="grow" />
               <SmallButton onClick={() => setPreview((p) => !p)}>{preview ? 'Edit' : 'Preview'}</SmallButton>
             </div>
+            {uploadError?.target === 'body' && (
+              <p role="alert" className="font-label text-label-sm text-crimson">
+                {uploadError.text}
+              </p>
+            )}
             {preview ? (
               <div className="border-2 border-ink rounded-DEFAULT bg-light-background p-gutter-lg">
                 {blocks.length ? (

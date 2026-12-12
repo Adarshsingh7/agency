@@ -1,0 +1,91 @@
+{
+  "_comment": "Target markets the blog automation rotates through. Add a new object to include another area; it joins the rotation automatically. regionPage is an existing internal URL only - leave null if the site has no page for that market.",
+  "areas": [
+    {
+      "id": "india",
+      "country": "India",
+      "searchMarket": "google.co.in (en-IN)",
+      "currency": "INR",
+      "locales": ["en-IN"],
+      "cities": ["Delhi NCR", "Mumbai", "Bengaluru", "Kanpur", "Lucknow"],
+      "regionPage": null,
+      "angleHints": "Indian startups, D2C brands, local businesses, agencies; INR pricing; UPI/WhatsApp-first customers; Hinglish audiences; GST-registered SMEs"
+    },
+    {
+      "id": "uk",
+      "country": "United Kingdom",
+      "searchMarket": "google.co.uk (en-GB)",
+      "currency": "GBP",
+      "locales": ["en-GB"],
+      "cities": ["London", "Manchester", "Birmingham", "Edinburgh"],
+      "regionPage": "/regions/uk",
+      "angleHints": "UK SMEs and agencies; UK GDPR / PECR cookie and consent rules; British spelling; local pack SEO; Companies House-registered small businesses"
+    },
+    {
+      "id": "thailand",
+      "country": "Thailand",
+      "searchMarket": "google.co.th (en-TH, English-language queries)",
+      "currency": "THB",
+      "locales": ["en-TH"],
+      "cities": ["Bangkok", "Phuket", "Chiang Mai", "Pattaya"],
+      "regionPage": "/regions/thailand",
+      "angleHints": "Hospitality, wellness, F&B and D2C brands; tourists and expats searching in English; TikTok/Reels/Shorts; Thai PDPA; LINE app audiences; English-language only, no Thai copy"
+    },
+    {
+      "id": "uae",
+      "country": "United Arab Emirates",
+      "searchMarket": "google.ae (en-AE)",
+      "currency": "AED",
+      "locales": ["en-AE"],
+      "cities": ["Dubai", "Abu Dhabi", "Sharjah"],
+      "regionPage": "/regions/uae",
+      "angleHints": "Dubai/Abu Dhabi SMEs, real estate, hospitality, e-commerce; Instagram/TikTok heavy; bilingual (Arabic/English) audience considerations; UAE PDPL; free-zone companies"
+    },
+    {
+      "id": "usa",
+      "country": "United States",
+      "searchMarket": "google.com (en-US)",
+      "currency": "USD",
+      "locales": ["en-US"],
+      "cities": ["New York", "Austin", "San Francisco", "Miami"],
+      "regionPage": null,
+      "angleHints": "US startups and SaaS; US spelling; CCPA/CPRA privacy; Core Web Vitals; offshore/remote studio value"
+    },
+    {
+      "id": "australia",
+      "country": "Australia",
+      "searchMarket": "google.com.au (en-AU)",
+      "currency": "AUD",
+      "locales": ["en-AU"],
+      "cities": ["Sydney", "Melbourne", "Brisbane"],
+      "regionPage": null,
+      "angleHints": "Australian SMEs and e-commerce; Australian Privacy Act; Australian spelling; time-zone overlap with India"
+    },
+    {
+      "id": "canada",
+      "country": "Canada",
+      "searchMarket": "google.ca (en-CA)",
+      "currency": "CAD",
+      "locales": ["en-CA"],
+      "cities": ["Toronto", "Vancouver", "Montreal"],
+      "regionPage": null,
+      "angleHints": "Canadian SMEs; PIPEDA and CASL email rules; Canadian spelling"
+    },
+    {
+      "id": "singapore",
+      "country": "Singapore",
+      "searchMarket": "google.com.sg (en-SG)",
+      "currency": "SGD",
+      "locales": ["en-SG"],
+      "cities": ["Singapore"],
+      "regionPage": null,
+      "angleHints": "Singapore SMEs and startups; PDPA; multilingual audience; mobile-first; close time zone to India"
+    }
+  ],
+  "topics": [
+    { "id": "seo", "label": "SEO Services", "service": "/services" },
+    { "id": "dev", "label": "Software Development", "service": "/services" },
+    { "id": "smm", "label": "Social Media Marketing", "service": "/services" },
+    { "id": "video", "label": "Video Editing", "service": "/services" }
+  ]
+}

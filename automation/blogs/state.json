@@ -1,0 +1,78 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-11T12:01:13.993Z",
+      "saved": 3,
+      "failed": 0
+    },
+    {
+      "date": "2026-12-12T13:15:33.473Z",
+      "saved": 3,
+      "failed": 3
+    }
+  ],
+  "areas": {
+    "india": {
+      "count": 1,
+      "last": "2026-12-11",
+      "topics": {
+        "seo": 1
+      },
+      "slugs": [
+        "product-schema-markup-ecommerce-india"
+      ]
+    },
+    "uk": {
+      "count": 1,
+      "last": "2026-12-11",
+      "topics": {
+        "dev": 1
+      },
+      "slugs": [
+        "pecr-cookie-consent-banner-developer-guide-uk"
+      ]
+    },
+    "thailand": {
+      "count": 1,
+      "last": "2026-12-11",
+      "topics": {
+        "smm": 1
+      },
+      "slugs": [
+        "thailand-pdpa-social-media-marketing-checklist"
+      ]
+    },
+    "global": {
+      "count": 2,
+      "last": "2026-12-12",
+      "topics": {
+        "seo": 1,
+        "smm": 1
+      },
+      "slugs": [
+        "javascript-seo-guide",
+        "social-media-audit-checklist"
+      ]
+    },
+    "uae": {
+      "count": 1,
+      "last": "2026-12-12",
+      "topics": {
+        "dev": 1
+      },
+      "slugs": [
+        "uae-e-invoicing-integration-developer-guide"
+      ]
+    }
+  },
+  "authors": {},
+  "keywords": [
+    "product schema markup for ecommerce",
+    "PECR cookie consent",
+    "Thailand PDPA social media marketing",
+    "javascript seo",
+    "uae e-invoicing integration",
+    "social media audit checklist"
+  ],
+  "posts": 6
+}

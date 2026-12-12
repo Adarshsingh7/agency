@@ -1,9 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
-import { authorSlugTaken, parseAuthorInput, saveAuthor } from '@/lib/authors';
+import { authorSlugTaken, listAuthorsAdmin, parseAuthorInput, saveAuthor } from '@/lib/authors';
 import { revalidateAuthors } from '@/lib/revalidate';
 
 export const dynamic = 'force-dynamic';
+
+/** Lists authors (admin only) so the blog automation can attach one to each draft. */
+export async function GET() {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: 'Not signed in.' }, { status: 401 });
+  }
+  const authors = await listAuthorsAdmin();
+  return NextResponse.json({
+    authors: authors
+      .filter((a) => a.status === 'published')
+      .map(({ id, name, slug, jobTitle, role, expertise }) => ({ id, name, slug, jobTitle, role, expertise })),
+  });
+}
 
 export async function POST(req: NextRequest) {
   if (!(await isAdmin())) {

@@ -85,3 +85,6 @@ export const slugify = (text: string) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 80)
     .replace(/-+$/g, '');
+
+/** Upload limit for images added from the post editor. */
+export const POST_IMAGE_MAX_BYTES = 2_000_000;

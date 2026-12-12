@@ -1,4 +1,5 @@
 node_modules/
+sppeedy.com-audit
 .next/
 coverage/
 .DS_Store
@@ -7,3 +8,4 @@ coverage/
 !.env.example
 
 .data/
+reel/

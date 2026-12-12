@@ -69,6 +69,12 @@ CREATE TABLE IF NOT EXISTS author_photos (
   data_base64   TEXT NOT NULL,
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS post_images (
+  id            TEXT PRIMARY KEY,
+  content_type  TEXT NOT NULL,
+  data_base64   TEXT NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS author_id INTEGER;
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS important BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS important_order INTEGER NOT NULL DEFAULT 0;
@@ -81,6 +87,26 @@ const globalForDb = globalThis as unknown as {
   __dbExec?: (sql: string) => Promise<void>;
   __dbSchema?: string;
 };
+
+/**
+ * Applying the schema costs one HTTP round trip per statement, so on serverless it
+ * must not run on every cold start. Run it in dev, during `next build`, or when
+ * DB_MIGRATE=1 is set; otherwise query() applies it only if a table is missing.
+ */
+function shouldMigrateOnConnect(): boolean {
+  if (process.env.DB_MIGRATE === '1') return true;
+  if (process.env.NEXT_PHASE === 'phase-production-build') return true;
+  return !process.env.VERCEL && process.env.NODE_ENV !== 'production';
+}
+
+function isMissingSchemaError(error: unknown): boolean {
+  const e = error as { code?: string; message?: string };
+  return (
+    e?.code === '42P01' ||
+    e?.code === '42703' ||
+    /relation .* does not exist|column .* does not exist/i.test(e?.message ?? '')
+  );
+}
 
 async function createRunner(): Promise<Runner> {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
@@ -117,8 +143,12 @@ async function createRunner(): Promise<Runner> {
     };
   }
 
-  await exec(SCHEMA);
   globalForDb.__dbExec = exec;
+  if (shouldMigrateOnConnect()) {
+    await exec(SCHEMA);
+  }
+  // In production the schema is applied at build time (or lazily on a missing
+  // table, see query()), so cold starts skip ~18 sequential round trips.
   globalForDb.__dbSchema = SCHEMA;
   return run;
 }
@@ -138,5 +168,12 @@ export async function query<T = Row>(
     await globalForDb.__dbExec(SCHEMA);
     globalForDb.__dbSchema = SCHEMA;
   }
-  return (await run(text, params)) as T[];
+  try {
+    return (await run(text, params)) as T[];
+  } catch (error) {
+    // Fresh database or a newly added column: apply the schema once, then retry.
+    if (!isMissingSchemaError(error) || !globalForDb.__dbExec) throw error;
+    await globalForDb.__dbExec(SCHEMA);
+    return (await run(text, params)) as T[];
+  }
 }
