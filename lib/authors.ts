@@ -2,9 +2,11 @@ import 'server-only';
 import { cache } from 'react';
 import { query } from '@/lib/db';
 import { slugify } from '@/lib/post-types';
+import { optimizeImage } from '@/lib/cloudinary';
 import {
   AUTHOR_ROLES,
   PHOTO_MAX_BYTES,
+  PHOTO_UPLOAD_MAX_BYTES,
   compareAuthors,
   toArticleAuthor,
   type ArticleAuthor,
@@ -231,16 +233,27 @@ export function detectImageType(bytes: Uint8Array): 'image/jpeg' | 'image/png' |
 
 export async function savePhoto(id: number, bytes: Uint8Array) {
   if (bytes.length === 0) throw new Error('The file is empty.');
-  if (bytes.length > PHOTO_MAX_BYTES)
-    throw new Error(`The photo must be smaller than ${Math.round(PHOTO_MAX_BYTES / 1000)} KB.`);
-  const type = detectImageType(bytes);
-  if (!type) throw new Error('Upload a JPG, PNG or WebP image.');
+  if (bytes.length > PHOTO_UPLOAD_MAX_BYTES)
+    throw new Error(`The photo must be smaller than ${PHOTO_UPLOAD_MAX_BYTES / 1_000_000} MB.`);
+  if (!detectImageType(bytes)) throw new Error('Upload a JPG, PNG or WebP image.');
+
+  // If Cloudinary is unavailable, a photo that is already small enough is stored as it is.
+  const optimized = await optimizeImage(bytes, 800).catch((error) => {
+    console.error('[authors] photo optimization failed', error);
+    return null;
+  });
+  const stored = optimized && optimized.length < bytes.length ? optimized : bytes;
+  const type = detectImageType(stored);
+  if (!type || stored.length > PHOTO_MAX_BYTES)
+    throw new Error(
+      `Could not optimize the photo. Upload one under ${Math.round(PHOTO_MAX_BYTES / 1000)} KB.`
+    );
   await query(
     `INSERT INTO author_photos (author_id, content_type, data_base64, updated_at)
      VALUES ($1, $2, $3, NOW())
      ON CONFLICT (author_id) DO UPDATE
        SET content_type = EXCLUDED.content_type, data_base64 = EXCLUDED.data_base64, updated_at = NOW()`,
-    [id, type, Buffer.from(bytes).toString('base64')]
+    [id, type, Buffer.from(stored).toString('base64')]
   );
   await query('UPDATE authors SET updated_at = NOW() WHERE id = $1', [id]);
 }

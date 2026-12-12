@@ -10,7 +10,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  // api.cloudinary.com receives uploads from the post editor.
+  `connect-src 'self' https://api.cloudinary.com${isDev ? ' ws: wss:' : ''}`,
   "media-src 'self' https:",
   "object-src 'none'",
   "base-uri 'self'",

@@ -112,6 +112,24 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                 )}
               </figure>
             );
+          case 'video':
+            return (
+              <figure key={index} className="flex flex-col gap-gutter-xs">
+                <video
+                  src={block.src}
+                  aria-label={block.alt}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-auto border-2 border-ink rounded-DEFAULT bg-ink"
+                />
+                {block.caption && (
+                  <figcaption className="font-body text-body-md text-light-on-surface-variant">
+                    <InlineText text={block.caption} />
+                  </figcaption>
+                )}
+              </figure>
+            );
           case 'quote':
             return (
               <blockquote

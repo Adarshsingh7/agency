@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
 import { deletePhoto, getAuthorById, savePhoto } from '@/lib/authors';
-import { PHOTO_MAX_BYTES } from '@/lib/author-types';
+import { PHOTO_UPLOAD_MAX_BYTES } from '@/lib/author-types';
 import { revalidateAuthors } from '@/lib/revalidate';
 
 export const dynamic = 'force-dynamic';
@@ -29,9 +29,9 @@ export async function POST(req: NextRequest, ctx: Ctx) {
 
   // Reject oversized uploads before reading them into memory.
   const declared = Number(req.headers.get('content-length') ?? 0);
-  if (declared > PHOTO_MAX_BYTES + 50_000) {
+  if (declared > PHOTO_UPLOAD_MAX_BYTES + 50_000) {
     return NextResponse.json(
-      { error: `The photo must be smaller than ${Math.round(PHOTO_MAX_BYTES / 1000)} KB.` },
+      { error: `The photo must be smaller than ${PHOTO_UPLOAD_MAX_BYTES / 1_000_000} MB.` },
       { status: 413 }
     );
   }

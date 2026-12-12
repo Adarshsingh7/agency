@@ -8,6 +8,7 @@ import type { ArticleBlock } from '@/lib/article-content';
  *   - bullet list          1. numbered list
  *   > quote   (last line "> — Author" becomes the citation)
  *   ![alt text](https://image-url "Optional caption")
+ *   ![title](https://video-url.mp4 "Optional caption")   .mp4 and .webm play as video
  *   | A | B |   tables, with a |---|---| row, optional "Caption: ..." line after
  */
 
@@ -16,6 +17,8 @@ const IMAGE_LINE = /^!\[([^\]]*)\]\(\s*(\S+?)(?:\s+"([^"]*)")?\s*\)$/;
 export function isSafeUrl(url: string) {
   return /^https?:\/\//i.test(url) || (url.startsWith('/') && !url.startsWith('//'));
 }
+
+const VIDEO_URL = /\.(mp4|webm)([?#]|$)/i;
 
 const splitRow = (line: string) =>
   line
@@ -52,7 +55,7 @@ export function parseMarkdownBlocks(markdown: string): ArticleBlock[] {
     const image = IMAGE_LINE.exec(trimmed);
     if (image && isSafeUrl(image[2])) {
       blocks.push({
-        type: 'image',
+        type: VIDEO_URL.test(image[2]) ? 'video' : 'image',
         alt: image[1].trim(),
         src: image[2],
         ...(image[3] && { caption: image[3].trim() }),

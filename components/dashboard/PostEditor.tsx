@@ -4,7 +4,8 @@ import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArticleBody } from '@/components/ArticleBody';
-import { uploadImage } from '@/components/dashboard/upload-image';
+import { acceptFor, uploadMedia } from '@/components/dashboard/upload-media';
+import type { UploadKind } from '@/lib/cloudinary';
 import { parseMarkdownBlocks } from '@/lib/markdown-blocks';
 import { scorePost } from '@/lib/seo-score';
 import { AUTHOR_ROLE_LABEL, type AuthorRecord } from '@/lib/author-types';
@@ -105,7 +106,9 @@ export function PostEditor({
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const coverFileRef = useRef<HTMLInputElement>(null);
   const bodyFileRef = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState<'cover' | 'body' | null>(null);
+  const videoFileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState<'cover' | 'body' | 'video' | null>(null);
+  const [percent, setPercent] = useState(0);
   const [uploadError, setUploadError] = useState<{ target: 'cover' | 'body'; text: string } | null>(null);
 
   const set = <K extends keyof PostInput>(key: K, value: PostInput[K]) =>
@@ -133,25 +136,28 @@ export function PostEditor({
     });
   }
 
-  /* ---- image upload ---- */
-  async function upload(target: 'cover' | 'body', file: File) {
-    // Read the cursor before uploading, so the image lands where the writer left it.
+  /* ---- media upload ---- */
+  async function upload(target: 'cover' | 'body' | 'video', file: File) {
+    // Read the cursor before uploading, so the file lands where the writer left it.
     const at = bodyRef.current?.selectionStart;
+    const kind: UploadKind = target === 'video' ? 'video' : 'image';
+    const errorAt = target === 'cover' ? 'cover' : 'body';
     setUploading(target);
+    setPercent(0);
     setUploadError(null);
     try {
-      const url = await uploadImage(file);
+      const url = await uploadMedia(kind, file, setPercent);
       if (target === 'cover') set('coverImageUrl', url);
-      else insertImage(url, file.name, at);
+      else insertMedia(url, file.name, at);
     } catch (err) {
-      setUploadError({ target, text: err instanceof Error ? err.message : 'Could not upload the image.' });
+      setUploadError({ target: errorAt, text: err instanceof Error ? err.message : 'Could not upload.' });
     } finally {
       setUploading(null);
     }
   }
 
-  function insertImage(url: string, fileName: string, at?: number) {
-    const alt = fileName.replace(/\.[^.]+$/, '').replace(/[-_\[\]]+/g, ' ').trim() || 'Describe the image';
+  function insertMedia(url: string, fileName: string, at?: number) {
+    const alt = fileName.replace(/\.[^.]+$/, '').replace(/[-_\[\]]+/g, ' ').trim() || 'Describe this';
     setPost((p) => {
       const pos = Math.min(at ?? p.bodyMd.length, p.bodyMd.length);
       const before = p.bodyMd.slice(0, pos).replace(/\n+$/, '');
@@ -161,7 +167,7 @@ export function PostEditor({
     });
   }
 
-  const pickFile = (target: 'cover' | 'body') => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const pickFile = (target: 'cover' | 'body' | 'video') => (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     // Reset so choosing the same file again still fires.
     e.target.value = '';
@@ -330,12 +336,12 @@ export function PostEditor({
               <input
                 ref={coverFileRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept={acceptFor('image')}
                 className="hidden"
                 onChange={pickFile('cover')}
               />
               <SmallButton disabled={uploading !== null} onClick={() => coverFileRef.current?.click()}>
-                {uploading === 'cover' ? 'Uploading…' : post.coverImageUrl ? 'Replace image' : 'Upload image'}
+                {uploading === 'cover' ? `Uploading ${percent}%` : post.coverImageUrl ? 'Replace image' : 'Upload image'}
               </SmallButton>
               {post.coverImageUrl && (
                 <SmallButton disabled={uploading !== null} onClick={() => set('coverImageUrl', '')}>
@@ -376,7 +382,7 @@ export function PostEditor({
             )}
           </Card>
 
-          <Card title="Article body" hint="Markdown-style. Images, tables, quotes, bold, internal and external links are all supported.">
+          <Card title="Article body" hint="Markdown-style. Images, videos, tables, quotes, bold, internal and external links are all supported.">
             <div className="flex flex-wrap items-center gap-gutter-xs">
               <SmallButton onClick={() => edit('## ', '', 'Heading', true)}>H2</SmallButton>
               <SmallButton onClick={() => edit('### ', '', 'Sub-heading', true)}>H3</SmallButton>
@@ -392,12 +398,22 @@ export function PostEditor({
               <input
                 ref={bodyFileRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept={acceptFor('image')}
                 className="hidden"
                 onChange={pickFile('body')}
               />
               <SmallButton disabled={uploading !== null} onClick={() => bodyFileRef.current?.click()}>
-                {uploading === 'body' ? 'Uploading…' : 'Upload image'}
+                {uploading === 'body' ? `Uploading ${percent}%` : 'Upload image'}
+              </SmallButton>
+              <input
+                ref={videoFileRef}
+                type="file"
+                accept={acceptFor('video')}
+                className="hidden"
+                onChange={pickFile('video')}
+              />
+              <SmallButton disabled={uploading !== null} onClick={() => videoFileRef.current?.click()}>
+                {uploading === 'video' ? `Uploading ${percent}%` : 'Upload video'}
               </SmallButton>
               <SmallButton
                 onClick={() =>

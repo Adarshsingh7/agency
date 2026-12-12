@@ -46,6 +46,8 @@ export interface AuthorRecord extends AuthorInput {
 
 /** Uploaded photos: allowed types and size, checked again on the server. */
 export const PHOTO_MAX_BYTES = 1_000_000;
+/** What may be uploaded; the photo is optimized down before it is stored. */
+export const PHOTO_UPLOAD_MAX_BYTES = 4_000_000;
 export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 
 /** The public subset of an author, attached to articles. */

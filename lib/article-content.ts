@@ -17,6 +17,7 @@ export type ArticleBlock =
       caption?: string;
     }
   | { type: 'image'; src: string; alt: string; caption?: string }
+  | { type: 'video'; src: string; alt: string; caption?: string }
   | { type: 'quote'; text: string; cite?: string };
 
 /** A page the article's facts come from. */
@@ -48,6 +49,7 @@ export function blocksToText(blocks: ArticleBlock[]) {
         case 'ol':
           return block.items.map(stripLinks).join('\n');
         case 'image':
+        case 'video':
           return [block.alt, block.caption].filter(Boolean).join('. ');
         case 'quote':
           return stripLinks(block.text);

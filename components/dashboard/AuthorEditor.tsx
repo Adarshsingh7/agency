@@ -7,7 +7,7 @@ import { slugify } from '@/lib/post-types';
 import {
   AUTHOR_ROLES,
   AUTHOR_ROLE_LABEL,
-  PHOTO_MAX_BYTES,
+  PHOTO_UPLOAD_MAX_BYTES,
   type AuthorInput,
 } from '@/lib/author-types';
 
@@ -129,10 +129,10 @@ export function AuthorEditor({
 
   async function uploadPhoto(file: File) {
     if (!id) return;
-    if (file.size > PHOTO_MAX_BYTES) {
+    if (file.size > PHOTO_UPLOAD_MAX_BYTES) {
       setMessage({
         type: 'error',
-        text: `The photo must be smaller than ${Math.round(PHOTO_MAX_BYTES / 1000)} KB.`,
+        text: `The photo must be smaller than ${PHOTO_UPLOAD_MAX_BYTES / 1_000_000} MB.`,
       });
       return;
     }
@@ -321,7 +321,7 @@ export function AuthorEditor({
         </div>
 
         <aside className="flex flex-col gap-gutter-lg lg:sticky lg:top-gutter-lg">
-          <Card title="Photo" hint={`JPG, PNG or WebP, under ${Math.round(PHOTO_MAX_BYTES / 1000)} KB. A square headshot works best.`}>
+          <Card title="Photo" hint={`JPG, PNG or WebP, up to ${PHOTO_UPLOAD_MAX_BYTES / 1_000_000} MB; it is optimized automatically. A square headshot works best.`}>
             {photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
