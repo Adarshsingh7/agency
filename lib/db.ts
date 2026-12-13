@@ -69,6 +69,22 @@ CREATE TABLE IF NOT EXISTS author_photos (
   data_base64   TEXT NOT NULL,
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS video_requests (
+  id             SERIAL PRIMARY KEY,
+  title          TEXT NOT NULL,
+  script         TEXT NOT NULL,
+  language       TEXT NOT NULL,
+  voice          TEXT NOT NULL DEFAULT '',
+  audio_url      TEXT NOT NULL DEFAULT '',
+  status         TEXT NOT NULL DEFAULT 'pending',
+  score          REAL,
+  notes          TEXT NOT NULL DEFAULT '',
+  video_url      TEXT NOT NULL DEFAULT '',
+  views          INTEGER,
+  watch_seconds  REAL,
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 CREATE TABLE IF NOT EXISTS post_images (
   id            TEXT PRIMARY KEY,
   content_type  TEXT NOT NULL,

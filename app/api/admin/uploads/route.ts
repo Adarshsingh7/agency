@@ -12,8 +12,8 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => null);
   const kind = body?.kind;
-  if (kind !== 'image' && kind !== 'video') {
-    return NextResponse.json({ error: 'Choose an image or a video.' }, { status: 400 });
+  if (kind !== 'image' && kind !== 'video' && kind !== 'audio') {
+    return NextResponse.json({ error: 'Choose an image, a video or an audio file.' }, { status: 400 });
   }
 
   const upload = signUpload(kind);

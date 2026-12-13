@@ -11,6 +11,11 @@ const RULES = {
     wrongType: 'Upload an MP4 or WebM video.',
     maxMb: 100,
   },
+  audio: {
+    types: ['audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/x-m4a'],
+    wrongType: 'Upload an MP3, WAV or M4A file.',
+    maxMb: 50,
+  },
 } as const;
 
 export const acceptFor = (kind: UploadKind) => RULES[kind].types.join(',');

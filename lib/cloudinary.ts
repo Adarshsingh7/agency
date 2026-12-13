@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const FOLDER = 'sppeedy/blog';
 const TEMP_FOLDER = 'sppeedy/tmp';
-const FORMATS = { image: 'jpg,png,webp,gif', video: 'mp4,webm' } as const;
+const FORMATS = { image: 'jpg,png,webp,gif', video: 'mp4,webm', audio: 'mp3,wav,m4a' } as const;
 const BLOG_IMAGE = 'c_limit,w_1600,h_1600/q_auto:good';
 
 export type UploadKind = keyof typeof FORMATS;
@@ -36,7 +36,8 @@ function sign(params: Record<string, string>, { apiKey, apiSecret }: Credentials
 }
 
 const endpoint = ({ cloudName }: Credentials, kind: UploadKind, action: 'upload' | 'destroy') =>
-  `https://api.cloudinary.com/v1_1/${cloudName}/${kind}/${action}`;
+  // Cloudinary files audio under its video resource type.
+  `https://api.cloudinary.com/v1_1/${cloudName}/${kind === 'audio' ? 'video' : kind}/${action}`;
 
 export function signUpload(kind: UploadKind) {
   const account = credentials();
