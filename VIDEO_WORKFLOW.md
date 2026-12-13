@@ -5,7 +5,7 @@ This checklist is the video-making strategy. Edit this file to change how videos
 **How to use it**
 - Read this file fresh at the start of every video.
 - Format: vertical reel, 1080×1920.
-- Input: a pending request from the dashboard (`/dashboard/videos`). It gives the script, language and audio. List them with `node automation/video/requests.mjs list`.
+- Input: a pending reel from the dashboard (`/dashboard/reels`). It gives the script, language and voice. Run `/make-reels` to take the next one.
 - Run the phases in order. Copy the checklist into `reel/<video-name>/CHECKLIST.md` and tick each item as it is done.
 - Do not stop for script approval. Go straight from phase 1 to phase 2.
 
@@ -14,7 +14,7 @@ This checklist is the video-making strategy. Edit this file to change how videos
 - [ ] Extract the context of the script.
 - [ ] Check the hook. If it is not perfect, change it to a more effective one.
 - [ ] Write a new transcript from the idea of the input transcript, emphasising the important keywords. Keep it in the request's language.
-- [ ] Use the audio or voice named in the request. If the supplied audio file is a finished voiceover, the captions follow its words, so do not rewrite what it says.
+- [ ] Use the voice and language named in the request.
 - [ ] Plan the captions and finish **all typography analysis in this phase**: which keywords to show, which to force, and which to make bold or recolour.
 - [ ] Select every sound effect and music track the video will use, and the moment each one plays.
 - [ ] Save reusable sound effects in `reel/global-assets/sfx/` and take from there first.
@@ -56,5 +56,5 @@ This checklist is the video-making strategy. Edit this file to change how videos
 - [ ] If any item above is unmet, the score cannot be above 8.
 - [ ] If the score is 9 or lower, fix the weakest parts and rate again (up to 3 rounds).
 - [ ] Mark a video rated above 9 as **Claude verified** (the dashboard does this from the score). Never raise a score just to pass.
-- [ ] Record the score and notes in the dashboard: `node automation/video/requests.mjs rate <id> <score> "<notes>" [videoUrl]`
+- [ ] Record the score and notes in `storyboard.json` under `review`; submitting the reel saves them to the dashboard.
 - [ ] After posting, add views and average watch time in the dashboard. Before the next video, read past results and apply what worked.

@@ -69,22 +69,65 @@ CREATE TABLE IF NOT EXISTS author_photos (
   data_base64   TEXT NOT NULL,
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE TABLE IF NOT EXISTS video_requests (
+CREATE TABLE IF NOT EXISTS reel_jobs (
   id             SERIAL PRIMARY KEY,
   title          TEXT NOT NULL,
   script         TEXT NOT NULL,
+  addon_prompt   TEXT NOT NULL DEFAULT '',
   language       TEXT NOT NULL,
   voice          TEXT NOT NULL DEFAULT '',
-  audio_url      TEXT NOT NULL DEFAULT '',
+  lock_script    BOOLEAN NOT NULL DEFAULT FALSE,
+  refs           TEXT NOT NULL DEFAULT '[]',
   status         TEXT NOT NULL DEFAULT 'pending',
-  score          REAL,
-  notes          TEXT NOT NULL DEFAULT '',
-  video_url      TEXT NOT NULL DEFAULT '',
+  version        INTEGER NOT NULL DEFAULT 0,
+  claimed_by     TEXT,
+  lease_until    TIMESTAMPTZ,
+  error          TEXT NOT NULL DEFAULT '',
   views          INTEGER,
   watch_seconds  REAL,
   created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS reel_versions (
+  job_id      INTEGER NOT NULL REFERENCES reel_jobs(id) ON DELETE CASCADE,
+  n           INTEGER NOT NULL,
+  video_url   TEXT NOT NULL,
+  cover_url   TEXT NOT NULL DEFAULT '',
+  caption     TEXT NOT NULL,
+  storyboard  TEXT NOT NULL,
+  voice       TEXT NOT NULL,
+  score       REAL,
+  notes       TEXT NOT NULL DEFAULT '',
+  drive_url   TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (job_id, n)
+);
+CREATE TABLE IF NOT EXISTS reel_reviews (
+  id          SERIAL PRIMARY KEY,
+  job_id      INTEGER NOT NULL REFERENCES reel_jobs(id) ON DELETE CASCADE,
+  version     INTEGER NOT NULL,
+  decision    TEXT NOT NULL,
+  categories  TEXT NOT NULL DEFAULT '[]',
+  reason      TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS reel_publications (
+  id          SERIAL PRIMARY KEY,
+  job_id      INTEGER NOT NULL REFERENCES reel_jobs(id) ON DELETE CASCADE,
+  version     INTEGER NOT NULL,
+  platform    TEXT NOT NULL,
+  status      TEXT NOT NULL,
+  url         TEXT NOT NULL DEFAULT '',
+  error       TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS reel_starts (
+  day      TEXT NOT NULL,
+  job_id   INTEGER NOT NULL,
+  version  INTEGER NOT NULL,
+  PRIMARY KEY (day, job_id, version)
+);
+CREATE TABLE IF NOT EXISTS reel_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS post_images (
   id            TEXT PRIMARY KEY,
   content_type  TEXT NOT NULL,
