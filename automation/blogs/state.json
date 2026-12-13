@@ -9,6 +9,11 @@
       "date": "2026-12-12T13:15:33.473Z",
       "saved": 3,
       "failed": 3
+    },
+    {
+      "date": "2026-12-13T05:14:36.366Z",
+      "saved": 3,
+      "failed": 3
     }
   ],
   "areas": {
@@ -43,15 +48,17 @@
       ]
     },
     "global": {
-      "count": 2,
-      "last": "2026-12-12",
+      "count": 3,
+      "last": "2026-12-13",
       "topics": {
         "seo": 1,
-        "smm": 1
+        "smm": 1,
+        "dev": 1
       },
       "slugs": [
         "javascript-seo-guide",
-        "social-media-audit-checklist"
+        "social-media-audit-checklist",
+        "idempotency-key"
       ]
     },
     "uae": {
@@ -63,16 +70,42 @@
       "slugs": [
         "uae-e-invoicing-integration-developer-guide"
       ]
+    },
+    "usa": {
+      "count": 1,
+      "last": "2026-12-13",
+      "topics": {
+        "seo": 1
+      },
+      "slugs": [
+        "website-migration-seo-checklist"
+      ]
+    },
+    "australia": {
+      "count": 1,
+      "last": "2026-12-13",
+      "topics": {
+        "smm": 1
+      },
+      "slugs": [
+        "instagram-giveaway-rules-australia"
+      ]
     }
   },
-  "authors": {},
+  "authors": {
+    "4": 2,
+    "5": 1
+  },
   "keywords": [
     "product schema markup for ecommerce",
     "PECR cookie consent",
     "Thailand PDPA social media marketing",
     "javascript seo",
     "uae e-invoicing integration",
-    "social media audit checklist"
+    "social media audit checklist",
+    "website migration seo checklist",
+    "idempotency key",
+    "instagram giveaway rules australia"
   ],
-  "posts": 6
+  "posts": 9
 }

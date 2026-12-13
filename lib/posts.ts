@@ -231,6 +231,21 @@ export async function savePost(
   return { post: toRecord(rows[0]), previousSlug: previous.slug };
 }
 
+/**
+ * Puts a draft live without going through the editor. A publish date already set
+ * on the draft is kept (a future one schedules it); otherwise it is now.
+ * Returns null if there is no draft with that id.
+ */
+export async function publishPost(id: number): Promise<PostRecord | null> {
+  const rows = await query<Row>(
+    `UPDATE posts SET status = 'published', published_at = COALESCE(published_at, NOW()),
+       updated_at = NOW()
+     WHERE id = $1 AND status = 'draft' RETURNING *`,
+    [id]
+  );
+  return rows[0] ? toRecord(rows[0]) : null;
+}
+
 export async function deletePost(id: number): Promise<string | null> {
   const rows = await query<Row>('DELETE FROM posts WHERE id = $1 RETURNING slug', [id]);
   return rows[0] ? String(rows[0].slug) : null;

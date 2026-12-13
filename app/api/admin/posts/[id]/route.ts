@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
-import { deletePost, parsePostInput, savePost, slugTaken } from '@/lib/posts';
+import { deletePost, parsePostInput, publishPost, savePost, slugTaken } from '@/lib/posts';
 import { getAuthorById } from '@/lib/authors';
 import { revalidateBlog } from '@/lib/revalidate';
 import { pingIndexNow } from '@/lib/indexnow';
@@ -50,6 +50,30 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
   } catch (error) {
     console.error('[admin/posts] update failed', error);
     return NextResponse.json({ error: 'Could not save the post.' }, { status: 500 });
+  }
+}
+
+/** Publishes a draft from the post list. */
+export async function PATCH(_req: NextRequest, ctx: Ctx) {
+  const auth = await authedId(ctx);
+  if (auth.error) return auth.error;
+
+  try {
+    const post = await publishPost(auth.id);
+    if (!post) {
+      return NextResponse.json({ error: 'That draft no longer exists.' }, { status: 404 });
+    }
+    revalidateBlog(post.slug);
+    if (!post.noindex) {
+      void pingIndexNow([
+        absoluteUrl(`/blogs/${post.slug}`),
+        absoluteUrl('/blogs'),
+      ]);
+    }
+    return NextResponse.json({ post });
+  } catch (error) {
+    console.error('[admin/posts] publish failed', error);
+    return NextResponse.json({ error: 'Could not publish the post.' }, { status: 500 });
   }
 }
 

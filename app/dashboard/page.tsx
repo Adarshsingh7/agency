@@ -6,6 +6,7 @@ import { listAuthorsAdmin } from '@/lib/authors';
 import { BLOG_ARTICLES } from '@/lib/scribble-data';
 import { formatDisplayDate } from '@/lib/seo';
 import { DeletePostButton } from '@/components/dashboard/DeletePostButton';
+import { PublishPostButton } from '@/components/dashboard/PublishPostButton';
 import type { PostRecord } from '@/lib/post-types';
 
 export default async function DashboardHome() {
@@ -108,6 +109,17 @@ export default async function DashboardHome() {
                       <Link href={`/dashboard/${post.id}`} className="underline hover:text-light-primary">
                         Edit
                       </Link>
+                      {post.status === 'draft' && (
+                        <PublishPostButton
+                          id={post.id}
+                          title={post.title}
+                          scheduledFor={
+                            post.publishedAt && new Date(post.publishedAt).getTime() > now
+                              ? formatDisplayDate(post.publishedAt)
+                              : undefined
+                          }
+                        />
+                      )}
                       {post.status === 'published' && (
                         <Link href={`/blogs/${post.slug}`} target="_blank" className="underline hover:text-light-primary">
                           View
