@@ -83,14 +83,14 @@ export function composition({ scenes, duration, site, music }) {
   #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
   .scene { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: #141414; }
   .blob { position: absolute; width: 760px; height: 760px; right: -330px; top: -300px; border-radius: 50%; background: var(--accent); opacity: .09; }
-  .content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px; padding: ${SAFE.top}px ${SAFE.right}px ${SAFE.bottom + 200}px ${SAFE.left}px; }
+  .content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px; padding: ${SAFE.top}px 130px ${SAFE.bottom + 130}px 70px; }
   .kicker { font: 700 68px/1.1 "Caveat", sans-serif; color: var(--accent); }
   h1 { font-family: "Anton", sans-serif; font-weight: 400; line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; }
   .w { display: inline-block; }
   .bar { flex: none; width: 220px; height: 18px; margin-top: -8px; border-radius: 9px; background: #facc15; transform-origin: left; }
   ul { list-style: none; display: flex; flex-direction: column; gap: 26px; }
   li { font: 700 46px/1.3 "DM Sans", sans-serif; background: #ffffff; padding: 24px 32px; border: 4px solid #141414; border-radius: 24px; box-shadow: 10px 10px 0 #141414; }
-  .art { flex: 0 1 600px; min-height: 0; }
+  .art { flex: 0 1 710px; min-height: 0; }
   .art svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: "DM Sans", sans-serif; font-weight: 700; }
   .frame { flex: 0 1 620px; min-height: 0; border-radius: 34px; overflow: hidden; border: 4px solid #141414; box-shadow: 12px 12px 0 #141414; }
   .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }

@@ -14,61 +14,96 @@
       "date": "2026-12-13T05:14:36.366Z",
       "saved": 3,
       "failed": 3
+    },
+    {
+      "date": "2026-12-14T05:59:10.181Z",
+      "saved": 3,
+      "failed": 3
+    },
+    {
+      "date": "2026-12-15T07:46:17.614Z",
+      "saved": 3,
+      "failed": 3
+    },
+    {
+      "date": "2026-12-16T05:54:11.668Z",
+      "saved": 3,
+      "failed": 3
+    },
+    {
+      "date": "2026-12-17T06:10:19.827Z",
+      "saved": 3,
+      "failed": 3
     }
   ],
   "areas": {
     "india": {
-      "count": 1,
-      "last": "2026-12-11",
+      "count": 2,
+      "last": "2026-12-15",
       "topics": {
-        "seo": 1
+        "seo": 1,
+        "dev": 1
       },
       "slugs": [
-        "product-schema-markup-ecommerce-india"
+        "product-schema-markup-ecommerce-india",
+        "razorpay-webhook-signature-verification-nodejs"
       ]
     },
     "uk": {
-      "count": 1,
-      "last": "2026-12-11",
+      "count": 2,
+      "last": "2026-12-16",
       "topics": {
-        "dev": 1
-      },
-      "slugs": [
-        "pecr-cookie-consent-banner-developer-guide-uk"
-      ]
-    },
-    "thailand": {
-      "count": 1,
-      "last": "2026-12-11",
-      "topics": {
+        "dev": 1,
         "smm": 1
       },
       "slugs": [
-        "thailand-pdpa-social-media-marketing-checklist"
+        "pecr-cookie-consent-banner-developer-guide-uk",
+        "asa-influencer-guidelines-ad-labelling-uk"
+      ]
+    },
+    "thailand": {
+      "count": 2,
+      "last": "2026-12-17",
+      "topics": {
+        "smm": 1,
+        "seo": 1
+      },
+      "slugs": [
+        "thailand-pdpa-social-media-marketing-checklist",
+        "hotel-schema-markup-thailand"
       ]
     },
     "global": {
-      "count": 3,
-      "last": "2026-12-13",
+      "count": 9,
+      "last": "2026-12-17",
       "topics": {
-        "seo": 1,
-        "smm": 1,
-        "dev": 1
+        "seo": 2,
+        "smm": 2,
+        "dev": 3,
+        "video": 2
       },
       "slugs": [
         "javascript-seo-guide",
         "social-media-audit-checklist",
-        "idempotency-key"
+        "idempotency-key",
+        "srt-vs-vtt",
+        "cursor-based-pagination",
+        "utm-parameters-for-social-media",
+        "crawled-currently-not-indexed",
+        "lufs-for-youtube",
+        "exponential-backoff-with-jitter"
       ]
     },
     "uae": {
-      "count": 1,
-      "last": "2026-12-12",
+      "count": 2,
+      "last": "2026-12-17",
       "topics": {
-        "dev": 1
+        "dev": 1,
+        "smm": 1
       },
       "slugs": [
-        "uae-e-invoicing-integration-developer-guide"
+        "uae-e-invoicing-integration-developer-guide",
+        "uae-advertiser-permit-social-media"
       ]
     },
     "usa": {
@@ -90,11 +125,32 @@
       "slugs": [
         "instagram-giveaway-rules-australia"
       ]
+    },
+    "canada": {
+      "count": 1,
+      "last": "2026-12-14",
+      "topics": {
+        "seo": 1
+      },
+      "slugs": [
+        "bilingual-seo-canada"
+      ]
+    },
+    "singapore": {
+      "count": 1,
+      "last": "2026-12-15",
+      "topics": {
+        "seo": 1
+      },
+      "slugs": [
+        "multilingual-seo-singapore"
+      ]
     }
   },
   "authors": {
-    "4": 2,
-    "5": 1
+    "2": 2,
+    "4": 9,
+    "5": 4
   },
   "keywords": [
     "product schema markup for ecommerce",
@@ -105,7 +161,19 @@
     "social media audit checklist",
     "website migration seo checklist",
     "idempotency key",
-    "instagram giveaway rules australia"
+    "instagram giveaway rules australia",
+    "srt vs vtt",
+    "bilingual SEO Canada",
+    "cursor based pagination",
+    "multilingual SEO Singapore",
+    "utm parameters for social media",
+    "razorpay webhook signature verification nodejs",
+    "crawled currently not indexed",
+    "ASA influencer guidelines",
+    "LUFS for YouTube",
+    "hotel schema markup",
+    "exponential backoff with jitter",
+    "UAE advertiser permit"
   ],
-  "posts": 9
+  "posts": 21
 }
