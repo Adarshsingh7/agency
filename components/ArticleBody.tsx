@@ -6,11 +6,11 @@ import {
 } from '@/lib/article-content';
 
 const INLINE_PATTERN = new RegExp(
-  INLINE_LINK_PATTERN.source + '|\\*\\*([^*]+)\\*\\*',
+  INLINE_LINK_PATTERN.source + '|\\*\\*([^*]+)\\*\\*|`([^`]+)`',
   'g'
 );
 
-/** Renders text, turning `[label](url)` into links and `**bold**` into <strong>. */
+/** Renders text, turning `[label](url)` into links, `**bold**` into <strong> and backticks into <code>. */
 export function InlineText({ text }: { text: string }) {
   const nodes: React.ReactNode[] = [];
   let cursor = 0;
@@ -20,6 +20,15 @@ export function InlineText({ text }: { text: string }) {
     if (start > cursor) nodes.push(text.slice(cursor, start));
     if (match[3] !== undefined) {
       nodes.push(<strong key={`b-${start}`}>{match[3]}</strong>);
+    } else if (match[4] !== undefined) {
+      nodes.push(
+        <code
+          key={`c-${start}`}
+          className="font-mono text-[0.9em] bg-light-surface-container-low px-1 rounded-DEFAULT break-words"
+        >
+          {match[4]}
+        </code>
+      );
     } else {
       const href = match[2];
       const external = /^https?:\/\//i.test(href);
@@ -74,6 +83,16 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
               >
                 <InlineText text={block.text} />
               </p>
+            );
+          case 'code':
+            return (
+              <pre
+                key={index}
+                tabIndex={0}
+                className="overflow-x-auto border-2 border-ink rounded-DEFAULT bg-light-surface-container-lowest p-gutter-md font-mono text-body-md text-light-on-surface leading-relaxed"
+              >
+                <code>{block.text}</code>
+              </pre>
             );
           case 'ul':
           case 'ol': {

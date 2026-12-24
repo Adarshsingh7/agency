@@ -3,8 +3,9 @@ import type { ArticleBlock } from '@/lib/article-content';
 /**
  * Converts the dashboard's markdown-style editor text into ArticleBlock[].
  *
- *   ## Heading / ### Sub-heading
- *   Paragraphs (inline: [label](https://url), [internal](/services), **bold**)
+ *   ## Heading / ### Sub-heading   (#### and deeper render as a sub-heading)
+ *   Paragraphs (inline: [label](https://url), [internal](/services), **bold**, `code`)
+ *   ```lang ... ```   fenced code block, kept exactly as typed
  *   - bullet list          1. numbered list
  *   > quote   (last line "> — Author" becomes the citation)
  *   ![alt text](https://image-url "Optional caption")
@@ -17,6 +18,9 @@ const IMAGE_LINE = /^!\[([^\]]*)\]\(\s*(\S+?)(?:\s+"([^"]*)")?\s*\)$/;
 export function isSafeUrl(url: string) {
   return /^https?:\/\//i.test(url) || (url.startsWith('/') && !url.startsWith('//'));
 }
+
+/** Opening code fence, e.g. ``` or ```sql. */
+const FENCE_LINE = /^```\s*([\w+#.-]*)\s*$/;
 
 const VIDEO_URL = /\.(mp4|webm)([?#]|$)/i;
 
@@ -42,10 +46,27 @@ export function parseMarkdownBlocks(markdown: string): ArticleBlock[] {
       continue;
     }
 
-    const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+    const fence = FENCE_LINE.exec(trimmed);
+    if (fence) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== '```') {
+        code.push(lines[i].trimEnd());
+        i++;
+      }
+      i++; // closing fence
+      blocks.push({
+        type: 'code',
+        text: code.join('\n'),
+        ...(fence[1] && { lang: fence[1] }),
+      });
+      continue;
+    }
+
+    const heading = /^(#{1,6})\s+(.+)$/.exec(trimmed);
     if (heading) {
       blocks.push({
-        type: heading[1].length === 3 ? 'h3' : 'h2',
+        type: heading[1].length >= 3 ? 'h3' : 'h2',
         text: heading[2].trim(),
       });
       i++;
@@ -125,8 +146,9 @@ export function parseMarkdownBlocks(markdown: string): ArticleBlock[] {
     while (
       i < lines.length &&
       lines[i].trim() &&
-      !/^(#{1,3}\s|>|\||[-*]\s|\d+[.)]\s)/.test(lines[i].trim()) &&
-      !IMAGE_LINE.test(lines[i].trim())
+      !/^(#{1,6}\s|>|\||[-*]\s|\d+[.)]\s)/.test(lines[i].trim()) &&
+      !IMAGE_LINE.test(lines[i].trim()) &&
+      !FENCE_LINE.test(lines[i].trim())
     ) {
       paragraph.push(lines[i].trim());
       i++;

@@ -8,6 +8,7 @@
 export type ArticleBlock =
   | { type: 'h2' | 'h3'; text: string }
   | { type: 'p'; text: string }
+  | { type: 'code'; text: string; lang?: string }
   | { type: 'ul' | 'ol'; items: string[] }
   | {
       type: 'table';
@@ -31,9 +32,9 @@ export interface ArticleSource {
 
 export const INLINE_LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g;
 
-/** Removes link and **bold** markup, keeping the visible text. */
+/** Removes link, **bold** and `code` markup, keeping the visible text. */
 export function stripLinks(text: string) {
-  return text.replace(INLINE_LINK_PATTERN, '$1').replace(/\*\*([^*]+)\*\*/g, '$1');
+  return text.replace(INLINE_LINK_PATTERN, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
 }
 
 /** Plain-text version of the blocks, for structured data and read time. */
@@ -45,6 +46,8 @@ export function blocksToText(blocks: ArticleBlock[]) {
         case 'h3':
         case 'p':
           return stripLinks(block.text);
+        case 'code':
+          return block.text;
         case 'ul':
         case 'ol':
           return block.items.map(stripLinks).join('\n');
