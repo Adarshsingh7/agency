@@ -1,48 +1,33 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { BlogArticle } from '@/lib/scribble-data';
 import { SketchVisualSlot } from './SketchVisualSlot';
 import { DoodlePaperclip } from './Doodles';
 import { AuthorAvatar } from './AuthorCard';
+import { Pagination } from './Pagination';
+import { BLOG_TOPICS, blogListPath, findBlogTopic } from '@/lib/blog-listing';
+import type { Topic } from '@/lib/post-types';
 
-const TOPIC_OPTIONS = [
-  { id: 'all', label: 'All' },
-  { id: 'smm', label: 'SMM' },
-  { id: 'seo', label: 'SEO' },
-  { id: 'video', label: 'Video' },
-  { id: 'dev', label: 'Dev' },
-] as const;
+const TOPIC_LINKS: { id?: Topic; label: string }[] = [{ label: 'All' }, ...BLOG_TOPICS];
 
-type TopicFilter = (typeof TOPIC_OPTIONS)[number]['id'];
-
-export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
-  const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
-  const featuredArticle = articles.find((a) => a.featured);
-  // Any other featured article still shows up in the grid.
-  const gridArticles = articles.filter((a) => a !== featuredArticle);
-
-  const showFeatured =
-    featuredArticle &&
-    (activeTopic === 'all' || featuredArticle.topic.includes(activeTopic));
-
-  const visibleGridArticles =
-    activeTopic === 'all'
-      ? gridArticles
-      : gridArticles.filter((a) => a.topic.includes(activeTopic));
-
-  // Pinned posts get their own "Start here" row. They stay in the grid too,
-  // and the featured essay is not repeated here.
-  const importantArticles = articles
-    .filter((a) => a.important && !a.noindex && a !== featuredArticle)
-    .sort(
-      (a, b) =>
-        (a.importantOrder ?? 0) - (b.importantOrder ?? 0) ||
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-    )
-    .slice(0, 3);
+/** The blog list. Server-rendered, so only the articles shown reach the browser. */
+export function BlogsExplorer({
+  articles,
+  featured: featuredArticle,
+  important: importantArticles,
+  page,
+  totalPages,
+  topic: activeTopic,
+}: {
+  articles: BlogArticle[];
+  featured?: BlogArticle;
+  important: BlogArticle[];
+  page: number;
+  totalPages: number;
+  topic?: Topic;
+}) {
+  const topicName = activeTopic && findBlogTopic(activeTopic)?.name;
 
   return (
     <>
@@ -61,31 +46,31 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
           <h1 className="font-display text-display-xl uppercase text-light-on-surface text-balance">
             THE SKETCHBOOK BLOG{' '}
             <span className="block pt-gutter-sm font-hand text-hand-lg normal-case tracking-normal text-light-primary">
-              SEO, social media, video &amp; web dev notes
+              {topicName ? `${topicName} notes` : <>SEO, social media, video &amp; web dev notes</>}
+              {page > 1 && `, page ${page}`}
             </span>
           </h1>
 
           <div
             className="flex flex-wrap gap-gutter-sm"
-            role="group"
+            role="navigation"
             aria-label="Filter articles by topic"
           >
-            {TOPIC_OPTIONS.map((topic) => {
+            {TOPIC_LINKS.map((topic) => {
               const active = activeTopic === topic.id;
               return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setActiveTopic(topic.id)}
-                  className={`px-gutter-md py-gutter-xs rounded-full border-2 border-ink font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                <Link
+                  key={topic.label}
+                  href={blogListPath(1, topic.id)}
+                  aria-current={active ? 'true' : undefined}
+                  className={`px-gutter-md py-gutter-xs rounded-full border-2 border-ink font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-ochre text-on-ochre'
                       : 'bg-light-surface text-light-on-surface hover:bg-light-surface-container-low'
                   }`}
                 >
                   {topic.label}
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -93,7 +78,7 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
       </section>
 
       {/* Featured Lead Article */}
-      {showFeatured && featuredArticle && (
+      {featuredArticle && (
         <section className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-gutter-xl">
           <article className="relative bg-blush text-on-blush border-2 border-ink sketch-border p-gutter-xl ink-shadow -rotate-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <DoodlePaperclip className="w-12 h-8 text-crimson absolute -top-4 left-8 -rotate-12 z-10" />
@@ -149,7 +134,7 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
       )}
 
       {/* Important posts */}
-      {activeTopic === 'all' && importantArticles.length > 0 && (
+      {importantArticles.length > 0 && (
         <section
           aria-labelledby="start-here"
           className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-gutter-xl flex flex-col gap-gutter-md"
@@ -183,9 +168,9 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
       )}
 
       {/* Loose Off-Grid Article Grid */}
-      <section className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-section">
+      <section className="max-w-[1280px] w-full mx-auto px-gutter-lg md:px-page-margin pb-section flex flex-col gap-section">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
-          {visibleGridArticles.map((article) => {
+          {articles.map((article) => {
             const cardColors =
               article.variant === 'periwinkle'
                 ? 'bg-light-secondary-container text-light-on-secondary-container'
@@ -259,6 +244,12 @@ export function BlogsExplorer({ articles }: { articles: BlogArticle[] }) {
             );
           })}
         </div>
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          hrefFor={(n) => blogListPath(n, activeTopic)}
+          label="Blog pages"
+        />
       </section>
     </>
   );

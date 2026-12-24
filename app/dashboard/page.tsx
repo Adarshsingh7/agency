@@ -1,30 +1,47 @@
 import React from 'react';
 import Link from 'next/link';
 import { isAdmin } from '@/lib/admin-auth';
-import { listPostsAdmin } from '@/lib/posts';
+import { listPostsAdminPage, type PostSummary } from '@/lib/posts';
 import { listAuthorsAdmin } from '@/lib/authors';
 import { BLOG_ARTICLES } from '@/lib/scribble-data';
 import { formatDisplayDate } from '@/lib/seo';
 import { DeletePostButton } from '@/components/dashboard/DeletePostButton';
 import { PublishPostButton } from '@/components/dashboard/PublishPostButton';
-import type { PostRecord } from '@/lib/post-types';
+import { Pagination } from '@/components/Pagination';
+import { parsePageNumber } from '@/lib/pagination';
 
-export default async function DashboardHome() {
+const PAGE_SIZE = 20;
+
+export default async function DashboardHome({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
   // Signed-out visitors still get this page rendered, so check on its own.
   if (!(await isAdmin())) return null;
 
-  let posts: PostRecord[] = [];
+  const { page: pageParam } = await searchParams;
+  const requested = parsePageNumber(typeof pageParam === 'string' ? pageParam : undefined) ?? 1;
+
+  let posts: PostSummary[] = [];
+  let total = 0;
+  let page = 1;
+  let totalPages = 1;
   let dbError = '';
   let authorNames = new Map<number, string>();
   try {
-    posts = await listPostsAdmin();
-    authorNames = new Map((await listAuthorsAdmin()).map((a) => [a.id, a.name]));
+    const [list, authors] = await Promise.all([
+      listPostsAdminPage(requested, PAGE_SIZE),
+      listAuthorsAdmin(),
+    ]);
+    ({ posts, total, page, totalPages } = list);
+    authorNames = new Map(authors.map((a) => [a.id, a.name]));
   } catch (error) {
     dbError = error instanceof Error ? error.message : 'Database unavailable.';
   }
 
   const now = Date.now();
-  const statusOf = (p: PostRecord) =>
+  const statusOf = (p: PostSummary) =>
     p.status === 'draft'
       ? { label: 'Draft', cls: 'bg-light-surface-container-high' }
       : p.publishedAt && new Date(p.publishedAt).getTime() > now
@@ -134,6 +151,18 @@ export default async function DashboardHome() {
           </tbody>
         </table>
       </div>
+
+      {total > 0 && (
+        <p className="font-body text-body-md text-light-on-surface-variant text-center">
+          Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + posts.length} of {total} posts
+        </p>
+      )}
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        hrefFor={(n) => (n > 1 ? `/dashboard?page=${n}` : '/dashboard')}
+        label="Post pages"
+      />
 
       <p className="font-body text-body-md text-light-on-surface-variant">
         The {BLOG_ARTICLES.length} original articles are written in code

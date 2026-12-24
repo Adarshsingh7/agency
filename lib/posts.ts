@@ -160,9 +160,38 @@ export function parsePostInput(
 
 /* --------------------------------- CRUD --------------------------------- */
 
-export async function listPostsAdmin(): Promise<PostRecord[]> {
-  const rows = await query<Row>('SELECT * FROM posts ORDER BY updated_at DESC');
-  return rows.map(toRecord);
+/** The columns the dashboard list shows. Article bodies are left out on purpose. */
+export type PostSummary = Pick<
+  PostRecord,
+  'id' | 'slug' | 'title' | 'author' | 'authorId' | 'important' | 'status' | 'publishedAt' | 'updatedAt'
+>;
+
+/** One page of posts, last edited first. A page past the end returns the last page. */
+export async function listPostsAdminPage(
+  requestedPage: number,
+  pageSize: number
+): Promise<{ posts: PostSummary[]; total: number; page: number; totalPages: number }> {
+  const [{ count }] = await query<{ count: number }>('SELECT COUNT(*)::int AS count FROM posts');
+  const total = Number(count);
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(Math.max(1, requestedPage), totalPages);
+  const rows = await query<Row>(
+    `SELECT id, slug, title, author_name, author_id, important, status, published_at, updated_at
+       FROM posts ORDER BY updated_at DESC, id DESC LIMIT $1 OFFSET $2`,
+    [pageSize, (page - 1) * pageSize]
+  );
+  const posts = rows.map((row) => ({
+    id: Number(row.id),
+    slug: String(row.slug),
+    title: String(row.title),
+    author: String(row.author_name),
+    authorId: row.author_id == null ? null : Number(row.author_id),
+    important: Boolean(row.important),
+    status: row.status === 'published' ? ('published' as const) : ('draft' as const),
+    publishedAt: iso(row.published_at),
+    updatedAt: iso(row.updated_at)!,
+  }));
+  return { posts, total, page, totalPages };
 }
 
 export async function getPostById(id: number): Promise<PostRecord | null> {
