@@ -3,6 +3,7 @@ import { Anton, Caveat, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { GoogleTag } from '@/components/GoogleTag';
 import { HideOnDashboard } from '@/components/HideOnDashboard';
 import { PageTransition } from '@/components/PageTransition';
 import { JsonLd } from '@/components/JsonLd';
@@ -162,6 +163,9 @@ export default function RootLayout({
             <SiteFooter />
           </HideOnDashboard>
         </div>
+        <HideOnDashboard>
+          <GoogleTag />
+        </HideOnDashboard>
       </body>
     </html>
   );
